@@ -104,12 +104,12 @@ with sync_playwright() as pw:
         (1, own, 2, ["1,3"], "1/1 poprawnych"),
         (1, own, 2, ["0,75"], "Sprawdź jeden krok"),
         (2, cke, 2, ["2,1"], "Wartość jest poprawna w kJ"),
-        (2, cke, 2, ["2625"], "tylko przemiany izobarycznej"),
-        (2, cke, 2, ["1050"], "Odjąłeś pracę"),
-        (2, own, 0, ["6,25"], "początek układu"),
-        (2, own, 0, ["2,5"], "stosunek objętości"),
-        (2, own, 2, ["1650", "600"], "To praca"),
-        (2, own, 2, ["1650", "1200"], "Na drodze ACB gaz wykonuje też pracę"),
+        (2, cke, 2, ["2625"], "Sprawdź jeden krok"),
+        (2, cke, 2, ["1050"], "Sprawdź jeden krok"),
+        (2, own, 0, ["6,25"], "Sprawdź jeden krok"),
+        (2, own, 0, ["2,5"], "Sprawdź jeden krok"),
+        (2, own, 2, ["1650", "600"], "Sprawdź jeden krok"),
+        (2, own, 2, ["1650", "1200"], "Sprawdź jeden krok"),
         (2, own, 2, ["1,65", "1,8"], "Wartość jest poprawna w kJ"),
         (2, own, 2, ["1650", "1800"], "2/2 poprawnych"),
     ]
@@ -122,7 +122,7 @@ with sync_playwright() as pw:
     assert page.locator("#phase-title").inner_text() == "Temperatura jest stała, energia dopływa"
     page.locator('[data-phase="2"]').click()
     assert "znowu rośnie" in page.locator("#phase-title").inner_text()
-    assert "zaznaczony odcinek CD" in page.locator(".phase-chart figcaption").inner_text()
+    assert "Zaznaczony odcinek CD" in page.locator(".phase-chart figcaption").inner_text()
     page.locator('[data-phase="1"]').click()
     own.locator('[data-task="1"]').click()
     assert "jeden kilogram" in own.locator(".plain-brief").inner_text()
@@ -164,6 +164,42 @@ with sync_playwright() as pw:
     assert page.locator(".plain-brief, .phase-chart, .probe-card, .solution, [data-action=hint]").count() == 0
     page.locator("#mode").click()
     assert own.locator('.probe-step .probe-result[data-ok="true"]').count() == 3
+
+    page.locator('[data-start-lesson="2"]').click()
+    assert "Ta sama zmiana" in page.locator("#phase-title").inner_text()
+    assert page.locator(".work-overlay.states").is_visible()
+    page.locator('[data-phase="1"]').click()
+    assert page.locator(".work-overlay.trapezoid").is_visible()
+    assert "Pole pod drogą AB" in page.locator(".phase-chart figcaption").inner_text()
+    page.locator('[data-phase="2"]').click()
+    assert page.locator(".work-overlay.rectangle").is_visible()
+    cke.locator('[data-task="2"]').click()
+    assert "pracę" in cke.locator(".plain-brief").inner_text()
+    cke.locator('[data-action="hint"]').click()
+    assert cke.locator(".hint-ladder li").count() == 1
+    cke.locator('[data-action="hint"]').click()
+    assert "trapezu" in cke.locator(".hint-ladder li").last.inner_text()
+
+    assert "1/2 poprawnych" in answer(own, 1, ["400", "600"])
+    assert "1/2 poprawnych" in answer(own, 2, ["1610", "1800"])
+    assert not own.locator(".carried").is_visible()
+    assert "1/2 poprawnych" in answer(own, 2, ["1600", "1800"])
+    assert "1200 J + 400 J" in own.locator(".carried").inner_text()
+    assert "Na drodze AB" in own.locator(".carried").inner_text()
+    assert "Na drodze ACB" not in own.locator(".carried").inner_text()
+    own.locator('[data-action="previous-work"]').click()
+    assert own.locator("[aria-current=step]").inner_text().startswith("3.2")
+    assert "2/2 poprawnych" in answer(own, 1, ["450", "600"])
+    own.locator('[data-task="2"]').click()
+    assert own.locator('input[data-value="0"]').input_value() == "1600"
+    assert not own.locator(".carried").is_visible()
+    assert "2/2 poprawnych" in answer(own, 2, ["1650", "1800"])
+    own.locator('[data-reason="0"]').check()
+    assert "150 J" in own.locator("[data-reason-feedback]").inner_text()
+    own.locator("[data-related]").click()
+    assert cke.locator("[aria-current=step]").inner_text().startswith("6.3")
+    page.locator("#mode").click()
+    assert page.locator(".work-overlay, .plain-brief, .carried, .reason-card").count() == 0
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
@@ -173,5 +209,9 @@ with sync_playwright() as pw:
     mobile.locator('button[data-topic="1"]').click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     assert mobile.locator(".phase-chart").is_visible()
+    mobile.locator('button[data-topic="2"]').click()
+    mobile.locator('button[data-phase="2"]').click()
+    assert mobile.evaluate("document.documentElement.scrollWidth") == 390
+    assert mobile.locator(".work-overlay.rectangle").is_visible()
     browser.close()
-print("OK: 18 podzadań, lekcja na wykresie, 3 stopnie pomocy, diagnoza na podstawie kroków, poprawka, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 18 podzadań, 2 lekcje na wykresie, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")

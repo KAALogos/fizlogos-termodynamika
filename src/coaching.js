@@ -118,3 +118,127 @@ const meltingCoaching = {
     }
   ]
 };
+
+const workPhases = [
+  {label:"Stany A i B",interval:"Porównaj końce",title:"Ta sama zmiana energii wewnętrznej",
+    text:"Gaz zaczyna w A i kończy w B. Na obu drogach zmiana temperatury jest taka sama, więc taka sama jest też zmiana energii wewnętrznej.",
+    eq:"ΔU = nCᵥΔT",meaning:"Tu liczą się temperatura początkowa i końcowa. Przebieg drogi nie zmienia ΔU.",
+    layer:"states",caption:"Wspólne stany A i B"},
+  {label:"Droga AB",interval:"Odcinek prosty",title:"Praca gazu to pole trapezu",
+    text:"Gaz rozpręża się, a ciśnienie rośnie liniowo. Na wykresie p(V) pole pod odcinkiem AB przedstawia pracę wykonaną przez gaz.",
+    eq:"Wg = (pA + pB)ΔV/2",meaning:"Pomnóż średnie ciśnienie na tym prostym odcinku przez zmianę objętości.",
+    layer:"trapezoid",caption:"Pole pod drogą AB"},
+  {label:"Droga ACB",interval:"Dwa odcinki",title:"Na odcinku AC praca gazu jest zerowa",
+    text:"Na AC objętość jest stała, więc praca jest zerowa. Na CB gaz rozpręża się przy stałym ciśnieniu. Pole pod CB jest prostokątem.",
+    eq:"Wg = pΔV",meaning:"Pole pod ACB jest większe niż pod AB. Przy tej samej ΔU gaz na drodze ACB pobiera więcej ciepła.",
+    layer:"rectangle",caption:"Pole pod drogą ACB"}
+];
+
+const workCoaching = {
+  cke:[
+    {
+      plain:"Sprawdź, jak na odcinku AB zmieniają się ciśnienie, objętość i temperatura. Potem zdecyduj, co dzieje się ze średnią szybkością cząsteczek.",
+      skill:"Łączę wykres ciśnienia z równaniem gazu doskonałego i ruchem cząsteczek.",
+      hints:[
+        "Czy prosta AB po przedłużeniu przechodzi przez początek układu?",
+        "Jeśli p jest proporcjonalne do V, iloczyn pV jest proporcjonalny do V².",
+        "Przy stałej liczbie moli T jest proporcjonalna do pV. Wyższa temperatura oznacza większą średnią energię kinetyczną ruchu cząsteczek."
+      ],
+      explain:"W tej przemianie rosną i ciśnienie, i objętość. Równanie pV = nRT wiąże oba parametry z temperaturą. W modelu gazu doskonałego wzrost temperatury oznacza też, że cząsteczki poruszają się średnio szybciej.",
+      probes:[
+        probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5,
+          "Tak. Ciśnienie i objętość rosną tu w tym samym stosunku.",
+          "Odczytaj ciśnienia w obu stanach i podziel wartość końcową przez początkową.")
+      ],
+      link:{index:0,label:"Porównaj temperatury w zadaniu fizLOGOS 3.1"}
+    },
+    {
+      plain:"Oblicz, ile razy temperatura w stanie B jest większa niż w A. Dla każdego stanu odczytaj z wykresu ciśnienie i objętość.",
+      skill:"Wyznaczam stosunek temperatur z iloczynów pV.",
+      hints:[
+        "Zapisz równanie gazu dla stanu A i dla stanu B.",
+        "Podziel równanie dla B przez równanie dla A. Liczba moli i stała gazowa się skrócą.",
+        "Podziel iloczyn pB·VB przez iloczyn pA·VA. Możesz użyć liczb odczytanych z osi w tej samej skali."
+      ],
+      explain:"Dla tej samej ilości gazu temperatura w kelwinach zależy od iloczynu ciśnienia i objętości. W ilorazie nie trzeba przeliczać skali osi, jeśli dla obu stanów jest taka sama.",
+      probes:[
+        probe("Ile razy rośnie objętość od A do B?", "", 2.5, "Tak. Objętość jest jednym z dwóch czynników.", "Odczytaj obie objętości i podziel końcową przez początkową."),
+        probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5, "Tak. Teraz połącz oba czynniki.", "Odczytaj oba ciśnienia i podziel końcowe przez początkowe.")
+      ],
+      link:{index:0,label:"Zastosuj tę metodę w zadaniu fizLOGOS 3.1"}
+    },
+    {
+      plain:"Oblicz, ile energii gaz pobrał w postaci ciepła. Ustal osobno zmianę energii wewnętrznej i pracę, którą gaz wykonał na zewnątrz.",
+      skill:"Łączę pracę z wykresu p(V) i zmianę energii wewnętrznej w jednym bilansie.",
+      hints:[
+        "Gaz się rozpręża. Sprawdź też, czy iloczyn pV, a więc temperatura, wzrósł.",
+        "Zmianę energii wewnętrznej oblicz z pB·VB − pA·VA. Pracę wyznacz z pola trapezu.",
+        "W tej konwencji Wg oznacza pracę wykonaną przez gaz. Zapisz Q = ΔU + Wg."
+      ],
+      explain:"Gaz pobiera ciepło. Część tej energii zwiększa jego energię wewnętrzną, a część gaz przekazuje otoczeniu przez pracę. Oba składniki trzeba uwzględnić.",
+      probes:[
+        probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1575,
+          "Tak. Poprawnie obliczasz przyrost energii wewnętrznej ze stanów A i B.",
+          "Dla tego gazu ΔU = 3(pB·VB − pA·VA)/2. Sprawdź też skalę osi."),
+        probe("Jaką pracę wykonał gaz?", "J", 525, "Tak. To pole trapezu pod odcinkiem AB.",
+          "Pomnóż średnią dwóch wartości ciśnienia przez przyrost objętości.")
+      ],
+      link:{index:2,label:"Porównaj bilanse w zadaniu fizLOGOS 3.3"}
+    }
+  ],
+  own:[
+    {
+      plain:"Porównaj temperatury w stanach A i B. Potem wyjaśnij, czy wybór drogi AB albo ACB może zmienić ten stosunek.",
+      skill:"Wyznaczam stosunek temperatur i wskazuję, od czego ten stosunek zależy.",
+      hints:[
+        "Dla stanu A oraz B zaznacz na wykresie jedną wartość ciśnienia i jedną wartość objętości.",
+        "Temperatura jest proporcjonalna do iloczynu pV, jeśli liczba moli jest stała.",
+        "Porównaj iloczyny dla B i A. Zauważ, że obie drogi zaczynają się i kończą w tych samych stanach."
+      ],
+      explain:"Temperatura opisuje stan gazu. Jeżeli ilość gazu, ciśnienie i objętość w stanie B są takie same, temperatura w B jest taka sama na obu drogach.",
+      probes:[
+        probe("Jaki iloraz daje ciśnienie końcowe podzielone przez początkowe?", "", 2, "Tak. Ciśnienie rośnie dwukrotnie.", "Podziel 200 kPa przez 100 kPa."),
+        probe("Jaki iloraz daje objętość końcowa podzielona przez początkową?", "", 2.5, "Tak. Połącz teraz oba ilorazy.", "Podziel 5 dm³ przez 2 dm³.")
+      ],
+      link:{index:1,label:"Sprawdź tę samą zależność w zadaniu CKE 6.2"}
+    },
+    {
+      plain:"Policz osobno pole pod odcinkiem AB i pole pod łamaną ACB. Pole na tym wykresie odpowiada pracy wykonanej przez gaz.",
+      skill:"Porównuję pracę gazu na dwóch drogach na wykresie p(V).",
+      hints:[
+        "W obu drogach gaz ma tę samą zmianę objętości. Który odcinek jest pionowy?",
+        "Drogę AB opisuje trapez. Na drodze ACB pracę daje tylko poziomy odcinek CB.",
+        "Tu 1 kPa · 1 dm³ = 1 J. Możesz mnożyć wartości prosto z wykresu."
+      ],
+      explain:"Na pionowym odcinku ciśnienie może się zmieniać, a tłok się nie przesuwa. Brak zmiany objętości oznacza zerową pracę siły parcia.",
+      probes:[
+        probe("O ile zwiększa się objętość od A do B?", "dm³", 3, "Tak. To wspólna szerokość obu pól.", "Odejmij objętość w A od objętości w B."),
+        probe("Jaka jest praca na pionowym odcinku AC?", "J", 0, "Tak. Zmiana objętości wynosi zero.", "Sprawdź, czy punkty A i C mają tę samą współrzędną na osi V.")
+      ],
+      link:{index:2,label:"Znajdź pracę w bilansie zadania CKE 6.3"}
+    },
+    {
+      plain:"Ustal, ile ciepła gaz pobrał na każdej drodze. Wyjaśnij, dlaczego wyniki się różnią, choć stany początkowy i końcowy są takie same.",
+      skill:"Odróżniam wielkość zależną od stanów końcowych od wielkości zależnej od drogi.",
+      hints:[
+        "Stany A i B są wspólne. Ustal, co w bilansie musi być takie samo.",
+        "Na wykresie p(V) sprawdź pracę na każdej drodze. Porównaj ją z wynikami z zadania 3.2.",
+        "Do wspólnej ΔU dodaj pracę osobno dla AB i dla ACB. Różnica ciepeł powinna być równa różnicy prac."
+      ],
+      explain:"Zmiana energii wewnętrznej zależy od stanów A i B. Praca zależy od drogi. Jeśli gaz wykonuje więcej pracy przy tym samym przyroście energii wewnętrznej, musi pobrać więcej ciepła.",
+      probes:[
+        probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1200, "Tak. Ta sama wartość pasuje do obu dróg.",
+          "Użyj ΔU = 3(pB·VB − pA·VA)/2. Pamiętaj, że 1 kPa · 1 dm³ = 1 J.")
+      ],
+      reason:{
+        title:"Uzasadnij różnicę",question:"Dlaczego na drodze ACB gaz pobiera więcej ciepła?",
+        options:[
+          ["Wykonuje większą pracę przy tej samej zmianie energii wewnętrznej.", "Tak. Różnica ciepła wynosi tyle samo, co różnica pracy, czyli 150 J."],
+          ["Gaz kończy na drodze ACB w wyższej temperaturze.", "Na obu drogach gaz kończy w B, więc temperatura końcowa jest wspólna."],
+          ["Na pionowym odcinku AC gaz wykonuje dodatkową pracę.", "Na AC objętość jest stała. Porównaj pola pod drogami w zakresie, w którym objętość rzeczywiście rośnie."]
+        ]
+      },
+      link:{index:2,label:"Znajdź tę samą zasadę w zadaniu CKE 6.3"}
+    }
+  ]
+};

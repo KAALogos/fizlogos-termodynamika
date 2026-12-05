@@ -23,7 +23,10 @@
         <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
         <h1>Termodynamika<span>.</span></h1>
         <p class="lead">Zrozum fizykę na wykresie. Przećwicz ją w zadaniu CKE i sprawdź, czy umiesz użyć jej w nowej sytuacji.</p>
-        <a class="hero-cta" href="#pracownia" id="start-melting">Przejdź do lekcji o topnieniu <span aria-hidden="true">↓</span></a>
+        <div class="hero-links">
+          <a class="hero-cta" href="#pracownia" data-start-lesson="1" id="start-melting">Lekcja o topnieniu <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta hero-cta-new" href="#pracownia" data-start-lesson="2">Lekcja o pracy i cieple <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <canvas id="hero-diagram" width="640" height="230"></canvas>
@@ -44,7 +47,7 @@
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
-      <div id="melting-lesson" hidden></div>
+      <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
       <details class="transfer" id="bridge"><summary>Co łączy obie wiązki?</summary><p id="transfer"></p></details>
     </section>

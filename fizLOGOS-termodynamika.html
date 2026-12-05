@@ -33,6 +33,7 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
 .hero-inner{padding-block:29px 35px}.hero h1{letter-spacing:-.065em}.lead{max-width:530px}
 .hero-cta{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:8px 13px;border:1px solid #9583bf;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:720;background:#3a3153}
 .hero-cta:hover{background:#4b3b6b}.hero-cta span{font-size:17px}
+.hero-links{display:flex;flex-wrap:wrap;gap:7px 9px;margin-top:18px}.hero-links .hero-cta{margin-top:0}.hero-cta-new{background:#e8f4ec;color:#174731;border-color:#c8e6d3}.hero-cta-new:hover{background:#d3eddf;color:#174731}
 .workspace-head{row-gap:13px}.lab{scroll-margin-top:12px}
 .panel{box-shadow:0 12px 30px #2837590c;border-top-width:3px}
 .panel.cke{--accent:#55318e;--soft:#f1eafb}.panel.own{--accent:#17654d;--soft:#e1f3eb}
@@ -48,6 +49,12 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
 .phase-chart{padding:9px 10px 7px;margin:0;background:#fdfdfd;border-radius:12px;color:#2e3e58;border:1px solid #657799;min-width:0}
 .phase-chart>div{position:relative;max-width:490px;margin:auto}.phase-chart img{display:block;width:100%;height:auto}.phase-window{position:absolute;left:var(--start);width:var(--span);top:12%;bottom:15.5%;pointer-events:none;background:#39ba771a;box-shadow:inset 2px 0 #00835a70,inset -2px 0 #00835a70;border-bottom:3px solid #00835a;transition:left .2s,width .2s}
 .phase-chart figcaption{text-align:center;padding:5px 3px 4px;font-size:12px;font-weight:620}
+.work-lesson{background:radial-gradient(ellipse at right top,#29455a 0,transparent 68%),#182838;border-color:#354e61}.work-overlay{position:absolute;inset:0;pointer-events:none}
+.work-overlay.trapezoid{background:#6094ed65;clip-path:polygon(36.50% 84.67%,36.50% 55.62%,75.49% 26.57%,75.49% 84.67%)}
+.work-overlay.rectangle{background:#36b17b62;clip-path:polygon(36.50% 84.67%,36.50% 26.57%,75.49% 26.57%,75.49% 84.67%)}
+.work-overlay.states::before,.work-overlay.states::after{content:"";position:absolute;width:18px;height:18px;border:2px solid #176a54;border-radius:100%;transform:translate(-50%,-50%);background:#7ddcb230}
+.work-overlay.states::before{left:36.50%;top:55.62%}.work-overlay.states::after{left:75.49%;top:26.57%}
+.carried{border:1px solid #d5dfef;border-left:3px solid #4368a5;background:#f0f5fc;border-radius:8px;margin-top:8px;padding:10px 12px;color:#213b60;font-size:13px;line-height:1.55}.carried ul{padding-left:17px;margin:5px 0 8px}
 .plain-brief{margin:11px 0 9px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--soft);font-size:13px;color:var(--ink)}.plain-brief p{margin:4px 0 0;line-height:1.5}
 .why{margin:8px 0 13px}.why button{display:inline-flex;gap:8px;align-items:center}.why p{font-size:13px;line-height:1.55;margin:6px 0 0;padding:10px 12px;background:#f7f8fc;border-radius:8px}
 .hint-ladder{display:grid;gap:6px;list-style:none;padding:0;margin:10px 0 0}
@@ -80,7 +87,10 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
         <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
         <h1>Termodynamika<span>.</span></h1>
         <p class="lead">Zrozum fizykę na wykresie. Przećwicz ją w zadaniu CKE i sprawdź, czy umiesz użyć jej w nowej sytuacji.</p>
-        <a class="hero-cta" href="#pracownia" id="start-melting">Przejdź do lekcji o topnieniu <span aria-hidden="true">↓</span></a>
+        <div class="hero-links">
+          <a class="hero-cta" href="#pracownia" data-start-lesson="1" id="start-melting">Lekcja o topnieniu <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta hero-cta-new" href="#pracownia" data-start-lesson="2">Lekcja o pracy i cieple <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <canvas id="hero-diagram" width="640" height="230"></canvas>
@@ -101,7 +111,7 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
-      <div id="melting-lesson" hidden></div>
+      <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
       <details class="transfer" id="bridge"><summary>Co łączy obie wiązki?</summary><p id="transfer"></p></details>
     </section>
@@ -382,6 +392,130 @@ const meltingCoaching = {
   ]
 };
 
+const workPhases = [
+  {label:"Stany A i B",interval:"Porównaj końce",title:"Ta sama zmiana energii wewnętrznej",
+    text:"Gaz zaczyna w A i kończy w B. Na obu drogach zmiana temperatury jest taka sama, więc taka sama jest też zmiana energii wewnętrznej.",
+    eq:"ΔU = nCᵥΔT",meaning:"Tu liczą się temperatura początkowa i końcowa. Przebieg drogi nie zmienia ΔU.",
+    layer:"states",caption:"Wspólne stany A i B"},
+  {label:"Droga AB",interval:"Odcinek prosty",title:"Praca gazu to pole trapezu",
+    text:"Gaz rozpręża się, a ciśnienie rośnie liniowo. Na wykresie p(V) pole pod odcinkiem AB przedstawia pracę wykonaną przez gaz.",
+    eq:"Wg = (pA + pB)ΔV/2",meaning:"Pomnóż średnie ciśnienie na tym prostym odcinku przez zmianę objętości.",
+    layer:"trapezoid",caption:"Pole pod drogą AB"},
+  {label:"Droga ACB",interval:"Dwa odcinki",title:"Na odcinku AC praca gazu jest zerowa",
+    text:"Na AC objętość jest stała, więc praca jest zerowa. Na CB gaz rozpręża się przy stałym ciśnieniu. Pole pod CB jest prostokątem.",
+    eq:"Wg = pΔV",meaning:"Pole pod ACB jest większe niż pod AB. Przy tej samej ΔU gaz na drodze ACB pobiera więcej ciepła.",
+    layer:"rectangle",caption:"Pole pod drogą ACB"}
+];
+
+const workCoaching = {
+  cke:[
+    {
+      plain:"Sprawdź, jak na odcinku AB zmieniają się ciśnienie, objętość i temperatura. Potem zdecyduj, co dzieje się ze średnią szybkością cząsteczek.",
+      skill:"Łączę wykres ciśnienia z równaniem gazu doskonałego i ruchem cząsteczek.",
+      hints:[
+        "Czy prosta AB po przedłużeniu przechodzi przez początek układu?",
+        "Jeśli p jest proporcjonalne do V, iloczyn pV jest proporcjonalny do V².",
+        "Przy stałej liczbie moli T jest proporcjonalna do pV. Wyższa temperatura oznacza większą średnią energię kinetyczną ruchu cząsteczek."
+      ],
+      explain:"W tej przemianie rosną i ciśnienie, i objętość. Równanie pV = nRT wiąże oba parametry z temperaturą. W modelu gazu doskonałego wzrost temperatury oznacza też, że cząsteczki poruszają się średnio szybciej.",
+      probes:[
+        probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5,
+          "Tak. Ciśnienie i objętość rosną tu w tym samym stosunku.",
+          "Odczytaj ciśnienia w obu stanach i podziel wartość końcową przez początkową.")
+      ],
+      link:{index:0,label:"Porównaj temperatury w zadaniu fizLOGOS 3.1"}
+    },
+    {
+      plain:"Oblicz, ile razy temperatura w stanie B jest większa niż w A. Dla każdego stanu odczytaj z wykresu ciśnienie i objętość.",
+      skill:"Wyznaczam stosunek temperatur z iloczynów pV.",
+      hints:[
+        "Zapisz równanie gazu dla stanu A i dla stanu B.",
+        "Podziel równanie dla B przez równanie dla A. Liczba moli i stała gazowa się skrócą.",
+        "Podziel iloczyn pB·VB przez iloczyn pA·VA. Możesz użyć liczb odczytanych z osi w tej samej skali."
+      ],
+      explain:"Dla tej samej ilości gazu temperatura w kelwinach zależy od iloczynu ciśnienia i objętości. W ilorazie nie trzeba przeliczać skali osi, jeśli dla obu stanów jest taka sama.",
+      probes:[
+        probe("Ile razy rośnie objętość od A do B?", "", 2.5, "Tak. Objętość jest jednym z dwóch czynników.", "Odczytaj obie objętości i podziel końcową przez początkową."),
+        probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5, "Tak. Teraz połącz oba czynniki.", "Odczytaj oba ciśnienia i podziel końcowe przez początkowe.")
+      ],
+      link:{index:0,label:"Zastosuj tę metodę w zadaniu fizLOGOS 3.1"}
+    },
+    {
+      plain:"Oblicz, ile energii gaz pobrał w postaci ciepła. Ustal osobno zmianę energii wewnętrznej i pracę, którą gaz wykonał na zewnątrz.",
+      skill:"Łączę pracę z wykresu p(V) i zmianę energii wewnętrznej w jednym bilansie.",
+      hints:[
+        "Gaz się rozpręża. Sprawdź też, czy iloczyn pV, a więc temperatura, wzrósł.",
+        "Zmianę energii wewnętrznej oblicz z pB·VB − pA·VA. Pracę wyznacz z pola trapezu.",
+        "W tej konwencji Wg oznacza pracę wykonaną przez gaz. Zapisz Q = ΔU + Wg."
+      ],
+      explain:"Gaz pobiera ciepło. Część tej energii zwiększa jego energię wewnętrzną, a część gaz przekazuje otoczeniu przez pracę. Oba składniki trzeba uwzględnić.",
+      probes:[
+        probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1575,
+          "Tak. Poprawnie obliczasz przyrost energii wewnętrznej ze stanów A i B.",
+          "Dla tego gazu ΔU = 3(pB·VB − pA·VA)/2. Sprawdź też skalę osi."),
+        probe("Jaką pracę wykonał gaz?", "J", 525, "Tak. To pole trapezu pod odcinkiem AB.",
+          "Pomnóż średnią dwóch wartości ciśnienia przez przyrost objętości.")
+      ],
+      link:{index:2,label:"Porównaj bilanse w zadaniu fizLOGOS 3.3"}
+    }
+  ],
+  own:[
+    {
+      plain:"Porównaj temperatury w stanach A i B. Potem wyjaśnij, czy wybór drogi AB albo ACB może zmienić ten stosunek.",
+      skill:"Wyznaczam stosunek temperatur i wskazuję, od czego ten stosunek zależy.",
+      hints:[
+        "Dla stanu A oraz B zaznacz na wykresie jedną wartość ciśnienia i jedną wartość objętości.",
+        "Temperatura jest proporcjonalna do iloczynu pV, jeśli liczba moli jest stała.",
+        "Porównaj iloczyny dla B i A. Zauważ, że obie drogi zaczynają się i kończą w tych samych stanach."
+      ],
+      explain:"Temperatura opisuje stan gazu. Jeżeli ilość gazu, ciśnienie i objętość w stanie B są takie same, temperatura w B jest taka sama na obu drogach.",
+      probes:[
+        probe("Jaki iloraz daje ciśnienie końcowe podzielone przez początkowe?", "", 2, "Tak. Ciśnienie rośnie dwukrotnie.", "Podziel 200 kPa przez 100 kPa."),
+        probe("Jaki iloraz daje objętość końcowa podzielona przez początkową?", "", 2.5, "Tak. Połącz teraz oba ilorazy.", "Podziel 5 dm³ przez 2 dm³.")
+      ],
+      link:{index:1,label:"Sprawdź tę samą zależność w zadaniu CKE 6.2"}
+    },
+    {
+      plain:"Policz osobno pole pod odcinkiem AB i pole pod łamaną ACB. Pole na tym wykresie odpowiada pracy wykonanej przez gaz.",
+      skill:"Porównuję pracę gazu na dwóch drogach na wykresie p(V).",
+      hints:[
+        "W obu drogach gaz ma tę samą zmianę objętości. Który odcinek jest pionowy?",
+        "Drogę AB opisuje trapez. Na drodze ACB pracę daje tylko poziomy odcinek CB.",
+        "Tu 1 kPa · 1 dm³ = 1 J. Możesz mnożyć wartości prosto z wykresu."
+      ],
+      explain:"Na pionowym odcinku ciśnienie może się zmieniać, a tłok się nie przesuwa. Brak zmiany objętości oznacza zerową pracę siły parcia.",
+      probes:[
+        probe("O ile zwiększa się objętość od A do B?", "dm³", 3, "Tak. To wspólna szerokość obu pól.", "Odejmij objętość w A od objętości w B."),
+        probe("Jaka jest praca na pionowym odcinku AC?", "J", 0, "Tak. Zmiana objętości wynosi zero.", "Sprawdź, czy punkty A i C mają tę samą współrzędną na osi V.")
+      ],
+      link:{index:2,label:"Znajdź pracę w bilansie zadania CKE 6.3"}
+    },
+    {
+      plain:"Ustal, ile ciepła gaz pobrał na każdej drodze. Wyjaśnij, dlaczego wyniki się różnią, choć stany początkowy i końcowy są takie same.",
+      skill:"Odróżniam wielkość zależną od stanów końcowych od wielkości zależnej od drogi.",
+      hints:[
+        "Stany A i B są wspólne. Ustal, co w bilansie musi być takie samo.",
+        "Na wykresie p(V) sprawdź pracę na każdej drodze. Porównaj ją z wynikami z zadania 3.2.",
+        "Do wspólnej ΔU dodaj pracę osobno dla AB i dla ACB. Różnica ciepeł powinna być równa różnicy prac."
+      ],
+      explain:"Zmiana energii wewnętrznej zależy od stanów A i B. Praca zależy od drogi. Jeśli gaz wykonuje więcej pracy przy tym samym przyroście energii wewnętrznej, musi pobrać więcej ciepła.",
+      probes:[
+        probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1200, "Tak. Ta sama wartość pasuje do obu dróg.",
+          "Użyj ΔU = 3(pB·VB − pA·VA)/2. Pamiętaj, że 1 kPa · 1 dm³ = 1 J.")
+      ],
+      reason:{
+        title:"Uzasadnij różnicę",question:"Dlaczego na drodze ACB gaz pobiera więcej ciepła?",
+        options:[
+          ["Wykonuje większą pracę przy tej samej zmianie energii wewnętrznej.", "Tak. Różnica ciepła wynosi tyle samo, co różnica pracy, czyli 150 J."],
+          ["Gaz kończy na drodze ACB w wyższej temperaturze.", "Na obu drogach gaz kończy w B, więc temperatura końcowa jest wspólna."],
+          ["Na pionowym odcinku AC gaz wykonuje dodatkową pracę.", "Na AC objętość jest stała. Porównaj pola pod drogami w zakresie, w którym objętość rzeczywiście rośnie."]
+        ]
+      },
+      link:{index:2,label:"Znajdź tę samą zasadę w zadaniu CKE 6.3"}
+    }
+  ]
+};
+
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
 const allKeys = bundles.flatMap((b,i)=>["cke","own"].flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
@@ -395,6 +529,7 @@ const state = {
   view:["both","cke","own"].includes(cache.view)?cache.view:"both",
   exam:cache.exam===true,
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
+  workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
 };
@@ -406,7 +541,7 @@ const selected = side => {
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
-const coachingFor = side => state.topic===1&&!state.exam?meltingCoaching[side][selected(side)]:null;
+const coachingFor = side => state.exam?null:[null,meltingCoaching,workCoaching][state.topic]?.[side][selected(side)];
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -466,31 +601,36 @@ function renderChrome(){
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
   $("bridge").hidden=state.exam;
-  renderMeltingLesson();
+  renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
   updateProgress();
 }
 
-function renderMeltingLesson(){
-  const lesson=$("melting-lesson");
-  lesson.hidden=state.topic!==1||state.exam;
+function renderScienceLesson(){
+  const lesson=$("science-lesson"), work=state.topic===2;
+  lesson.hidden=state.topic===0||state.exam;
   if(lesson.hidden){lesson.replaceChildren();return;}
-  const p=meltingPhases[state.phase];
-  lesson.innerHTML=`<section class="melting-lesson" aria-labelledby="phase-title">
+  const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
+  const p=steps[index], image=work?"own-3":"own-2";
+  const caption=work?p.caption:`Zaznaczony ${p.interval.replace("Odcinek","odcinek")}`;
+  const alt=work?"Dwie drogi od stanu A do stanu B: odcinek AB i łamana ACB.":
+    "Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.";
+  lesson.innerHTML=`<section class="melting-lesson ${work?"work-lesson":""}" aria-labelledby="phase-title">
     <div class="phase-copy">
-      <p class="phase-label">Trzy odcinki jednego wykresu</p>
-      <div class="phase-switch" aria-label="Etap ogrzewania">${meltingPhases.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===state.phase}">${step.label}</button>`).join("")}</div>
+      <p class="phase-label">${work?"Dwie drogi między tymi samymi stanami":"Trzy odcinki jednego wykresu"}</p>
+      <div class="phase-switch" aria-label="${work?"Stany i drogi na wykresie":"Etap ogrzewania"}">${steps.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===index}">${step.label}</button>`).join("")}</div>
       <div class="phase-content" aria-live="polite">
         <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
         <p>${p.text}</p><p class="phase-equation"><strong>${p.eq}</strong><span>${p.meaning}</span></p>
       </div>
     </div>
     <figure class="phase-chart">
-      <div><img src="${ART["own-2"]}" alt="Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.">
-      <span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span></div>
-      <figcaption>Wykres z wiązki fizLOGOS · zaznaczony ${p.interval.replace("Odcinek","odcinek")}</figcaption>
+      <div><img src="${ART[image]}" alt="${alt}">
+      ${work?`<span class="work-overlay ${p.layer}" aria-hidden="true"></span>`:
+        `<span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
+      <figcaption>${caption} · wykres z wiązki fizLOGOS</figcaption>
     </figure>
   </section>`;
 }
@@ -529,15 +669,34 @@ function feedbackMarkup(task,answer,coaching){
     if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
+  const carried=state.topic===2&&task.id==="3.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik poprawny.":!coaching||adjusted?diagnose(field,n):
+    const message=ok?"Wynik poprawny.":carried[i]?"Liczby są zgodne z Twoim bilansem. Sprawdź pracę w poprzednim zadaniu.":!coaching||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
-  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
+  const previous=carried.filter(Boolean);
+  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>
+  ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 3.2</strong>
+  <ul>${previous.map(row=>`<li>${esc(row)}</li>`).join("")}</ul>
+  <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 3.2</button></aside>`:""}`;
+}
+
+function carriedWork(task,answer){
+  const workAnswer=state.answers["2-own-1"];
+  if(!workAnswer?.checked)return [];
+  const fmt=new Intl.NumberFormat("pl-PL",{maximumFractionDigits:4});
+  const workFields=bundles[2].own.tasks[1].fields;
+  return task.fields.map((field,i)=>{
+    const heat=parseNumber(answer.values[i]), work=parseNumber(workAnswer.values[i]);
+    if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
+      !near(field,heat,1200+work)||near(field,heat,field.expected))return null;
+    const path=i===0?"AB":"ACB";
+    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w 3.2. Sprawdź pole pod tą drogą.`;
+  });
 }
 
 function hintMarkup(task,answer,coach){
@@ -672,13 +831,15 @@ $("layout").addEventListener("click",event=>{
   const btn=event.target.closest("[data-view]");if(!btn)return;
   state.view=btn.dataset.view;update();
 });
-$("start-melting").addEventListener("click",()=>{
-  state.topic=1;state.exam=false;update();
+document.querySelectorAll("[data-start-lesson]").forEach(link=>{
+  link.addEventListener("click",()=>{state.topic=Number(link.dataset.startLesson);state.exam=false;update();});
 });
-$("melting-lesson").addEventListener("click",event=>{
+$("science-lesson").addEventListener("click",event=>{
   const button=event.target.closest("[data-phase]");if(!button)return;
-  state.phase=Number(button.dataset.phase);storage.save();renderMeltingLesson();
-  $("melting-lesson").querySelector(`[data-phase="${state.phase}"]`)?.focus({preventScroll:true});
+  const i=Number(button.dataset.phase);
+  if(state.topic===2)state.workPhase=i;else state.phase=i;
+  storage.save();renderScienceLesson();
+  $("science-lesson").querySelector(`[data-phase="${i}"]`)?.focus({preventScroll:true});
 });
 $("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
 $("panels").addEventListener("input",event=>{
@@ -740,6 +901,11 @@ $("panels").addEventListener("click",event=>{
   if(coach&&btn.dataset.action==="retry"){
     const input=btn.closest(".panel").querySelector("[data-value]");
     input.focus();input.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.action==="previous-work"){
+    state.tabs["2-own"]=1;
+    const selector=`${prefix}[data-task="1"]`;
+    update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
   }
   if(coach&&btn.dataset.related!==undefined){
     const target=side==="cke"?"own":"cke", i=Number(btn.dataset.related);

@@ -11,6 +11,7 @@ const state = {
   view:["both","cke","own"].includes(cache.view)?cache.view:"both",
   exam:cache.exam===true,
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
+  workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
 };
@@ -22,7 +23,7 @@ const selected = side => {
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
-const coachingFor = side => state.topic===1&&!state.exam?meltingCoaching[side][selected(side)]:null;
+const coachingFor = side => state.exam?null:[null,meltingCoaching,workCoaching][state.topic]?.[side][selected(side)];
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -82,31 +83,36 @@ function renderChrome(){
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
   $("bridge").hidden=state.exam;
-  renderMeltingLesson();
+  renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
   updateProgress();
 }
 
-function renderMeltingLesson(){
-  const lesson=$("melting-lesson");
-  lesson.hidden=state.topic!==1||state.exam;
+function renderScienceLesson(){
+  const lesson=$("science-lesson"), work=state.topic===2;
+  lesson.hidden=state.topic===0||state.exam;
   if(lesson.hidden){lesson.replaceChildren();return;}
-  const p=meltingPhases[state.phase];
-  lesson.innerHTML=`<section class="melting-lesson" aria-labelledby="phase-title">
+  const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
+  const p=steps[index], image=work?"own-3":"own-2";
+  const caption=work?p.caption:`Zaznaczony ${p.interval.replace("Odcinek","odcinek")}`;
+  const alt=work?"Dwie drogi od stanu A do stanu B: odcinek AB i łamana ACB.":
+    "Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.";
+  lesson.innerHTML=`<section class="melting-lesson ${work?"work-lesson":""}" aria-labelledby="phase-title">
     <div class="phase-copy">
-      <p class="phase-label">Trzy odcinki jednego wykresu</p>
-      <div class="phase-switch" aria-label="Etap ogrzewania">${meltingPhases.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===state.phase}">${step.label}</button>`).join("")}</div>
+      <p class="phase-label">${work?"Dwie drogi między tymi samymi stanami":"Trzy odcinki jednego wykresu"}</p>
+      <div class="phase-switch" aria-label="${work?"Stany i drogi na wykresie":"Etap ogrzewania"}">${steps.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===index}">${step.label}</button>`).join("")}</div>
       <div class="phase-content" aria-live="polite">
         <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
         <p>${p.text}</p><p class="phase-equation"><strong>${p.eq}</strong><span>${p.meaning}</span></p>
       </div>
     </div>
     <figure class="phase-chart">
-      <div><img src="${ART["own-2"]}" alt="Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.">
-      <span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span></div>
-      <figcaption>Wykres z wiązki fizLOGOS · zaznaczony ${p.interval.replace("Odcinek","odcinek")}</figcaption>
+      <div><img src="${ART[image]}" alt="${alt}">
+      ${work?`<span class="work-overlay ${p.layer}" aria-hidden="true"></span>`:
+        `<span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
+      <figcaption>${caption} · wykres z wiązki fizLOGOS</figcaption>
     </figure>
   </section>`;
 }
@@ -145,15 +151,34 @@ function feedbackMarkup(task,answer,coaching){
     if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
+  const carried=state.topic===2&&task.id==="3.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik poprawny.":!coaching||adjusted?diagnose(field,n):
+    const message=ok?"Wynik poprawny.":carried[i]?"Liczby są zgodne z Twoim bilansem. Sprawdź pracę w poprzednim zadaniu.":!coaching||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
-  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
+  const previous=carried.filter(Boolean);
+  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>
+  ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 3.2</strong>
+  <ul>${previous.map(row=>`<li>${esc(row)}</li>`).join("")}</ul>
+  <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 3.2</button></aside>`:""}`;
+}
+
+function carriedWork(task,answer){
+  const workAnswer=state.answers["2-own-1"];
+  if(!workAnswer?.checked)return [];
+  const fmt=new Intl.NumberFormat("pl-PL",{maximumFractionDigits:4});
+  const workFields=bundles[2].own.tasks[1].fields;
+  return task.fields.map((field,i)=>{
+    const heat=parseNumber(answer.values[i]), work=parseNumber(workAnswer.values[i]);
+    if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
+      !near(field,heat,1200+work)||near(field,heat,field.expected))return null;
+    const path=i===0?"AB":"ACB";
+    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w 3.2. Sprawdź pole pod tą drogą.`;
+  });
 }
 
 function hintMarkup(task,answer,coach){
@@ -288,13 +313,15 @@ $("layout").addEventListener("click",event=>{
   const btn=event.target.closest("[data-view]");if(!btn)return;
   state.view=btn.dataset.view;update();
 });
-$("start-melting").addEventListener("click",()=>{
-  state.topic=1;state.exam=false;update();
+document.querySelectorAll("[data-start-lesson]").forEach(link=>{
+  link.addEventListener("click",()=>{state.topic=Number(link.dataset.startLesson);state.exam=false;update();});
 });
-$("melting-lesson").addEventListener("click",event=>{
+$("science-lesson").addEventListener("click",event=>{
   const button=event.target.closest("[data-phase]");if(!button)return;
-  state.phase=Number(button.dataset.phase);storage.save();renderMeltingLesson();
-  $("melting-lesson").querySelector(`[data-phase="${state.phase}"]`)?.focus({preventScroll:true});
+  const i=Number(button.dataset.phase);
+  if(state.topic===2)state.workPhase=i;else state.phase=i;
+  storage.save();renderScienceLesson();
+  $("science-lesson").querySelector(`[data-phase="${i}"]`)?.focus({preventScroll:true});
 });
 $("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
 $("panels").addEventListener("input",event=>{
@@ -356,6 +383,11 @@ $("panels").addEventListener("click",event=>{
   if(coach&&btn.dataset.action==="retry"){
     const input=btn.closest(".panel").querySelector("[data-value]");
     input.focus();input.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.action==="previous-work"){
+    state.tabs["2-own"]=1;
+    const selector=`${prefix}[data-task="1"]`;
+    update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
   }
   if(coach&&btn.dataset.related!==undefined){
     const target=side==="cke"?"own":"cke", i=Number(btn.dataset.related);
