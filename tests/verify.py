@@ -82,6 +82,41 @@ with sync_playwright() as pw:
             for j in range(3):
                 side.locator(f'[data-task="{j}"]').click()
                 assert side.locator(".prompt").inner_text()
+    def answer(panel, task, values):
+        panel.locator(f'[data-task="{task}"]').click()
+        for i, value in enumerate(values):
+            panel.locator(f'input[data-value="{i}"]').fill(value)
+        panel.locator("[data-action=check]").click()
+        return panel.locator("[data-message]").inner_text()
+
+    cases = [
+        (0, cke, 2, ["5"], "1/1 poprawnych"),
+        (0, cke, 2, ["-5"], "Wartość bezwzględna jest poprawna"),
+        (0, cke, 2, ["3"], "użyj Cₚ = Cᵥ + R"),
+        (1, cke, 0, ["336000"], "Wartość jest poprawna w J/kg"),
+        (1, cke, 0, ["3,36·10^5"], "podziel wynik przez 1000"),
+        (1, cke, 0, ["378"], "chwili końcowej"),
+        (1, cke, 1, ["2,05"], "1/1 poprawnych"),
+        (1, cke, 1, ["1,9"], "1/1 poprawnych"),
+        (1, cke, 1, ["0,5"], "odwrotny stosunek"),
+        (1, own, 1, ["100000"], "Wartość jest poprawna w J/kg"),
+        (1, own, 1, ["120"], "mocy całej grzałki"),
+        (1, own, 2, ["1,3"], "1/1 poprawnych"),
+        (1, own, 2, ["0,75"], "Odwróciłeś iloraz"),
+        (2, cke, 2, ["2,1"], "Wartość jest poprawna w kJ"),
+        (2, cke, 2, ["2625"], "tylko przemiany izobarycznej"),
+        (2, cke, 2, ["1050"], "Odjąłeś pracę"),
+        (2, own, 0, ["6,25"], "początek układu"),
+        (2, own, 0, ["2,5"], "stosunek objętości"),
+        (2, own, 2, ["1650", "600"], "To praca"),
+        (2, own, 2, ["1650", "1200"], "Na drodze ACB gaz wykonuje też pracę"),
+        (2, own, 2, ["1,65", "1,8"], "Wartość jest poprawna w kJ"),
+        (2, own, 2, ["1650", "1800"], "2/2 poprawnych"),
+    ]
+    for topic, side, task, values, expected in cases:
+        page.locator(f'button[data-topic="{topic}"]').click()
+        text = answer(side, task, values)
+        assert expected in text, (topic, task, values, text)
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
@@ -89,4 +124,4 @@ with sync_playwright() as pw:
     boxes = mobile.locator(".panel").all()
     assert boxes[1].bounding_box()["y"] > boxes[0].bounding_box()["y"]
     browser.close()
-print("18 pozycji, tryby nauki i egzaminu, liczby i ułamki, szkic, powiększanie, zapis po odświeżeniu i widok mobilny: OK")
+print("18 pozycji, tryby nauki i egzaminu, liczby i ułamki, szkic, powiększanie, zapis po odświeżeniu, jednostki, znak, zaokrąglenia, typowe błędy i widok mobilny: OK")

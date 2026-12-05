@@ -40,11 +40,19 @@ function evaluate(task,answer){
     const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
     return {matches,count,score};
   }
-  const matches=task.fields.map((field,i)=>{
-    const observed=parseNumber(answer.values[i]);
-    return Number.isFinite(observed)&&Math.abs(observed-field.expected)<=field.tol;
-  });
+  const matches=task.fields.map((field,i)=>near(field,parseNumber(answer.values[i]),field.expected));
   return {matches,count:matches.filter(Boolean).length,score:null};
+}
+
+const near=(field,observed,target)=>Number.isFinite(observed)&&Math.abs(observed-target)<=field.tol+1e-9;
+
+function diagnose(field,n){
+  const common=Object.entries(field.common).find(([value])=>near(field,n,Number(value)));
+  if(common)return common[1];
+  const scale=(field.scales||[]).find(s=>near(field,n/s.factor,field.expected));
+  if(scale)return `Wartość jest poprawna w ${scale.unit}. Pole wymaga ${field.unit}: ${scale.factor>1?`podziel wynik przez ${scale.factor}`:`pomnóż wynik przez ${Math.round(1/scale.factor)}`}.`;
+  if(field.expected>0&&near(field,-n,field.expected))return "Wartość bezwzględna jest poprawna. Polecenie pyta o ilość, więc podaj liczbę dodatnią. Znak minus wynika z przyjętej konwencji, a nie z błędu w obliczeniach.";
+  return "Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
 }
 
 function drawHero(){
@@ -112,9 +120,8 @@ function feedbackMarkup(task,answer){
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
   const list=matches.map((ok,i)=>{
-    const field=task.fields[i], n=parseNumber(answer.values[i]);
-    const clue=field.common[String(n)]||"Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
-    return `<li><strong>${esc(field.label)}</strong> · ${ok?"wynik poprawny":esc(clue)}</li>`;
+    const field=task.fields[i];
+    return `<li><strong>${esc(field.label)}</strong> · ${ok?"wynik poprawny":esc(diagnose(field,parseNumber(answer.values[i])))}</li>`;
   }).join("");
   return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
 }
