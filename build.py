@@ -1,0 +1,36 @@
+import argparse
+import base64
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "src"
+ASSETS = ("cke-1", "cke-2", "cke-3", "cke-options", "own-1", "own-2", "own-3")
+
+
+def build(output):
+    assets = {
+        name: "data:image/png;base64," + base64.b64encode(
+            (SOURCE / "assets" / f"{name}.png").read_bytes()
+        ).decode("ascii")
+        for name in ASSETS
+    }
+    replacements = {
+        "__STYLE__": (SOURCE / "style.css").read_text("utf8"),
+        "__TASKS__": (SOURCE / "tasks.js").read_text("utf8"),
+        "__APP__": (SOURCE / "app.js").read_text("utf8"),
+        "__IMAGES__": json.dumps(assets),
+    }
+    html = (SOURCE / "layout.html").read_text("utf8")
+    for token, value in replacements.items():
+        if html.count(token) != 1:
+            raise ValueError(f"Oczekiwano jednego znacznika {token}")
+        html = html.replace(token, value, 1)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(html, encoding="utf8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Zbuduj samodzielny HTML projektu fizLOGOS.")
+    parser.add_argument("--output", type=Path, default=ROOT / "fizLOGOS-termodynamika.html")
+    build(parser.parse_args().output)

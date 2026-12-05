@@ -1,0 +1,243 @@
+const $ = id => document.getElementById(id);
+const STORAGE = "fizlogos.termolab.v1";
+const allKeys = bundles.flatMap((b,i)=>["cke","own"].flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
+const storage = {
+  load(){try{return JSON.parse(localStorage.getItem(STORAGE)) || {};}catch{return {};}},
+  save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{/* plik może działać bez zapisu */}}
+};
+const cache = storage.load();
+const state = {
+  topic:Number.isInteger(cache.topic)&&bundles[cache.topic]?cache.topic:0,
+  view:["both","cke","own"].includes(cache.view)?cache.view:"both",
+  exam:cache.exam===true,
+  tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
+  answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
+};
+const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const selected = side => {
+  const i = state.tabs[`${state.topic}-${side}`];
+  return Number.isInteger(i)&&i>=0&&i<3?i:0;
+};
+const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
+const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
+const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
+
+function parseNumber(raw) {
+  const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
+  const literal="[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
+  const fraction=new RegExp(`^(${literal})/(${literal})$`);
+  const power=new RegExp(`^(${literal})\\*10\\^([+-]?\\d+)$`);
+  const expression=cleaned.match(fraction), scientific=cleaned.match(power);
+  if(expression)return Number(expression[1])/Number(expression[2]);
+  if(scientific)return Number(scientific[1])*10**Number(scientific[2]);
+  return new RegExp(`^${literal}$`).test(cleaned)?Number(cleaned):NaN;
+}
+
+function evaluate(task,answer){
+  if(task.correct){
+    const matches=task.correct.map((x,i)=>x===answer.values[i]);
+    const count=matches.filter(Boolean).length;
+    const score=task.method?null:task.max===2&&matches.length===3?Math.max(0,count-1):count===matches.length?task.max:0;
+    return {matches,count,score};
+  }
+  const matches=task.fields.map((field,i)=>{
+    const observed=parseNumber(answer.values[i]);
+    return Number.isFinite(observed)&&Math.abs(observed-field.expected)<=field.tol;
+  });
+  return {matches,count:matches.filter(Boolean).length,score:null};
+}
+
+function drawHero(){
+  const canvas=$("hero-diagram"), c=canvas.getContext("2d");
+  if(!c)return;
+  c.strokeStyle="#4a3b63";c.lineWidth=1;
+  for(let x=14;x<640;x+=29){c.beginPath();c.moveTo(x,7);c.lineTo(x,213);c.stroke();}
+  for(let y=10;y<228;y+=29){c.beginPath();c.moveTo(14,y);c.lineTo(620,y);c.stroke();}
+  c.strokeStyle="#b49af2";c.lineWidth=1.6;
+  c.beginPath();c.moveTo(67,18);c.lineTo(67,198);c.lineTo(615,198);c.stroke();
+  function curve(points,color){
+    c.strokeStyle=color;c.lineWidth=3.4;c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(p=>c.lineTo(...p));c.stroke();
+    points.forEach(([x,y])=>{c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle=color;c.fill();});
+  }
+  curve([[112,170],[223,82],[427,82],[552,32]],"#bc9dff");
+  curve([[112,170],[223,132],[427,132],[552,63]],"#85e1ba");
+  c.font="italic 24px Georgia";c.fillStyle="#ddd0f4";c.fillText("T",42,30);c.fillText("t",611,224);
+}
+
+function renderChrome(){
+  const b=bundles[state.topic];
+  $("topics").innerHTML=bundles.map((item,i)=>`<button class="topic" type="button" data-topic="${i}" aria-current="${i===state.topic}">
+  <span class="formula" aria-hidden="true">${item.icon}</span><span><strong>${item.title}</strong><small>${item.tag}</small></span></button>`).join("");
+  $("topic-tag").textContent=b.tag;
+  $("topic-title").textContent=b.title;
+  $("transfer").textContent=b.transfer;
+  $("bridge").hidden=state.exam;
+  $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
+  $("mode").setAttribute("aria-pressed",state.exam);
+  document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
+  updateProgress();
+}
+
+function updateProgress(){
+  const n=allKeys.filter(key=>state.answers[key]?.checked).length;
+  $("progress").textContent=`${n} / ${allKeys.length} oddanych`;
+}
+
+function diagram(key,alt,extra=""){
+  return `<button class="diagram ${extra}" type="button" data-zoom="${key}" aria-label="Powiększ wykres">
+    <img alt="${esc(alt)}" src="${ART[key]}"><span class="zoom-icon" aria-hidden="true">+</span></button>`;
+}
+
+function choicesMarkup(task,answer,side){
+  const choices=task.choices||["P","F"];
+  return `<div class="choice-list">${task.options.map((line,i)=>`<fieldset class="choice-row"><legend>${esc(line)}</legend>
+    <div class="choices">${choices.map(ch=>`<label><input type="radio" name="${side}-${i}" value="${ch}" data-value="${i}"
+      ${answer.values[i]===ch?"checked":""} aria-label="${ch==="P"?"Prawda":ch==="F"?"Fałsz":ch}"><span>${ch}</span></label>`).join("")}</div></fieldset>`).join("")}</div>`;
+}
+
+function fieldsMarkup(task,answer){
+  return task.fields.map((field,i)=>`<label class="number-row"><span>${esc(field.label)}</span>
+    <span class="number-box"><input data-value="${i}" value="${esc(answer.values[i])}" autocomplete="off" inputmode="text"
+      placeholder="np. 2,5" spellcheck="false"><span class="unit">${esc(field.unit)}</span></span></label>`).join("");
+}
+
+function feedbackMarkup(task,answer){
+  if(!answer.checked)return "";
+  if(state.exam)return '<div class="response">Odpowiedź zapisana. Wróć do trybu nauki, aby ją omówić.</div>';
+  const {matches,count,score}=evaluate(task,answer);
+  if(task.correct){
+    const message=score===null
+      ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
+      :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
+    return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
+  }
+  const list=matches.map((ok,i)=>{
+    const field=task.fields[i], n=parseNumber(answer.values[i]);
+    const clue=field.common[String(n)]||"Wynik różni się od klucza. Skorzystaj ze wskazówki i sprawdź zależność oraz jednostkę.";
+    return `<li><strong>${esc(field.label)}</strong> · ${ok?"wynik poprawny":esc(clue)}</li>`;
+  }).join("");
+  return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
+}
+
+function renderPanel(side){
+  const b=bundles[state.topic][side], task=taskFor(side), ans=answerFor(side);
+  const official=side==="cke";
+  const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
+  return `<article class="panel ${side}" data-side="${side}">
+    <div class="panel-inner">
+      <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
+      <h3>${b.name}</h3><p class="intro">${esc(b.intro)}</p>
+      ${diagram(b.img,b.alt)}
+      <div class="meta-links">${official?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:"<span>Formuła 2023 · PP 2024</span>"}</div>
+      <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
+       ${state.answers[idOf(side,i)]?.checked?'<span class="done" aria-label="zapisane">✓</span>':""}</button>`).join("")}</div>
+      <div class="task-head"><h4>${task.title}</h4><span class="points">0–${task.max} pkt</span></div>
+      <p class="prompt">${esc(task.prompt)}</p>
+      ${task.extra?diagram(task.extra,"Cztery warianty wykresu oznaczone A, B, C i D.","task-extra"):""}
+      ${task.correct?choicesMarkup(task,ans,side):fieldsMarkup(task,ans)}
+      ${task.drawing?'<div class="sketch"><canvas width="510" height="250" aria-label="Pole szkicu p od V; alternatywnie opisz szkic w polu rozumowania"></canvas><div class="sketch-bar"><span>Szkicuj myszą lub dotykiem.</span><button type="button" class="quiet" data-action="clear-sketch">Wyczyść szkic</button></div></div>':""}
+      ${!task.correct||task.method?`<label class="notes">Tok rozumowania<textarea data-note placeholder="Zapisz użyte zależności i wnioski.">${esc(ans.note)}</textarea></label>`:""}
+      <div class="actions">
+        <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
+        ${state.exam?"":'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Dalej →</button>':""}
+      </div>
+      <div data-message role="status">${!state.exam&&ans.hint?`<div class="hint"><strong>Wskazówka.</strong> ${esc(task.hint)}</div>`:""}${feedbackMarkup(task,ans)}</div>
+      ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
+       <p>${esc(solution)}</p>${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${esc(line)}</label>`).join("")}`:""}
+       <p class="task-standard">${esc(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
+      <p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>
+    </div>
+  </article>`;
+}
+
+function sketch(canvas,answer){
+  const c=canvas.getContext("2d");
+  if(!c)return;
+  const w=canvas.width,h=canvas.height,x0=45,y0=215,dx=120,dy=43;
+  function draw(){
+    c.clearRect(0,0,w,h);c.lineWidth=1;c.strokeStyle="#e0dde8";
+    for(let i=0;i<=6;i++){c.beginPath();c.moveTo(x0+i*dx/2,20);c.lineTo(x0+i*dx/2,y0);c.stroke();}
+    for(let i=0;i<=4;i++){c.beginPath();c.moveTo(x0,y0-i*dy);c.lineTo(460,y0-i*dy);c.stroke();}
+    c.strokeStyle="#22203a";c.beginPath();c.moveTo(x0,18);c.lineTo(x0,y0);c.lineTo(475,y0);c.stroke();
+    c.fillStyle="#24203a";c.font="15px Georgia";c.fillText("p / p₁",7,24);c.fillText("V / V₁",451,240);
+    for(let i=0;i<=3;i++)c.fillText(String(i),x0+i*dx-4,234);
+    for(let i=1;i<=4;i++)c.fillText(String(i),x0-23,y0-i*dy+5);
+    c.lineWidth=2.5;c.strokeStyle="#6944aa";c.lineCap="round";c.lineJoin="round";
+    for(const stroke of answer.strokes){if(!stroke.length)continue;c.beginPath();c.moveTo(...stroke[0]);stroke.slice(1).forEach(p=>c.lineTo(...p));c.stroke();}
+  }
+  let active;
+  function point(e){
+    const r=canvas.getBoundingClientRect();
+    return [Math.round((e.clientX-r.left)*w/r.width),Math.round((e.clientY-r.top)*h/r.height)];
+  }
+  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);active=[point(e)];answer.strokes.push(active);draw();});
+  canvas.addEventListener("pointermove",e=>{if(active&&active.length<3000){active.push(point(e));draw();}});
+  const end=()=>{active=null;storage.save();};
+  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);draw();
+}
+
+function renderPanels(){
+  const sides=state.view==="both"?["cke","own"]:[state.view];
+  $("panels").classList.toggle("single",sides.length===1);
+  $("panels").innerHTML=sides.map(renderPanel).join("");
+  $("panels").querySelectorAll(".sketch canvas").forEach(canvas=>sketch(canvas,answerFor(canvas.closest("[data-side]").dataset.side)));
+}
+
+function update({focusSelector}={}){
+  storage.save();renderChrome();renderPanels();
+  if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
+}
+
+$("topics").addEventListener("click",event=>{
+  const btn=event.target.closest("[data-topic]");if(!btn)return;
+  state.topic=Number(btn.dataset.topic);$("bridge").open=false;
+  update({focusSelector:`[data-topic="${state.topic}"]`});
+});
+$("layout").addEventListener("click",event=>{
+  const btn=event.target.closest("[data-view]");if(!btn)return;
+  state.view=btn.dataset.view;update();
+});
+$("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
+$("panels").addEventListener("input",event=>{
+  const node=event.target, panel=node.closest("[data-side]");if(!panel)return;
+  const answer=answerFor(panel.dataset.side);
+  if(node.hasAttribute("data-value")){answer.values[node.dataset.value]=node.value;answer.checked=false;}
+  else if(node.hasAttribute("data-note"))answer.note=node.value;
+  else if(node.hasAttribute("data-method"))answer.method[node.dataset.method]=node.checked;
+  else return;
+  if(node.hasAttribute("data-value")){
+    panel.querySelector("[data-message]").innerHTML=answer.hint&&!state.exam?`<div class="hint"><strong>Wskazówka.</strong> ${esc(taskFor(panel.dataset.side).hint)}</div>`:"";
+    panel.querySelector('[aria-current="step"] .done')?.remove();
+  }
+  updateProgress();storage.save();
+});
+$("panels").addEventListener("click",event=>{
+  const btn=event.target.closest("button");if(!btn)return;
+  const side=btn.closest("[data-side]")?.dataset.side;if(!side)return;
+  const task=taskFor(side), answer=answerFor(side), prefix=`[data-side="${side}"] `;
+  if(btn.dataset.zoom){
+    const dialog=$("zoom"),img=dialog.querySelector("img");
+    img.src=ART[btn.dataset.zoom];img.alt=btn.querySelector("img").alt;dialog.showModal();return;
+  }
+  if(btn.hasAttribute("data-task")||btn.dataset.action==="next"){
+    const next=btn.hasAttribute("data-task")?Number(btn.dataset.task):selected(side)+1;
+    state.tabs[`${state.topic}-${side}`]=next;
+    update({focusSelector:`${prefix}[data-task="${next}"]`});return;
+  }
+  if(btn.dataset.action==="hint"){answer.hint=!answer.hint;update({focusSelector:`${prefix}[data-action="hint"]`});return;}
+  if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
+  if(btn.dataset.action==="check"){
+    const size=task.correct?.length??task.fields.length;
+    if(Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim()).some(v=>!v)){
+      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Uzupełnij wszystkie pola odpowiedzi.</div>';return;
+    }
+    if(task.fields&&task.fields.some((_,i)=>!Number.isFinite(parseNumber(answer.values[i])))){
+      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
+    }
+    answer.checked=true;update({focusSelector:`${prefix}[data-action="check"]`});
+  }
+});
+$("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
+drawHero();
+update();

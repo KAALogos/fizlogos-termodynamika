@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>fizLOGOS · Termodynamika</title>
+<meta name="description" content="Porównaj wiązki maturalne CKE z zadaniami fizLOGOS. Rozwiązuj, sprawdzaj i wracaj do wykresu.">
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#pracownia">Przejdź do zadań</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#" aria-label="fizLOGOS — początek strony"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
+    <div class="top-right"><span class="exam-tag">Fizyka rozszerzona</span><span class="progress-label" id="progress"></span></div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
+        <h1>Termodynamika<span>.</span></h1>
+        <p class="lead">Rozwiąż wiązkę CKE, a potem sprawdź tę samą umiejętność w nowym zadaniu fizLOGOS.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <canvas id="hero-diagram" width="640" height="230"></canvas>
+      </div>
+    </div>
+  </section>
+  <div class="wrap lab" id="pracownia">
+    <div id="topics" class="topics" aria-label="Wiązki termodynamiki"></div>
+    <section class="workspace" aria-labelledby="topic-title">
+      <div class="workspace-head">
+        <div><p class="small-tag" id="topic-tag"></p><h2 id="topic-title"></h2></div>
+        <div class="controls">
+          <div class="seg" id="layout" aria-label="Widok zadań">
+            <button type="button" data-view="both"><span class="wide-label">Obok siebie</span><span class="narrow-label">Obie wiązki</span></button>
+            <button type="button" data-view="cke">CKE</button>
+            <button type="button" data-view="own">fizLOGOS</button>
+          </div>
+          <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
+        </div>
+      </div>
+      <div id="panels" class="compare"></div>
+      <details class="transfer" id="bridge"><summary>Co łączy obie wiązki?</summary><p id="transfer"></p></details>
+    </section>
+  </div>
+</main>
+<footer class="wrap footer"><strong>fizLOGOS</strong><span>Podstawa programowa 2024 · Odpowiedzi zapisywane lokalnie w tej przeglądarce</span></footer>
+<dialog id="zoom"><form method="dialog"><button class="close" value="close" aria-label="Zamknij wykres">×</button></form><img alt=""></dialog>
+<script>const ART=__IMAGES__;
+__TASKS__
+__APP__</script>
+</body>
+</html>

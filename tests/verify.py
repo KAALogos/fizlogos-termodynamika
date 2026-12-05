@@ -1,0 +1,92 @@
+from os import environ
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+target = (root / "fizLOGOS-termodynamika.html").as_uri()
+edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=browser_path, headless=True)
+    page = browser.new_page(viewport={"width": 1440, "height": 1024})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(target)
+    page.locator(".panel").last.wait_for()
+    assert page.title() == "fizLOGOS · Termodynamika"
+    assert page.locator(".panel").count() == 2
+    for image in page.locator(".diagram img").all():
+        assert image.evaluate("(img) => img.complete && img.naturalWidth > 100")
+
+    cke = page.locator(".panel.cke")
+    own = page.locator(".panel.own")
+    cke.locator("[data-action=check]").click()
+    assert "Uzupełnij" in cke.locator("[data-message]").inner_text()
+    assert page.locator("#progress").inner_text() == "0 / 18 oddanych"
+    for i, token in enumerate(("P", "F", "P")):
+        cke.locator(f'input[data-value="{i}"][value="{token}"]').check()
+    cke.locator("[data-action=check]").click()
+    assert "2/2 pkt" in cke.locator("[data-message]").inner_text()
+    assert page.locator("#progress").inner_text() == "1 / 18 oddanych"
+    cke.locator("[data-action=hint]").click()
+    assert "V ∝ T/p" in cke.locator(".hint").inner_text()
+    own.locator('[data-task="1"]').click()
+    own.locator("[data-value]").fill("4/9")
+    own.locator("[data-note]").fill("W stanie A i D T jest identyczne, więc V ∝ 1/p.")
+    own.locator("[data-action=check]").click()
+    assert "1/1 poprawnych" in own.locator("[data-message]").inner_text()
+    own.locator("[data-value]").fill("2,25")
+    own.locator("[data-action=check]").click()
+    assert "odwrotny stosunek" in own.locator("[data-message]").inner_text()
+    own.locator("[data-value]").fill("x")
+    own.locator("[data-action=check]").click()
+    assert "Wpisz liczbę" in own.locator("[data-message]").inner_text()
+    own.locator("[data-value]").fill("4/9")
+    own.locator("[data-action=check]").click()
+    page.reload()
+    assert own.locator("[data-value]").input_value() == "4/9"
+    assert "identyczne" in own.locator("[data-note]").input_value()
+    assert page.locator("#progress").inner_text() == "2 / 18 oddanych"
+
+    cke.locator('[data-task="1"]').click()
+    box = cke.locator(".sketch canvas").bounding_box()
+    page.mouse.move(box["x"] + 30, box["y"] + 30)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 100, box["y"] + 65, steps=3)
+    page.mouse.up()
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['0-cke-1'].strokes[0].length") > 1
+    cke.locator("[data-action=clear-sketch]").click()
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['0-cke-1'].strokes.length") == 0
+    page.locator("#mode").click()
+    assert page.locator(".solution, [data-action=hint], .meta-links a:nth-child(2)").count() == 0
+    own.locator("[data-action=check]").click()
+    assert "Odpowiedź zapisana" in own.locator("[data-message]").inner_text()
+    page.locator("#mode").click()
+    page.locator('button[data-view="own"]').click()
+    assert page.locator(".panel").count() == 1
+    page.locator('button[data-view="both"]').click()
+    page.locator('button[data-topic="1"]').click()
+    cke.locator('[data-task="2"]').click()
+    assert cke.locator(".diagram").count() == 2
+    cke.locator(".diagram.task-extra").click()
+    assert page.locator("dialog").is_visible()
+    page.keyboard.press("Escape")
+    assert not page.locator("dialog").is_visible()
+    cke.locator('input[value="D"]').check()
+    cke.locator("[data-action=check]").click()
+    assert "1/1 pkt" in cke.locator("[data-message]").inner_text()
+
+    for i in range(3):
+        page.locator(f'button[data-topic="{i}"]').click()
+        for side in (cke, own):
+            for j in range(3):
+                side.locator(f'[data-task="{j}"]').click()
+                assert side.locator(".prompt").inner_text()
+    assert not errors, errors
+    mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    mobile.goto(target)
+    assert mobile.evaluate("document.documentElement.scrollWidth") == 390
+    boxes = mobile.locator(".panel").all()
+    assert boxes[1].bounding_box()["y"] > boxes[0].bounding_box()["y"]
+    browser.close()
+print("18 pozycji, tryby nauki i egzaminu, liczby i ułamki, szkic, powiększanie, zapis po odświeżeniu i widok mobilny: OK")
