@@ -27,6 +27,42 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
 .narrow-label{display:none}
 @media(min-width:711px){.hero-inner{min-height:222px;padding-block:25px 31px}.hero h1{font-size:clamp(46px,6.1vw,86px)}.hero-art{width:min(100%,440px)}.topics{margin-bottom:24px}.intro{min-height:44px}.diagram{height:clamp(210px,23vw,255px)}.task-extra{height:clamp(190px,29vw,320px)}}
 @media(max-width:710px){.narrow-label{display:inline}.wide-label{display:none}}
+
+:root{--ink:#172238;--muted:#545e73;--paper:#f5f5f8;--line:#dfe3ec;--nav:#11182a}
+.hero{background:radial-gradient(ellipse at 86% 45%,#353058 0,transparent 58%),linear-gradient(112deg,#11182a,#241d3b);isolation:isolate}
+.hero-inner{padding-block:29px 35px}.hero h1{letter-spacing:-.065em}.lead{max-width:530px}
+.hero-cta{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:8px 13px;border:1px solid #9583bf;border-radius:8px;color:#fff;text-decoration:none;font-size:13px;font-weight:720;background:#3a3153}
+.hero-cta:hover{background:#4b3b6b}.hero-cta span{font-size:17px}
+.workspace-head{row-gap:13px}.lab{scroll-margin-top:12px}
+.panel{box-shadow:0 12px 30px #2837590c;border-top-width:3px}
+.panel.cke{--accent:#55318e;--soft:#f1eafb}.panel.own{--accent:#17654d;--soft:#e1f3eb}
+.melting-lesson{display:grid;grid-template-columns:1.04fr 1fr;gap:clamp(16px,3vw,40px);margin:0 0 22px;padding:clamp(17px,2.4vw,27px);border:1px solid #263451;border-radius:20px;align-items:center;background:radial-gradient(ellipse at right top,#314466 0,transparent 63%),#16223a;color:white;box-shadow:0 13px 32px #1e2b5220}
+.phase-copy{min-width:0}.phase-label{margin:0 0 12px;color:#c7d2ef;font-size:12px;font-weight:720;letter-spacing:.025em}
+.phase-switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#101b31;border:1px solid #455575;border-radius:10px;width:fit-content}
+.phase-switch button{border:0;border-radius:6px;padding:7px 10px;background:transparent;color:#f4f6ff;font-size:13px;font-weight:680;min-height:34px}
+.phase-switch button:hover{background:#2b3c5a}.phase-switch button[aria-pressed=true]{background:#e5f6ef;color:#114839}
+.phase-content{min-height:169px;padding-top:13px}.phase-content h3{margin:4px 0 8px;line-height:1.08;letter-spacing:-.035em;font-size:clamp(23px,3vw,37px)}
+.phase-content p{margin:0;color:#e3eaf9;font-size:14px;line-height:1.5}.phase-content .phase-interval{color:#a7e6cc;font-weight:720;font-size:12px}
+.phase-content .phase-equation{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:11px;margin-top:12px;color:#e3f6ed}
+.phase-equation strong{font:italic 20px Cambria,Georgia,serif;background:#e1f4ec;border-radius:7px;padding:5px 9px;color:#124c3b;white-space:nowrap}.phase-equation span{font-size:13px;line-height:1.45}
+.phase-chart{padding:9px 10px 7px;margin:0;background:#fdfdfd;border-radius:12px;color:#2e3e58;border:1px solid #657799;min-width:0}
+.phase-chart>div{position:relative;max-width:490px;margin:auto}.phase-chart img{display:block;width:100%;height:auto}.phase-window{position:absolute;left:var(--start);width:var(--span);top:12%;bottom:15.5%;pointer-events:none;background:#39ba771a;box-shadow:inset 2px 0 #00835a70,inset -2px 0 #00835a70;border-bottom:3px solid #00835a;transition:left .2s,width .2s}
+.phase-chart figcaption{text-align:center;padding:5px 3px 4px;font-size:12px;font-weight:620}
+.plain-brief{margin:11px 0 9px;padding:11px 13px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;background:var(--soft);font-size:13px;color:var(--ink)}.plain-brief p{margin:4px 0 0;line-height:1.5}
+.why{margin:8px 0 13px}.why button{display:inline-flex;gap:8px;align-items:center}.why p{font-size:13px;line-height:1.55;margin:6px 0 0;padding:10px 12px;background:#f7f8fc;border-radius:8px}
+.hint-ladder{display:grid;gap:6px;list-style:none;padding:0;margin:10px 0 0}
+.hint-ladder li{background:#fff4d8;border:1px solid #efe1ba;border-radius:8px;display:grid;align-items:start;grid-template-columns:23px 1fr;gap:8px;padding:8px 10px;color:#614917;font-size:13px;line-height:1.5}
+.hint-ladder li>span{display:grid;place-items:center;width:22px;height:22px;background:#614917;color:#fff;border-radius:6px;font-size:11px;font-weight:740}.hint-ladder p,.learn-feedback p{margin:0}
+.learn-feedback p{margin-top:4px}
+.probe-card{background:#f4f7fb;border:1px solid #dfe7f3;margin:13px 0;padding:13px;border-radius:12px}.probe-card h5{margin:0 0 3px;font-size:16px;letter-spacing:-.02em}.probe-card>p{margin:0 0 9px;font-size:13px;color:var(--muted)}
+.probe-step{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;padding:9px 0;border-top:1px solid #dbe3ee}.probe-step label{display:grid;grid-template-columns:22px 1fr;align-items:center;gap:7px;font-size:13px;line-height:1.4}.probe-index{display:grid;place-items:center;align-self:start;padding:2px 0;background:#e2e8f4;border-radius:5px;font-weight:720}.probe-value{grid-column:2;display:flex;gap:6px;align-items:center}.probe-value input{max-width:105px;border:1px solid #aeb9ce;padding:5px 7px;border-radius:6px;min-height:33px;color:var(--ink);background:white}.probe-step>button{align-self:end}.probe-result{grid-column:1/-1;margin:0;padding:8px;background:#fff0d9;color:#654810;border-radius:6px;font-size:13px;line-height:1.5}.probe-result[data-ok=true]{background:#dff5e8;color:#17553c}.retry{margin-top:7px}
+.skill-note{display:grid;grid-template-columns:1fr;gap:4px;margin-top:13px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}.skill-note p{margin:0;line-height:1.45}.skill-note small{color:var(--muted)}
+.related{justify-self:start;margin-top:5px;padding:5px 0;border:0;background:none;color:var(--accent);font-weight:690;text-align:left;text-decoration:underline;text-underline-offset:3px}.related span{display:inline-block;margin-left:4px}
+.reason-card{margin:14px 0 0;padding:9px 13px 12px;border:1px solid #c5dcd5;border-radius:10px;background:#f2faf6;font-size:13px;line-height:1.45}.reason-card legend{padding:0 6px;font-weight:750;color:#164b3a}.reason-card>p{margin:0 0 7px}.reason-card label{display:flex;align-items:start;gap:8px;margin:6px 0}.reason-card label input{margin-top:3px;accent-color:#17654d}
+.footer{margin-top:8px}.task-nav button{min-height:38px}
+@media(max-width:760px){.melting-lesson{grid-template-columns:1fr;gap:13px}.phase-content{min-height:0}.phase-chart{max-width:100%}.phase-chart>div{max-width:420px}}
+@media(max-width:420px){.phase-switch button{padding-inline:7px}.phase-content .phase-equation{gap:7px}.probe-card{padding:10px}.probe-step>button{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.phase-window{transition:none}}
 </style>
 </head>
 <body>
@@ -43,7 +79,8 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
       <div>
         <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
         <h1>Termodynamika<span>.</span></h1>
-        <p class="lead">Rozwiąż wiązkę CKE, a potem sprawdź tę samą umiejętność w nowym zadaniu fizLOGOS.</p>
+        <p class="lead">Zrozum fizykę na wykresie. Przećwicz ją w zadaniu CKE i sprawdź, czy umiesz użyć jej w nowej sytuacji.</p>
+        <a class="hero-cta" href="#pracownia" id="start-melting">Przejdź do lekcji o topnieniu <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <canvas id="hero-diagram" width="640" height="230"></canvas>
@@ -64,6 +101,7 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
+      <div id="melting-lesson" hidden></div>
       <div id="panels" class="compare"></div>
       <details class="transfer" id="bridge"><summary>Co łączy obie wiązki?</summary><p id="transfer"></p></details>
     </section>
@@ -223,6 +261,127 @@ const bundles = [
   }
 ];
 
+const meltingPhases = [
+  {label:"Ciało stałe",interval:"Odcinek AB",title:"Temperatura rośnie",start:10.5,end:23.5,
+    text:"Substancja jeszcze się nie topi. Dostarczona energia ogrzewa ciało stałe.",
+    eq:"Q = mcΔT", meaning:"Ciepło właściwe c mówi, ile energii potrzeba, by ogrzać 1 kg substancji o 1 K."},
+  {label:"Topnienie",interval:"Odcinek BC",title:"Temperatura jest stała, energia dopływa",start:23.5,end:66.8,
+    text:"Podczas topnienia próbka pobiera energię, choć jej temperatura się nie zmienia. Dzięki tej energii substancja przechodzi ze stanu stałego w ciecz.",
+    eq:"Q = mL",meaning:"Ciepło topnienia L mówi, ile energii potrzeba, by stopić 1 kg substancji w temperaturze topnienia."},
+  {label:"Ciecz",interval:"Odcinek CD",title:"Temperatura znowu rośnie",start:66.8,end:84.2,
+    text:"Po stopieniu całej próbki dostarczona energia ogrzewa już samą ciecz.",
+    eq:"Q = mcΔT",meaning:"Przy tej samej masie i mocy dłuższe ogrzewanie o ten sam przyrost temperatury oznacza większe ciepło właściwe."},
+];
+
+const probe = (label, unit, expected, good, retry, alternatives={}) =>
+  ({label,unit,expected,good,retry,alternatives});
+const meltingCoaching = {
+  cke:[
+    {
+      plain:"Chodzi o energię potrzebną do stopienia jednego kilograma lodu. Na wykresie znajdź czas samego topnienia.",
+      skill:"Odczytuję czas przemiany fazowej i używam go w bilansie energii.",
+      hints:[
+        "Znajdź fragment wykresu, na którym temperatura jest stała.",
+        "Odczytaj chwilę początku i końca tego fragmentu. Czas topnienia to różnica tych chwil.",
+        "Pomnóż czas topnienia przez energię dostarczaną w ciągu minuty. Potem podziel przez masę wyrażoną w kilogramach."
+      ],
+      explain:"Ciepło topnienia dotyczy samej zmiany stanu skupienia. Energia zużyta wcześniej na ogrzanie lodu do temperatury topnienia jest osobnym składnikiem bilansu.",
+      probes:[
+        probe("Ile trwało samo topnienie?", "min", 16, "Poprawnie wyodrębniasz odcinek topnienia.", "Odczytaj obie chwile, od których zaczyna się i kończy poziomy odcinek.",
+          {18:"Podałeś chwilę zakończenia. Początek topnienia wypada po 2 min. Odejmij czasy."}),
+        probe("Ile energii otrzymał lód w czasie topnienia?", "J", 16800, "Poprawnie łączysz czas z energią dostarczaną w każdej minucie.", "Użyj energii dostarczanej w ciągu jednej minuty i czasu samego topnienia.")
+      ],
+      link:{index:1,label:"Zastosuj bilans w zadaniu fizLOGOS 2.2"}
+    },
+    {
+      plain:"Porównaj, jak długo ogrzewa się lód i woda o tyle samo kelwinów. Wynik zapisz jako: ciepło właściwe wody podzielone przez ciepło właściwe lodu.",
+      skill:"Porównuję ciepła właściwe z dwóch odcinków wykresu ogrzewania.",
+      hints:[
+        "Użyj dwóch rosnących odcinków wykresu.",
+        "Na obu wybierz taki sam przyrost temperatury. Odczytaj, ile trwało każde ogrzewanie.",
+        "Masa i moc są takie same. Iloraz ciepeł właściwych jest równy ilorazowi czasów ogrzewania."
+      ],
+      explain:"Gdy do tej samej masy energię dostarczamy z taką samą mocą, większe ciepło właściwe oznacza dłuższy czas potrzebny na podniesienie temperatury o tyle samo stopni.",
+      probes:[
+        probe("Ile trwało ogrzewanie lodu od 253 K do 273 K?", "min", 2, "Poprawnie odczytujesz pierwszy odcinek.", "Odczytaj czas od początku pomiaru do początku topnienia."),
+        probe("Ile trwało ogrzewanie wody od 273 K do około 293 K?", "min", 4, "Poprawnie odczytujesz odcinek ogrzewania wody.", "Czas dla wody licz od chwili zakończenia topnienia.", {22:"To chwila końcowa. Odejmij chwilę, w której skończyło się topnienie."})
+      ],
+      link:{index:2,label:"Porównaj ciepła właściwe w zadaniu fizLOGOS 2.3"}
+    },
+    {
+      plain:"Grzałka działa tak samo, lecz lodu jest o połowę mniej. Wybierz wykres, który poprawnie pokazuje czas ogrzewania i topnienia mniejszej próbki.",
+      skill:"Przewiduję, jak zmiana masy wpływa na przebieg ogrzewania i topnienia.",
+      hints:[
+        "Najpierw zdecyduj, czy zmieni się temperatura topnienia tej samej substancji.",
+        "Porównaj energię potrzebną do stopienia całej próbki, gdy jej masa maleje o połowę.",
+        "Przy tej samej mocy połowa energii oznacza połowę czasu. Zastosuj to też do odcinków ogrzewania."
+      ],
+      explain:"Dla tej samej substancji i tego samego ciśnienia temperatura topnienia pozostaje stała. Krótszy jest czas potrzebny na stopienie mniejszej próbki.",
+      probes:[
+        probe("Jaki ułamek pierwotnego czasu zajmie teraz samo topnienie?", "", .5, "Tak. Połowa masy wymaga połowy energii, a moc jest stała.", "Najpierw porównaj masy w Q = mL. Potem zastanów się, jak przy stałej mocy zależą od siebie czas i energia.")
+      ],
+      link:{index:0,label:"Przećwicz odczyt czasu topnienia w zadaniu fizLOGOS 2.1"}
+    }
+  ],
+  own:[
+    {
+      plain:"Wskaż fragment, na którym próbka się topi. Następnie od chwili końca odejmij chwilę początku.",
+      skill:"Odróżniam czas trwania zjawiska od chwili, w której się skończyło.",
+      hints:[
+        "Przyjrzyj się zmianie temperatury na każdym odcinku.",
+        "W czasie topnienia próbka wciąż pobiera energię. Jej temperatura pozostaje stała.",
+        "Zaznacz początek i koniec poziomego odcinka. Różnica ich współrzędnych na osi t jest szukanym czasem."
+      ],
+      explain:"Poziomy fragment mówi, że temperatura jest stała. Moc dostarczana próbce jest dodatnia, więc pobrana energia jest zużywana na zmianę stanu skupienia.",
+      probes:[
+        probe("W której chwili zaczęło się topnienie?", "s", 60, "Poprawnie odczytujesz początek topnienia.", "Znajdź punkt, w którym rosnąca linia przechodzi w poziomą."),
+        probe("W której chwili skończyło się topnienie?", "s", 260, "Poprawnie odczytujesz chwilę zakończenia.", "Znajdź punkt, w którym temperatura znowu zaczyna rosnąć.", {200:"200 s to czas trwania topnienia. Tu pytamy o chwilę końca na osi."})
+      ],
+      link:{index:0,label:"Znajdź ten sam etap w informatorze CKE 21.1"}
+    },
+    {
+      plain:"Oblicz energię, która w trakcie topnienia rzeczywiście dotarła do próbki. Potem przelicz ją na jeden kilogram substancji.",
+      skill:"Uwzględniam straty energii i wyznaczam ciepło topnienia z pomiaru.",
+      hints:[
+        "Odczytaj z wykresu czas samego topnienia. Potem sprawdź w treści, dokąd trafia energia grzałki.",
+        "Odejmij moc traconej energii od mocy grzałki. Wynik pomnóż przez czas topnienia.",
+        "Otrzymaną energię podziel przez masę w kilogramach. W polu końcowym wynik podaj w kJ/kg."
+      ],
+      explain:"Moc to energia przekazywana w jednostce czasu. Jeden wat to jeden dżul na sekundę. Cała moc grzałki wynosi 48 W, ale część energii ogrzewa otoczenie. W bilansie próbki liczy się moc, z jaką energia trafia do próbki.",
+      probes:[
+        probe("Jaki czas topnienia przyjąłeś?", "s", 200, "Dobrze wyodrębniasz czas samego topnienia.", "Odejmij wskazanie osi czasu w punkcie B od wskazania w punkcie C.", {260:"Podałeś chwilę końca. Odejmij od niej chwilę początku topnienia."}),
+        probe("Jaką moc przyjąłeś dla energii przekazywanej próbce?", "W", 40, "Poprawnie uwzględniasz straty do otoczenia.", "Zapisz bilans mocy. Do próbki trafia to, co zostaje po odjęciu strat.", {48:"Wpisałeś moc całej grzałki. Z tych 48 J w każdej sekundzie 8 J ogrzewa otoczenie. Odejmij tę część.",8:"To moc strat. Odejmij ją od mocy grzałki."}),
+        probe("Ile energii otrzymała próbka w czasie topnienia?", "J", 8000, "Poprawnie łączysz moc przekazaną próbce z czasem topnienia.", "Pomnóż moc przekazywaną próbce przez czas samego topnienia.", {9600:"Taka energia wynika z mocy 48 W i czasu 200 s. Sprawdź najpierw moc przekazywaną próbce."})
+      ],
+      reason:{
+        title:"Uzasadnij poprawiony wynik",
+        question:"Dlaczego do obliczenia energii topnienia używamy 40 W?",
+        options:[
+          ["Taka moc jest przekazywana próbce po uwzględnieniu strat.", "Tak. Próbka otrzymuje 40 J w każdej sekundzie. Tę moc mnożysz przez czas topnienia."],
+          ["Moc grzałki maleje do 40 W, gdy temperatura przestaje rosnąć.", "Moc grzałki przez cały czas wynosi 48 W. Zastanów się, jak ta energia dzieli się między próbkę a otoczenie."],
+          ["Temperatura jest stała, więc cała energia grzałki trafia do próbki.", "Stała temperatura mówi o przebiegu topnienia. Z treści wiesz, że część energii grzałki trafia też do otoczenia."]
+        ]
+      },
+      link:{index:0,label:"Sprawdź prostszy bilans w informatorze CKE 21.1"}
+    },
+    {
+      plain:"Porównaj, ile czasu potrzebują ciało stałe i ciecz, by ogrzać się o tę samą liczbę stopni.",
+      skill:"Porównuję ciepła właściwe przy tej samej masie, mocy i zmianie temperatury.",
+      hints:[
+        "Porównaj odcinki AB i CD. W obu temperatura rośnie o 10°C.",
+        "Odczytaj długość każdego odcinka na osi czasu. Dłuższy odcinek oznacza więcej energii.",
+        "Polecenie pyta o stosunek dla cieczy do ciała stałego. Czas odcinka CD wpisz w liczniku."
+      ],
+      explain:"Wzór Q = mcΔT mówi, ile energii trzeba dostarczyć podczas ogrzewania. Gdy masa, przyrost temperatury i moc są takie same, ciepło właściwe jest proporcjonalne do czasu ogrzewania.",
+      probes:[
+        probe("Ile trwało ogrzewanie próbki w stanie stałym?", "s", 60, "To poprawny czas odcinka AB.", "Odczytaj czas początku i końca odcinka AB i oblicz różnicę."),
+        probe("Ile trwało ogrzewanie próbki w stanie ciekłym?", "s", 80, "To poprawny czas odcinka CD.", "Odejmij chwilę zakończenia topnienia od chwili końcowej."),
+      ],
+      link:{index:1,label:"Porównaj z zadaniem CKE 21.2"}
+    }
+  ]
+};
+
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
 const allKeys = bundles.flatMap((b,i)=>["cke","own"].flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
@@ -235,6 +394,7 @@ const state = {
   topic:Number.isInteger(cache.topic)&&bundles[cache.topic]?cache.topic:0,
   view:["both","cke","own"].includes(cache.view)?cache.view:"both",
   exam:cache.exam===true,
+  phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
 };
@@ -246,6 +406,7 @@ const selected = side => {
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
+const coachingFor = side => state.topic===1&&!state.exam?meltingCoaching[side][selected(side)]:null;
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -305,10 +466,33 @@ function renderChrome(){
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
   $("bridge").hidden=state.exam;
+  renderMeltingLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
   updateProgress();
+}
+
+function renderMeltingLesson(){
+  const lesson=$("melting-lesson");
+  lesson.hidden=state.topic!==1||state.exam;
+  if(lesson.hidden){lesson.replaceChildren();return;}
+  const p=meltingPhases[state.phase];
+  lesson.innerHTML=`<section class="melting-lesson" aria-labelledby="phase-title">
+    <div class="phase-copy">
+      <p class="phase-label">Trzy odcinki jednego wykresu</p>
+      <div class="phase-switch" aria-label="Etap ogrzewania">${meltingPhases.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===state.phase}">${step.label}</button>`).join("")}</div>
+      <div class="phase-content" aria-live="polite">
+        <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
+        <p>${p.text}</p><p class="phase-equation"><strong>${p.eq}</strong><span>${p.meaning}</span></p>
+      </div>
+    </div>
+    <figure class="phase-chart">
+      <div><img src="${ART["own-2"]}" alt="Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.">
+      <span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span></div>
+      <figcaption>Wykres z wiązki fizLOGOS · zaznaczony ${p.interval.replace("Odcinek","odcinek")}</figcaption>
+    </figure>
+  </section>`;
 }
 
 function updateProgress(){
@@ -334,7 +518,7 @@ function fieldsMarkup(task,answer){
       placeholder="np. 2,5" spellcheck="false"><span class="unit">${esc(field.unit)}</span></span></label>`).join("");
 }
 
-function feedbackMarkup(task,answer){
+function feedbackMarkup(task,answer,coaching){
   if(!answer.checked)return "";
   if(state.exam)return '<div class="response">Odpowiedź zapisana. Wróć do trybu nauki, aby ją omówić.</div>';
   const {matches,count,score}=evaluate(task,answer);
@@ -342,17 +526,66 @@ function feedbackMarkup(task,answer){
     const message=score===null
       ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
       :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
+    if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
-    return `<li><strong>${esc(field.label)}</strong> · ${ok?"wynik poprawny":esc(diagnose(field,parseNumber(answer.values[i])))}</li>`;
+    const n=parseNumber(answer.values[i]);
+    const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
+    const message=ok?"Wynik poprawny.":!coaching||adjusted?diagnose(field,n):
+      "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
+    return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
   return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
 }
 
+function hintMarkup(task,answer,coach){
+  if(state.exam)return "";
+  if(!coach)return answer.hint?`<div class="hint"><strong>Wskazówka.</strong> ${esc(task.hint)}</div>`:"";
+  const count=answer.hintLevel??0;
+  return count?`<ol class="hint-ladder">${coach.hints.slice(0,count).map((hint,i)=>`<li><span>${i+1}</span><p>${esc(hint)}</p></li>`).join("")}</ol>`:"";
+}
+
+function probeResult(step,answer,i){
+  if(!answer.probeChecks?.[i])return "";
+  const n=parseNumber(answer.probeValues?.[i]);
+  if(!Number.isFinite(n))return '<p class="probe-result" data-ok="false" role="status">Wpisz liczbę lub ułamek i sprawdź ten krok.</p>';
+  const ok=Math.abs(n-step.expected)<0.00001;
+  const alternative=step.alternatives[String(n)];
+  return `<p class="probe-result" data-ok="${ok}" role="status">${esc(ok?step.good:alternative||step.retry)}</p>`;
+}
+
+function probesMarkup(coach,answer){
+  if(!answer.checked&&!answer.probeOpen)return "";
+  return `<section class="probe-card"><h5>Sprawdź, gdzie jesteś</h5><p>Możesz sprawdzić jeden krok albo przejść po kolei.</p>
+    ${coach.probes.map((step,i)=>`<div class="probe-step">
+      <label><span class="probe-index">${i+1}</span><span>${esc(step.label)}</span>
+        <span class="probe-value"><input type="text" inputmode="decimal" autocomplete="off" data-probe="${i}" value="${esc(answer.probeValues?.[i])}">${esc(step.unit)}</span></label>
+      <button type="button" class="quiet" data-probe-check="${i}">Sprawdź krok</button>
+      ${probeResult(step,answer,i)}
+    </div>`).join("")}
+    ${answer.checked?'<button type="button" class="quiet retry" data-action="retry">Wróć do odpowiedzi ↑</button>':""}
+  </section>`;
+}
+
+function reasonMarkup(coach,answer,task,side){
+  if(!coach?.reason||!answer.checked||evaluate(task,answer).count!==task.fields.length)return "";
+  const reason=coach.reason;
+  return `<fieldset class="reason-card"><legend>${esc(reason.title)}</legend><p>${esc(reason.question)}</p>
+    ${reason.options.map(([label],i)=>`<label><input type="radio" name="reason-${side}" data-reason="${i}" ${answer.reason===i?"checked":""}><span>${esc(label)}</span></label>`).join("")}
+    <div data-reason-feedback role="status">${reasonFeedback(reason,answer.reason)}</div>
+  </fieldset>`;
+}
+
+function reasonFeedback(reason,i){
+  if(!reason.options[i])return "";
+  return `<p class="probe-result" data-ok="${i===0}">${esc(reason.options[i][1])}</p>`;
+}
+
 function renderPanel(side){
   const b=bundles[state.topic][side], task=taskFor(side), ans=answerFor(side);
+  const coach=coachingFor(side);
   const official=side==="cke";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   return `<article class="panel ${side}" data-side="${side}">
@@ -365,20 +598,29 @@ function renderPanel(side){
        ${state.answers[idOf(side,i)]?.checked?'<span class="done" aria-label="zapisane">✓</span>':""}</button>`).join("")}</div>
       <div class="task-head"><h4>${task.title}</h4><span class="points">0–${task.max} pkt</span></div>
       <p class="prompt">${esc(task.prompt)}</p>
+      ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${esc(coach.plain)}</p></aside>
+      <div class="why"><button type="button" class="quiet" data-action="theory" aria-expanded="${!!ans.theory}">Dlaczego to działa? <span aria-hidden="true">${ans.theory?"−":"+"}</span></button>
+      ${ans.theory?`<p>${esc(coach.explain)}</p>`:""}</div>`:""}
       ${task.extra?diagram(task.extra,"Cztery warianty wykresu oznaczone A, B, C i D.","task-extra"):""}
       ${task.correct?choicesMarkup(task,ans,side):fieldsMarkup(task,ans)}
       ${task.drawing?'<div class="sketch"><canvas width="510" height="250" aria-label="Pole szkicu p od V; alternatywnie opisz szkic w polu rozumowania"></canvas><div class="sketch-bar"><span>Szkicuj myszą lub dotykiem.</span><button type="button" class="quiet" data-action="clear-sketch">Wyczyść szkic</button></div></div>':""}
       ${!task.correct||task.method?`<label class="notes">Tok rozumowania<textarea data-note placeholder="Zapisz użyte zależności i wnioski.">${esc(ans.note)}</textarea></label>`:""}
       <div class="actions">
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
-        ${state.exam?"":'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
+        ${ans.probeOpen||ans.checked?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
         ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Dalej →</button>':""}
       </div>
-      <div data-message role="status">${!state.exam&&ans.hint?`<div class="hint"><strong>Wskazówka.</strong> ${esc(task.hint)}</div>`:""}${feedbackMarkup(task,ans)}</div>
+      <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
+      ${coach?probesMarkup(coach,ans):""}
+      ${reasonMarkup(coach,ans,task,side)}
       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
        <p>${esc(solution)}</p>${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${esc(line)}</label>`).join("")}`:""}
        <p class="task-standard">${esc(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
-      <p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>
+      ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${esc(coach.skill)}</p>
+        <small>Podstawa programowa 2024 · ${esc(task.pp)}</small>
+        <button type="button" class="related" data-related="${coach.link.index}">${esc(coach.link.label)} <span aria-hidden="true">→</span></button>
+      </div>`:`<p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>`}
     </div>
   </article>`;
 }
@@ -430,17 +672,35 @@ $("layout").addEventListener("click",event=>{
   const btn=event.target.closest("[data-view]");if(!btn)return;
   state.view=btn.dataset.view;update();
 });
+$("start-melting").addEventListener("click",()=>{
+  state.topic=1;state.exam=false;update();
+});
+$("melting-lesson").addEventListener("click",event=>{
+  const button=event.target.closest("[data-phase]");if(!button)return;
+  state.phase=Number(button.dataset.phase);storage.save();renderMeltingLesson();
+  $("melting-lesson").querySelector(`[data-phase="${state.phase}"]`)?.focus({preventScroll:true});
+});
 $("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
 $("panels").addEventListener("input",event=>{
   const node=event.target, panel=node.closest("[data-side]");if(!panel)return;
   const answer=answerFor(panel.dataset.side);
-  if(node.hasAttribute("data-value")){answer.values[node.dataset.value]=node.value;answer.checked=false;}
+  if(node.hasAttribute("data-value")){answer.probeOpen=answer.probeOpen||answer.checked;answer.values[node.dataset.value]=node.value;answer.checked=false;}
+  else if(node.hasAttribute("data-probe")){
+    (answer.probeValues??={})[node.dataset.probe]=node.value;
+    if(answer.probeChecks)delete answer.probeChecks[node.dataset.probe];
+    node.closest(".probe-step").querySelector(".probe-result")?.remove();
+  }
+  else if(node.hasAttribute("data-reason")){
+    answer.reason=Number(node.dataset.reason);
+    panel.querySelector("[data-reason-feedback]").innerHTML=reasonFeedback(coachingFor(panel.dataset.side).reason,answer.reason);
+  }
   else if(node.hasAttribute("data-note"))answer.note=node.value;
   else if(node.hasAttribute("data-method"))answer.method[node.dataset.method]=node.checked;
   else return;
   if(node.hasAttribute("data-value")){
-    panel.querySelector("[data-message]").innerHTML=answer.hint&&!state.exam?`<div class="hint"><strong>Wskazówka.</strong> ${esc(taskFor(panel.dataset.side).hint)}</div>`:"";
+    panel.querySelector("[data-message]").innerHTML=hintMarkup(taskFor(panel.dataset.side),answer,coachingFor(panel.dataset.side));
     panel.querySelector('[aria-current="step"] .done')?.remove();
+    panel.querySelector(".reason-card")?.remove();
   }
   updateProgress();storage.save();
 });
@@ -448,6 +708,7 @@ $("panels").addEventListener("click",event=>{
   const btn=event.target.closest("button");if(!btn)return;
   const side=btn.closest("[data-side]")?.dataset.side;if(!side)return;
   const task=taskFor(side), answer=answerFor(side), prefix=`[data-side="${side}"] `;
+  const coach=coachingFor(side);
   if(btn.dataset.zoom){
     const dialog=$("zoom"),img=dialog.querySelector("img");
     img.src=ART[btn.dataset.zoom];img.alt=btn.querySelector("img").alt;dialog.showModal();return;
@@ -457,7 +718,36 @@ $("panels").addEventListener("click",event=>{
     state.tabs[`${state.topic}-${side}`]=next;
     update({focusSelector:`${prefix}[data-task="${next}"]`});return;
   }
-  if(btn.dataset.action==="hint"){answer.hint=!answer.hint;update({focusSelector:`${prefix}[data-action="hint"]`});return;}
+  if(btn.dataset.action==="hint"){
+    if(coach)answer.hintLevel=Math.min((answer.hintLevel??0)+1,coach.hints.length);
+    else answer.hint=!answer.hint;
+    const last=coach&&answer.hintLevel===coach.hints.length;
+    update({focusSelector:`${prefix}[data-action="${last?"check":"hint"}"]`});return;
+  }
+  if(coach&&btn.dataset.action==="theory"){answer.theory=!answer.theory;update({focusSelector:`${prefix}[data-action="theory"]`});return;}
+  if(coach&&btn.dataset.action==="probe"){
+    answer.probeOpen=true;update({focusSelector:`${prefix}[data-probe="0"]`});
+    document.activeElement.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.probeCheck!==undefined){
+    const i=Number(btn.dataset.probeCheck);
+    (answer.probeChecks??={})[i]=true;storage.save();
+    const row=btn.closest(".probe-step");
+    row.querySelector(".probe-result")?.remove();
+    row.insertAdjacentHTML("beforeend",probeResult(coach.probes[i],answer,i));
+    return;
+  }
+  if(coach&&btn.dataset.action==="retry"){
+    const input=btn.closest(".panel").querySelector("[data-value]");
+    input.focus();input.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.related!==undefined){
+    const target=side==="cke"?"own":"cke", i=Number(btn.dataset.related);
+    state.tabs[`${state.topic}-${target}`]=i;
+    if(state.view!=="both")state.view=target;
+    const selector=`[data-side="${target}"] [data-task="${i}"]`;
+    update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
+  }
   if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
   if(btn.dataset.action==="check"){
     const size=task.correct?.length??task.fields.length;

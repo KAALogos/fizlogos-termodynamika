@@ -18,6 +18,7 @@ def build(output):
     replacements = {
         "__STYLE__": (SOURCE / "style.css").read_text("utf8"),
         "__TASKS__": (SOURCE / "tasks.js").read_text("utf8"),
+        "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__APP__": (SOURCE / "app.js").read_text("utf8"),
         "__IMAGES__": json.dumps(assets),
     }

@@ -95,14 +95,14 @@ with sync_playwright() as pw:
         (0, cke, 2, ["3"], "użyj Cₚ = Cᵥ + R"),
         (1, cke, 0, ["336000"], "Wartość jest poprawna w J/kg"),
         (1, cke, 0, ["3,36·10^5"], "podziel wynik przez 1000"),
-        (1, cke, 0, ["378"], "chwili końcowej"),
+        (1, cke, 0, ["378"], "Sprawdź jeden krok"),
         (1, cke, 1, ["2,05"], "1/1 poprawnych"),
         (1, cke, 1, ["1,9"], "1/1 poprawnych"),
-        (1, cke, 1, ["0,5"], "odwrotny stosunek"),
+        (1, cke, 1, ["0,5"], "Sprawdź jeden krok"),
         (1, own, 1, ["100000"], "Wartość jest poprawna w J/kg"),
-        (1, own, 1, ["120"], "mocy całej grzałki"),
+        (1, own, 1, ["120"], "Sprawdź jeden krok"),
         (1, own, 2, ["1,3"], "1/1 poprawnych"),
-        (1, own, 2, ["0,75"], "Odwróciłeś iloraz"),
+        (1, own, 2, ["0,75"], "Sprawdź jeden krok"),
         (2, cke, 2, ["2,1"], "Wartość jest poprawna w kJ"),
         (2, cke, 2, ["2625"], "tylko przemiany izobarycznej"),
         (2, cke, 2, ["1050"], "Odjąłeś pracę"),
@@ -117,11 +117,61 @@ with sync_playwright() as pw:
         page.locator(f'button[data-topic="{topic}"]').click()
         text = answer(side, task, values)
         assert expected in text, (topic, task, values, text)
+
+    page.locator("#start-melting").click()
+    assert page.locator("#phase-title").inner_text() == "Temperatura jest stała, energia dopływa"
+    page.locator('[data-phase="2"]').click()
+    assert "znowu rośnie" in page.locator("#phase-title").inner_text()
+    assert "zaznaczony odcinek CD" in page.locator(".phase-chart figcaption").inner_text()
+    page.locator('[data-phase="1"]').click()
+    own.locator('[data-task="1"]').click()
+    assert "jeden kilogram" in own.locator(".plain-brief").inner_text()
+    own.locator('[data-action="theory"]').click()
+    assert "dżul na sekundę" in own.locator(".why p").inner_text()
+    assert own.locator(".hint-ladder li").count() == 0
+    for level in range(1, 4):
+        own.locator('[data-action="hint"]').click()
+        assert own.locator(".hint-ladder li").count() == level
+    assert own.locator('[data-action="hint"]').is_disabled()
+    text = answer(own, 1, ["120"])
+    assert "0/1 poprawnych" in text
+    assert "moc całej grzałki" not in text
+    own.locator('[data-probe="0"]').fill("200")
+    own.locator('[data-probe-check="0"]').click()
+    assert "Dobrze wyodrębniasz" in own.locator('.probe-step').nth(0).locator('[role=status]').inner_text()
+    own.locator('[data-probe="1"]').fill("48")
+    own.locator('[data-probe-check="1"]').click()
+    assert "Wpisałeś moc całej grzałki" in own.locator('.probe-step').nth(1).locator('[role=status]').inner_text()
+    own.locator('[data-probe="1"]').fill("40")
+    own.locator('[data-probe-check="1"]').click()
+    assert "Poprawnie uwzględniasz straty" in own.locator('.probe-step').nth(1).locator('[role=status]').inner_text()
+    own.locator('[data-probe="2"]').fill("8000")
+    own.locator('[data-probe-check="2"]').click()
+    own.locator('[data-action="retry"]').click()
+    assert own.locator("[data-value]").evaluate("(el) => el === document.activeElement")
+    assert "1/1 poprawnych" in answer(own, 1, ["100"])
+    assert own.locator('.probe-result[data-ok="true"]').count() == 3
+    own.locator('[data-reason="1"]').check()
+    assert "Moc grzałki przez cały czas wynosi 48 W" in own.locator("[data-reason-feedback]").inner_text()
+    own.locator('[data-reason="0"]').check()
+    assert "40 J w każdej sekundzie" in own.locator("[data-reason-feedback]").inner_text()
+    page.reload()
+    assert own.locator('.probe-step .probe-result[data-ok="true"]').count() == 3
+    assert own.locator('[data-reason="0"]').is_checked()
+    own.locator("[data-related]").click()
+    assert cke.locator("[aria-current=step]").inner_text().startswith("21.1")
+    page.locator("#mode").click()
+    assert page.locator(".plain-brief, .phase-chart, .probe-card, .solution, [data-action=hint]").count() == 0
+    page.locator("#mode").click()
+    assert own.locator('.probe-step .probe-result[data-ok="true"]').count() == 3
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     boxes = mobile.locator(".panel").all()
     assert boxes[1].bounding_box()["y"] > boxes[0].bounding_box()["y"]
+    mobile.locator('button[data-topic="1"]').click()
+    assert mobile.evaluate("document.documentElement.scrollWidth") == 390
+    assert mobile.locator(".phase-chart").is_visible()
     browser.close()
-print("18 pozycji, tryby nauki i egzaminu, liczby i ułamki, szkic, powiększanie, zapis po odświeżeniu, jednostki, znak, zaokrąglenia, typowe błędy i widok mobilny: OK")
+print("OK: 18 podzadań, lekcja na wykresie, 3 stopnie pomocy, diagnoza na podstawie kroków, poprawka, przejście do CKE, zapis odpowiedzi, tryby i telefon")

@@ -10,6 +10,7 @@ const state = {
   topic:Number.isInteger(cache.topic)&&bundles[cache.topic]?cache.topic:0,
   view:["both","cke","own"].includes(cache.view)?cache.view:"both",
   exam:cache.exam===true,
+  phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
 };
@@ -21,6 +22,7 @@ const selected = side => {
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
+const coachingFor = side => state.topic===1&&!state.exam?meltingCoaching[side][selected(side)]:null;
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -80,10 +82,33 @@ function renderChrome(){
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
   $("bridge").hidden=state.exam;
+  renderMeltingLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
   updateProgress();
+}
+
+function renderMeltingLesson(){
+  const lesson=$("melting-lesson");
+  lesson.hidden=state.topic!==1||state.exam;
+  if(lesson.hidden){lesson.replaceChildren();return;}
+  const p=meltingPhases[state.phase];
+  lesson.innerHTML=`<section class="melting-lesson" aria-labelledby="phase-title">
+    <div class="phase-copy">
+      <p class="phase-label">Trzy odcinki jednego wykresu</p>
+      <div class="phase-switch" aria-label="Etap ogrzewania">${meltingPhases.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===state.phase}">${step.label}</button>`).join("")}</div>
+      <div class="phase-content" aria-live="polite">
+        <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
+        <p>${p.text}</p><p class="phase-equation"><strong>${p.eq}</strong><span>${p.meaning}</span></p>
+      </div>
+    </div>
+    <figure class="phase-chart">
+      <div><img src="${ART["own-2"]}" alt="Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.">
+      <span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span></div>
+      <figcaption>Wykres z wiązki fizLOGOS · zaznaczony ${p.interval.replace("Odcinek","odcinek")}</figcaption>
+    </figure>
+  </section>`;
 }
 
 function updateProgress(){
@@ -109,7 +134,7 @@ function fieldsMarkup(task,answer){
       placeholder="np. 2,5" spellcheck="false"><span class="unit">${esc(field.unit)}</span></span></label>`).join("");
 }
 
-function feedbackMarkup(task,answer){
+function feedbackMarkup(task,answer,coaching){
   if(!answer.checked)return "";
   if(state.exam)return '<div class="response">Odpowiedź zapisana. Wróć do trybu nauki, aby ją omówić.</div>';
   const {matches,count,score}=evaluate(task,answer);
@@ -117,17 +142,66 @@ function feedbackMarkup(task,answer){
     const message=score===null
       ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
       :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
+    if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
-    return `<li><strong>${esc(field.label)}</strong> · ${ok?"wynik poprawny":esc(diagnose(field,parseNumber(answer.values[i])))}</li>`;
+    const n=parseNumber(answer.values[i]);
+    const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
+    const message=ok?"Wynik poprawny.":!coaching||adjusted?diagnose(field,n):
+      "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
+    return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
   return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>`;
 }
 
+function hintMarkup(task,answer,coach){
+  if(state.exam)return "";
+  if(!coach)return answer.hint?`<div class="hint"><strong>Wskazówka.</strong> ${esc(task.hint)}</div>`:"";
+  const count=answer.hintLevel??0;
+  return count?`<ol class="hint-ladder">${coach.hints.slice(0,count).map((hint,i)=>`<li><span>${i+1}</span><p>${esc(hint)}</p></li>`).join("")}</ol>`:"";
+}
+
+function probeResult(step,answer,i){
+  if(!answer.probeChecks?.[i])return "";
+  const n=parseNumber(answer.probeValues?.[i]);
+  if(!Number.isFinite(n))return '<p class="probe-result" data-ok="false" role="status">Wpisz liczbę lub ułamek i sprawdź ten krok.</p>';
+  const ok=Math.abs(n-step.expected)<0.00001;
+  const alternative=step.alternatives[String(n)];
+  return `<p class="probe-result" data-ok="${ok}" role="status">${esc(ok?step.good:alternative||step.retry)}</p>`;
+}
+
+function probesMarkup(coach,answer){
+  if(!answer.checked&&!answer.probeOpen)return "";
+  return `<section class="probe-card"><h5>Sprawdź, gdzie jesteś</h5><p>Możesz sprawdzić jeden krok albo przejść po kolei.</p>
+    ${coach.probes.map((step,i)=>`<div class="probe-step">
+      <label><span class="probe-index">${i+1}</span><span>${esc(step.label)}</span>
+        <span class="probe-value"><input type="text" inputmode="decimal" autocomplete="off" data-probe="${i}" value="${esc(answer.probeValues?.[i])}">${esc(step.unit)}</span></label>
+      <button type="button" class="quiet" data-probe-check="${i}">Sprawdź krok</button>
+      ${probeResult(step,answer,i)}
+    </div>`).join("")}
+    ${answer.checked?'<button type="button" class="quiet retry" data-action="retry">Wróć do odpowiedzi ↑</button>':""}
+  </section>`;
+}
+
+function reasonMarkup(coach,answer,task,side){
+  if(!coach?.reason||!answer.checked||evaluate(task,answer).count!==task.fields.length)return "";
+  const reason=coach.reason;
+  return `<fieldset class="reason-card"><legend>${esc(reason.title)}</legend><p>${esc(reason.question)}</p>
+    ${reason.options.map(([label],i)=>`<label><input type="radio" name="reason-${side}" data-reason="${i}" ${answer.reason===i?"checked":""}><span>${esc(label)}</span></label>`).join("")}
+    <div data-reason-feedback role="status">${reasonFeedback(reason,answer.reason)}</div>
+  </fieldset>`;
+}
+
+function reasonFeedback(reason,i){
+  if(!reason.options[i])return "";
+  return `<p class="probe-result" data-ok="${i===0}">${esc(reason.options[i][1])}</p>`;
+}
+
 function renderPanel(side){
   const b=bundles[state.topic][side], task=taskFor(side), ans=answerFor(side);
+  const coach=coachingFor(side);
   const official=side==="cke";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
   return `<article class="panel ${side}" data-side="${side}">
@@ -140,20 +214,29 @@ function renderPanel(side){
        ${state.answers[idOf(side,i)]?.checked?'<span class="done" aria-label="zapisane">✓</span>':""}</button>`).join("")}</div>
       <div class="task-head"><h4>${task.title}</h4><span class="points">0–${task.max} pkt</span></div>
       <p class="prompt">${esc(task.prompt)}</p>
+      ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${esc(coach.plain)}</p></aside>
+      <div class="why"><button type="button" class="quiet" data-action="theory" aria-expanded="${!!ans.theory}">Dlaczego to działa? <span aria-hidden="true">${ans.theory?"−":"+"}</span></button>
+      ${ans.theory?`<p>${esc(coach.explain)}</p>`:""}</div>`:""}
       ${task.extra?diagram(task.extra,"Cztery warianty wykresu oznaczone A, B, C i D.","task-extra"):""}
       ${task.correct?choicesMarkup(task,ans,side):fieldsMarkup(task,ans)}
       ${task.drawing?'<div class="sketch"><canvas width="510" height="250" aria-label="Pole szkicu p od V; alternatywnie opisz szkic w polu rozumowania"></canvas><div class="sketch-bar"><span>Szkicuj myszą lub dotykiem.</span><button type="button" class="quiet" data-action="clear-sketch">Wyczyść szkic</button></div></div>':""}
       ${!task.correct||task.method?`<label class="notes">Tok rozumowania<textarea data-note placeholder="Zapisz użyte zależności i wnioski.">${esc(ans.note)}</textarea></label>`:""}
       <div class="actions">
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
-        ${state.exam?"":'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
+        ${ans.probeOpen||ans.checked?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
         ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Dalej →</button>':""}
       </div>
-      <div data-message role="status">${!state.exam&&ans.hint?`<div class="hint"><strong>Wskazówka.</strong> ${esc(task.hint)}</div>`:""}${feedbackMarkup(task,ans)}</div>
+      <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
+      ${coach?probesMarkup(coach,ans):""}
+      ${reasonMarkup(coach,ans,task,side)}
       ${state.exam?'':`<details class="solution"><summary>Rozwiązanie${task.checks?.length?" i kryteria metody":""}</summary>
        <p>${esc(solution)}</p>${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${esc(line)}</label>`).join("")}`:""}
        <p class="task-standard">${esc(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
-      <p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>
+      ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${esc(coach.skill)}</p>
+        <small>Podstawa programowa 2024 · ${esc(task.pp)}</small>
+        <button type="button" class="related" data-related="${coach.link.index}">${esc(coach.link.label)} <span aria-hidden="true">→</span></button>
+      </div>`:`<p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>`}
     </div>
   </article>`;
 }
@@ -205,17 +288,35 @@ $("layout").addEventListener("click",event=>{
   const btn=event.target.closest("[data-view]");if(!btn)return;
   state.view=btn.dataset.view;update();
 });
+$("start-melting").addEventListener("click",()=>{
+  state.topic=1;state.exam=false;update();
+});
+$("melting-lesson").addEventListener("click",event=>{
+  const button=event.target.closest("[data-phase]");if(!button)return;
+  state.phase=Number(button.dataset.phase);storage.save();renderMeltingLesson();
+  $("melting-lesson").querySelector(`[data-phase="${state.phase}"]`)?.focus({preventScroll:true});
+});
 $("mode").addEventListener("click",()=>{state.exam=!state.exam;update();});
 $("panels").addEventListener("input",event=>{
   const node=event.target, panel=node.closest("[data-side]");if(!panel)return;
   const answer=answerFor(panel.dataset.side);
-  if(node.hasAttribute("data-value")){answer.values[node.dataset.value]=node.value;answer.checked=false;}
+  if(node.hasAttribute("data-value")){answer.probeOpen=answer.probeOpen||answer.checked;answer.values[node.dataset.value]=node.value;answer.checked=false;}
+  else if(node.hasAttribute("data-probe")){
+    (answer.probeValues??={})[node.dataset.probe]=node.value;
+    if(answer.probeChecks)delete answer.probeChecks[node.dataset.probe];
+    node.closest(".probe-step").querySelector(".probe-result")?.remove();
+  }
+  else if(node.hasAttribute("data-reason")){
+    answer.reason=Number(node.dataset.reason);
+    panel.querySelector("[data-reason-feedback]").innerHTML=reasonFeedback(coachingFor(panel.dataset.side).reason,answer.reason);
+  }
   else if(node.hasAttribute("data-note"))answer.note=node.value;
   else if(node.hasAttribute("data-method"))answer.method[node.dataset.method]=node.checked;
   else return;
   if(node.hasAttribute("data-value")){
-    panel.querySelector("[data-message]").innerHTML=answer.hint&&!state.exam?`<div class="hint"><strong>Wskazówka.</strong> ${esc(taskFor(panel.dataset.side).hint)}</div>`:"";
+    panel.querySelector("[data-message]").innerHTML=hintMarkup(taskFor(panel.dataset.side),answer,coachingFor(panel.dataset.side));
     panel.querySelector('[aria-current="step"] .done')?.remove();
+    panel.querySelector(".reason-card")?.remove();
   }
   updateProgress();storage.save();
 });
@@ -223,6 +324,7 @@ $("panels").addEventListener("click",event=>{
   const btn=event.target.closest("button");if(!btn)return;
   const side=btn.closest("[data-side]")?.dataset.side;if(!side)return;
   const task=taskFor(side), answer=answerFor(side), prefix=`[data-side="${side}"] `;
+  const coach=coachingFor(side);
   if(btn.dataset.zoom){
     const dialog=$("zoom"),img=dialog.querySelector("img");
     img.src=ART[btn.dataset.zoom];img.alt=btn.querySelector("img").alt;dialog.showModal();return;
@@ -232,7 +334,36 @@ $("panels").addEventListener("click",event=>{
     state.tabs[`${state.topic}-${side}`]=next;
     update({focusSelector:`${prefix}[data-task="${next}"]`});return;
   }
-  if(btn.dataset.action==="hint"){answer.hint=!answer.hint;update({focusSelector:`${prefix}[data-action="hint"]`});return;}
+  if(btn.dataset.action==="hint"){
+    if(coach)answer.hintLevel=Math.min((answer.hintLevel??0)+1,coach.hints.length);
+    else answer.hint=!answer.hint;
+    const last=coach&&answer.hintLevel===coach.hints.length;
+    update({focusSelector:`${prefix}[data-action="${last?"check":"hint"}"]`});return;
+  }
+  if(coach&&btn.dataset.action==="theory"){answer.theory=!answer.theory;update({focusSelector:`${prefix}[data-action="theory"]`});return;}
+  if(coach&&btn.dataset.action==="probe"){
+    answer.probeOpen=true;update({focusSelector:`${prefix}[data-probe="0"]`});
+    document.activeElement.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.probeCheck!==undefined){
+    const i=Number(btn.dataset.probeCheck);
+    (answer.probeChecks??={})[i]=true;storage.save();
+    const row=btn.closest(".probe-step");
+    row.querySelector(".probe-result")?.remove();
+    row.insertAdjacentHTML("beforeend",probeResult(coach.probes[i],answer,i));
+    return;
+  }
+  if(coach&&btn.dataset.action==="retry"){
+    const input=btn.closest(".panel").querySelector("[data-value]");
+    input.focus();input.scrollIntoView({block:"nearest"});return;
+  }
+  if(coach&&btn.dataset.related!==undefined){
+    const target=side==="cke"?"own":"cke", i=Number(btn.dataset.related);
+    state.tabs[`${state.topic}-${target}`]=i;
+    if(state.view!=="both")state.view=target;
+    const selector=`[data-side="${target}"] [data-task="${i}"]`;
+    update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
+  }
   if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
   if(btn.dataset.action==="check"){
     const size=task.correct?.length??task.fields.length;

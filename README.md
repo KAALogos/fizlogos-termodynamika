@@ -20,6 +20,10 @@ Test przeglądarkowy uruchom przez `python tests/verify.py` po zainstalowaniu Pl
 
 Wyniki liczbowe i zaznaczenia sprawdza kod. Swobodne uzasadnienia i szkice mają kryteria do samooceny. Tryb egzaminu ukrywa wskazówki w interfejsie i służy do ćwiczeń indywidualnych.
 
+## Ścieżka nauki o topnieniu
+
+Sekcja **Topnienie** łączy sześć podzadań CKE i fizLOGOS z interaktywnym omówieniem wykresu. Każde podzadanie ma proste objaśnienie polecenia, teorię na żądanie, trzy stopnie wskazówek, pola do sprawdzenia kroków i połączenie z pokrewnym podzadaniem po drugiej stronie. Przy zadaniu o stratach mocy uczeń może zweryfikować osobno czas, moc i energię. Komentarz do każdego z tych kroków wynika z wpisu w odpowiednim polu. W trybie egzaminu pomoc dydaktyczna jest ukryta.
+
 | Zasób | Pochodzenie |
 |---|---|
 | `cke-1.png` | [Maj 2025, arkusz, s. 14](https://egzaminy.gov.pl/pliki/6208/38289452ea93e53835578553c12713962139d41ce5d3942df1ab29fe6082c9ff#page=14) · [klucz, od s. 28](https://egzaminy.gov.pl/pliki/6210/db0f149c45278a4c119bd79fd3ae9db6093c51dc75bf0e059774a50740ecb006#page=28) |
