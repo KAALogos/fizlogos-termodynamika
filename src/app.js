@@ -156,8 +156,8 @@ function feedbackMarkup(task,answer,coaching){
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik poprawny.":carried[i]?"Liczby są zgodne z Twoim bilansem. Sprawdź pracę w poprzednim zadaniu.":!coaching||adjusted?diagnose(field,n):
-      "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 3.2.":!coaching||adjusted?diagnose(field,n):
+      "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
@@ -199,7 +199,7 @@ function probeResult(step,answer,i){
 
 function probesMarkup(coach,answer){
   if(!answer.checked&&!answer.probeOpen)return "";
-  return `<section class="probe-card"><h5>Sprawdź, gdzie jesteś</h5><p>Możesz sprawdzić jeden krok albo przejść po kolei.</p>
+  return `<section class="probe-card"><h5>Sprawdź obliczenia krok po kroku</h5><p>Wpisz swoje wyniki pośrednie. Każdy możesz sprawdzić osobno.</p>
     ${coach.probes.map((step,i)=>`<div class="probe-step">
       <label><span class="probe-index">${i+1}</span><span>${esc(step.label)}</span>
         <span class="probe-value"><input type="text" inputmode="decimal" autocomplete="off" data-probe="${i}" value="${esc(answer.probeValues?.[i])}">${esc(step.unit)}</span></label>

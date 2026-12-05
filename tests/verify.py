@@ -138,10 +138,10 @@ with sync_playwright() as pw:
     assert "moc całej grzałki" not in text
     own.locator('[data-probe="0"]').fill("200")
     own.locator('[data-probe-check="0"]').click()
-    assert "Dobrze wyodrębniasz" in own.locator('.probe-step').nth(0).locator('[role=status]').inner_text()
+    assert "Dobrze odczytujesz" in own.locator('.probe-step').nth(0).locator('[role=status]').inner_text()
     own.locator('[data-probe="1"]').fill("48")
     own.locator('[data-probe-check="1"]').click()
-    assert "Wpisałeś moc całej grzałki" in own.locator('.probe-step').nth(1).locator('[role=status]').inner_text()
+    assert "Wpisałeś pełną moc grzałki" in own.locator('.probe-step').nth(1).locator('[role=status]').inner_text()
     own.locator('[data-probe="1"]').fill("40")
     own.locator('[data-probe-check="1"]').click()
     assert "Poprawnie uwzględniasz straty" in own.locator('.probe-step').nth(1).locator('[role=status]').inner_text()

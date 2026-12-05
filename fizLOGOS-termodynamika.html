@@ -304,14 +304,14 @@ const meltingCoaching = {
       link:{index:1,label:"Zastosuj bilans w zadaniu fizLOGOS 2.2"}
     },
     {
-      plain:"Porównaj, jak długo ogrzewa się lód i woda o tyle samo kelwinów. Wynik zapisz jako: ciepło właściwe wody podzielone przez ciepło właściwe lodu.",
+      plain:"Porównaj czas potrzebny na ogrzanie lodu i wody o tyle samo kelwinów. Oblicz iloraz ciepła właściwego wody i ciepła właściwego lodu.",
       skill:"Porównuję ciepła właściwe z dwóch odcinków wykresu ogrzewania.",
       hints:[
         "Użyj dwóch rosnących odcinków wykresu.",
         "Na obu wybierz taki sam przyrost temperatury. Odczytaj, ile trwało każde ogrzewanie.",
         "Masa i moc są takie same. Iloraz ciepeł właściwych jest równy ilorazowi czasów ogrzewania."
       ],
-      explain:"Gdy do tej samej masy energię dostarczamy z taką samą mocą, większe ciepło właściwe oznacza dłuższy czas potrzebny na podniesienie temperatury o tyle samo stopni.",
+      explain:"Lód i wodę ogrzewamy z tą samą mocą, a masa próbki się nie zmienia. Większe ciepło właściwe oznacza, że ogrzanie próbki o tę samą różnicę temperatur trwa dłużej.",
       probes:[
         probe("Ile trwało ogrzewanie lodu od 253 K do 273 K?", "min", 2, "Poprawnie odczytujesz pierwszy odcinek.", "Odczytaj czas od początku pomiaru do początku topnienia."),
         probe("Ile trwało ogrzewanie wody od 273 K do około 293 K?", "min", 4, "Poprawnie odczytujesz odcinek ogrzewania wody.", "Czas dla wody licz od chwili zakończenia topnienia.", {22:"To chwila końcowa. Odejmij chwilę, w której skończyło się topnienie."})
@@ -342,10 +342,10 @@ const meltingCoaching = {
         "W czasie topnienia próbka wciąż pobiera energię. Jej temperatura pozostaje stała.",
         "Zaznacz początek i koniec poziomego odcinka. Różnica ich współrzędnych na osi t jest szukanym czasem."
       ],
-      explain:"Poziomy fragment mówi, że temperatura jest stała. Moc dostarczana próbce jest dodatnia, więc pobrana energia jest zużywana na zmianę stanu skupienia.",
+      explain:"Poziomy odcinek wykresu oznacza stałą temperaturę. Grzałka nadal dostarcza energię. W tym czasie próbka przechodzi ze stanu stałego w ciecz.",
       probes:[
         probe("W której chwili zaczęło się topnienie?", "s", 60, "Poprawnie odczytujesz początek topnienia.", "Znajdź punkt, w którym rosnąca linia przechodzi w poziomą."),
-        probe("W której chwili skończyło się topnienie?", "s", 260, "Poprawnie odczytujesz chwilę zakończenia.", "Znajdź punkt, w którym temperatura znowu zaczyna rosnąć.", {200:"200 s to czas trwania topnienia. Tu pytamy o chwilę końca na osi."})
+        probe("W której chwili skończyło się topnienie?", "s", 260, "Poprawnie odczytujesz chwilę zakończenia.", "Znajdź punkt, w którym temperatura znowu zaczyna rosnąć.", {200:"200 s to czas trwania topnienia. Odczytaj z osi czasu chwilę, w której topnienie się skończyło."})
       ],
       link:{index:0,label:"Znajdź ten sam etap w informatorze CKE 21.1"}
     },
@@ -359,8 +359,8 @@ const meltingCoaching = {
       ],
       explain:"Moc to energia przekazywana w jednostce czasu. Jeden wat to jeden dżul na sekundę. Cała moc grzałki wynosi 48 W, ale część energii ogrzewa otoczenie. W bilansie próbki liczy się moc, z jaką energia trafia do próbki.",
       probes:[
-        probe("Jaki czas topnienia przyjąłeś?", "s", 200, "Dobrze wyodrębniasz czas samego topnienia.", "Odejmij wskazanie osi czasu w punkcie B od wskazania w punkcie C.", {260:"Podałeś chwilę końca. Odejmij od niej chwilę początku topnienia."}),
-        probe("Jaką moc przyjąłeś dla energii przekazywanej próbce?", "W", 40, "Poprawnie uwzględniasz straty do otoczenia.", "Zapisz bilans mocy. Do próbki trafia to, co zostaje po odjęciu strat.", {48:"Wpisałeś moc całej grzałki. Z tych 48 J w każdej sekundzie 8 J ogrzewa otoczenie. Odejmij tę część.",8:"To moc strat. Odejmij ją od mocy grzałki."}),
+        probe("Ile trwało topnienie według Twoich obliczeń?", "s", 200, "Dobrze odczytujesz czas topnienia.", "Odejmij czas odczytany dla punktu B od czasu odczytanego dla punktu C.", {260:"Podałeś chwilę zakończenia topnienia. Odejmij od niej chwilę, w której topnienie się zaczęło."}),
+        probe("Z jaką mocą grzałka przekazuje energię próbce?", "W", 40, "Poprawnie uwzględniasz straty do otoczenia.", "Od mocy grzałki odejmij moc, z jaką energia ucieka do otoczenia.", {48:"Wpisałeś pełną moc grzałki. W każdej sekundzie grzałka dostarcza 48 J. Z tego 8 J trafia do otoczenia. Ile energii w ciągu sekundy otrzymuje próbka?",8:"To moc, z jaką energia ucieka do otoczenia. Odejmij ją od mocy grzałki."}),
         probe("Ile energii otrzymała próbka w czasie topnienia?", "J", 8000, "Poprawnie łączysz moc przekazaną próbce z czasem topnienia.", "Pomnóż moc przekazywaną próbce przez czas samego topnienia.", {9600:"Taka energia wynika z mocy 48 W i czasu 200 s. Sprawdź najpierw moc przekazywaną próbce."})
       ],
       reason:{
@@ -393,17 +393,17 @@ const meltingCoaching = {
 };
 
 const workPhases = [
-  {label:"Stany A i B",interval:"Porównaj końce",title:"Ta sama zmiana energii wewnętrznej",
-    text:"Gaz zaczyna w A i kończy w B. Na obu drogach zmiana temperatury jest taka sama, więc taka sama jest też zmiana energii wewnętrznej.",
-    eq:"ΔU = nCᵥΔT",meaning:"Tu liczą się temperatura początkowa i końcowa. Przebieg drogi nie zmienia ΔU.",
+  {label:"Stany A i B",interval:"Stan początkowy i końcowy",title:"Ta sama zmiana energii wewnętrznej",
+    text:"Gaz przechodzi ze stanu A do stanu B. Na obu drogach zmiana temperatury jest taka sama, więc zmiana energii wewnętrznej gazu też jest taka sama.",
+    eq:"ΔU = nCᵥΔT",meaning:"Zmiana energii wewnętrznej tego gazu zależy od temperatury początkowej i końcowej.",
     layer:"states",caption:"Wspólne stany A i B"},
-  {label:"Droga AB",interval:"Odcinek prosty",title:"Praca gazu to pole trapezu",
+  {label:"Droga AB",interval:"Odcinek prosty",title:"Pracę gazu obliczysz z pola trapezu",
     text:"Gaz rozpręża się, a ciśnienie rośnie liniowo. Na wykresie p(V) pole pod odcinkiem AB przedstawia pracę wykonaną przez gaz.",
-    eq:"Wg = (pA + pB)ΔV/2",meaning:"Pomnóż średnie ciśnienie na tym prostym odcinku przez zmianę objętości.",
+    eq:"Wg = (pA + pB)ΔV/2",meaning:"Oblicz średnią arytmetyczną ciśnień w A i B. Pomnóż ją przez przyrost objętości.",
     layer:"trapezoid",caption:"Pole pod drogą AB"},
   {label:"Droga ACB",interval:"Dwa odcinki",title:"Na odcinku AC praca gazu jest zerowa",
-    text:"Na AC objętość jest stała, więc praca jest zerowa. Na CB gaz rozpręża się przy stałym ciśnieniu. Pole pod CB jest prostokątem.",
-    eq:"Wg = pΔV",meaning:"Pole pod ACB jest większe niż pod AB. Przy tej samej ΔU gaz na drodze ACB pobiera więcej ciepła.",
+    text:"Na odcinku AC objętość gazu się nie zmienia. Od C do B gaz rozpręża się pod stałym ciśnieniem. Jego pracę obliczysz z pola prostokąta pod odcinkiem CB.",
+    eq:"Wg = pΔV",meaning:"Na drodze ACB gaz wykonuje większą pracę niż na AB. W obu przypadkach jego energia wewnętrzna zmienia się o tyle samo. Na drodze ACB gaz pobiera więc więcej ciepła.",
     layer:"rectangle",caption:"Pole pod drogą ACB"}
 ];
 
@@ -426,14 +426,14 @@ const workCoaching = {
       link:{index:0,label:"Porównaj temperatury w zadaniu fizLOGOS 3.1"}
     },
     {
-      plain:"Oblicz, ile razy temperatura w stanie B jest większa niż w A. Dla każdego stanu odczytaj z wykresu ciśnienie i objętość.",
+      plain:"Oblicz stosunek temperatury w stanie B do temperatury w stanie A. Dla każdego stanu odczytaj z wykresu ciśnienie i objętość.",
       skill:"Wyznaczam stosunek temperatur z iloczynów pV.",
       hints:[
         "Zapisz równanie gazu dla stanu A i dla stanu B.",
         "Podziel równanie dla B przez równanie dla A. Liczba moli i stała gazowa się skrócą.",
         "Podziel iloczyn pB·VB przez iloczyn pA·VA. Możesz użyć liczb odczytanych z osi w tej samej skali."
       ],
-      explain:"Dla tej samej ilości gazu temperatura w kelwinach zależy od iloczynu ciśnienia i objętości. W ilorazie nie trzeba przeliczać skali osi, jeśli dla obu stanów jest taka sama.",
+      explain:"Przy stałej liczbie moli temperatura w kelwinach jest proporcjonalna do iloczynu ciśnienia i objętości. W ilorazie możesz użyć wartości wprost z osi, bo ich jednostki skrócą się.",
       probes:[
         probe("Ile razy rośnie objętość od A do B?", "", 2.5, "Tak. Objętość jest jednym z dwóch czynników.", "Odczytaj obie objętości i podziel końcową przez początkową."),
         probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5, "Tak. Teraz połącz oba czynniki.", "Odczytaj oba ciśnienia i podziel końcowe przez początkowe.")
@@ -441,14 +441,14 @@ const workCoaching = {
       link:{index:0,label:"Zastosuj tę metodę w zadaniu fizLOGOS 3.1"}
     },
     {
-      plain:"Oblicz, ile energii gaz pobrał w postaci ciepła. Ustal osobno zmianę energii wewnętrznej i pracę, którą gaz wykonał na zewnątrz.",
+      plain:"Oblicz ciepło pobrane przez gaz. Osobno wyznacz zmianę jego energii wewnętrznej i pracę wykonaną przez gaz.",
       skill:"Łączę pracę z wykresu p(V) i zmianę energii wewnętrznej w jednym bilansie.",
       hints:[
         "Gaz się rozpręża. Sprawdź też, czy iloczyn pV, a więc temperatura, wzrósł.",
         "Zmianę energii wewnętrznej oblicz z pB·VB − pA·VA. Pracę wyznacz z pola trapezu.",
         "W tej konwencji Wg oznacza pracę wykonaną przez gaz. Zapisz Q = ΔU + Wg."
       ],
-      explain:"Gaz pobiera ciepło. Część tej energii zwiększa jego energię wewnętrzną, a część gaz przekazuje otoczeniu przez pracę. Oba składniki trzeba uwzględnić.",
+      explain:"Gaz pobiera ciepło. Część pobranej energii zwiększa jego energię wewnętrzną. Resztę gaz przekazuje otoczeniu, wykonując pracę.",
       probes:[
         probe("O ile wzrosła energia wewnętrzna gazu?", "J", 1575,
           "Tak. Poprawnie obliczasz przyrost energii wewnętrznej ze stanów A i B.",
@@ -483,9 +483,9 @@ const workCoaching = {
         "Drogę AB opisuje trapez. Na drodze ACB pracę daje tylko poziomy odcinek CB.",
         "Tu 1 kPa · 1 dm³ = 1 J. Możesz mnożyć wartości prosto z wykresu."
       ],
-      explain:"Na pionowym odcinku ciśnienie może się zmieniać, a tłok się nie przesuwa. Brak zmiany objętości oznacza zerową pracę siły parcia.",
+      explain:"Na pionowym odcinku wykresu p(V) ciśnienie się zmienia, a objętość pozostaje stała. Gdy objętość się nie zmienia, praca gazu jest zerowa.",
       probes:[
-        probe("O ile zwiększa się objętość od A do B?", "dm³", 3, "Tak. To wspólna szerokość obu pól.", "Odejmij objętość w A od objętości w B."),
+        probe("O ile zwiększa się objętość od A do B?", "dm³", 3, "Tak. Na obu drogach objętość rośnie o 3 dm³.", "Odejmij objętość w A od objętości w B."),
         probe("Jaka jest praca na pionowym odcinku AC?", "J", 0, "Tak. Zmiana objętości wynosi zero.", "Sprawdź, czy punkty A i C mają tę samą współrzędną na osi V.")
       ],
       link:{index:2,label:"Znajdź pracę w bilansie zadania CKE 6.3"}
@@ -674,8 +674,8 @@ function feedbackMarkup(task,answer,coaching){
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik poprawny.":carried[i]?"Liczby są zgodne z Twoim bilansem. Sprawdź pracę w poprzednim zadaniu.":!coaching||adjusted?diagnose(field,n):
-      "Sprawdź jeden krok poniżej. Dzięki temu ustalisz, gdzie wynik się zmienił.";
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 3.2.":!coaching||adjusted?diagnose(field,n):
+      "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
@@ -717,7 +717,7 @@ function probeResult(step,answer,i){
 
 function probesMarkup(coach,answer){
   if(!answer.checked&&!answer.probeOpen)return "";
-  return `<section class="probe-card"><h5>Sprawdź, gdzie jesteś</h5><p>Możesz sprawdzić jeden krok albo przejść po kolei.</p>
+  return `<section class="probe-card"><h5>Sprawdź obliczenia krok po kroku</h5><p>Wpisz swoje wyniki pośrednie. Każdy możesz sprawdzić osobno.</p>
     ${coach.probes.map((step,i)=>`<div class="probe-step">
       <label><span class="probe-index">${i+1}</span><span>${esc(step.label)}</span>
         <span class="probe-value"><input type="text" inputmode="decimal" autocomplete="off" data-probe="${i}" value="${esc(answer.probeValues?.[i])}">${esc(step.unit)}</span></label>
