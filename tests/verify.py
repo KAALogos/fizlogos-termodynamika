@@ -78,6 +78,8 @@ with sync_playwright() as pw:
     assert page.locator(".panel").count() == 1
     page.locator('button[data-view="both"]').click()
     page.locator('button[data-topic="1"]').click()
+    assert page.locator("#science-lesson").is_hidden()
+    assert page.locator("#bridge").is_hidden()
     cke.locator('[data-task="2"]').click()
     assert cke.locator(".diagram").count() == 2
     cke.locator(".diagram.task-extra").click()
@@ -87,6 +89,8 @@ with sync_playwright() as pw:
     cke.locator('input[value="D"]').check()
     cke.locator("[data-action=check]").click()
     assert "1/1 pkt" in cke.locator("[data-message]").inner_text()
+    assert page.locator(".phase-chart").is_visible()
+    assert page.locator("#bridge").is_hidden()
 
     for i in range(3):
         page.locator(f'button[data-topic="{i}"]').click()
@@ -130,6 +134,12 @@ with sync_playwright() as pw:
         text = answer(side, task, values)
         assert expected in text, (topic, task, values, text)
 
+    page.locator('button[data-topic="1"]').click()
+    assert page.locator("#bridge").is_hidden()
+    answer(own, 0, ["1"] * own.locator("input[data-value]").count())
+    assert page.locator("#bridge").is_visible()
+    page.reload()
+    assert page.locator("#bridge").is_visible()
     page.locator("#start-melting").click()
     assert page.locator("#phase-title").inner_text() == "Topnienie substancji"
     page.locator('[data-phase="2"]').click()
@@ -222,6 +232,11 @@ with sync_playwright() as pw:
     boxes = mobile.locator(".panel").all()
     assert boxes[1].bounding_box()["y"] > boxes[0].bounding_box()["y"]
     mobile.locator('button[data-topic="1"]').click()
+    assert mobile.locator("#science-lesson").is_hidden()
+    mobile_cke = mobile.locator(".panel.cke")
+    mobile_cke.locator('[data-task="2"]').click()
+    mobile_cke.locator('input[value="D"]').check()
+    mobile_cke.locator("[data-action=check]").click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     assert mobile.locator(".phase-chart").is_visible()
     mobile.locator('button[data-topic="2"]').click()

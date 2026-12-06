@@ -560,7 +560,11 @@ const state = {
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
   introClosed:cache.introClosed&&typeof cache.introClosed==="object"?cache.introClosed:{},
+  attempted:cache.attempted&&typeof cache.attempted==="object"?cache.attempted:{},
 };
+for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
+const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
+const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).length;
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
@@ -628,7 +632,7 @@ function renderChrome(){
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
-  $("bridge").hidden=state.exam;
+  $("bridge").hidden=state.exam||attemptsIn(state.topic)<topicSize(state.topic);
   renderIntro();
   renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
@@ -651,7 +655,7 @@ function renderIntro(){
 
 function renderScienceLesson(){
   const lesson=$("science-lesson"), work=state.topic===2;
-  lesson.hidden=state.topic===0||state.exam;
+  lesson.hidden=state.topic===0||state.exam||(state.topic===1&&attemptsIn(1)===0);
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
   const p=steps[index], image="own-2";
@@ -962,7 +966,7 @@ $("panels").addEventListener("click",event=>{
     if(task.fields&&task.fields.some((_,i)=>!Number.isFinite(parseNumber(answer.values[i])))){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Wpisz liczbę, ułamek lub zapis w postaci 3,36e2. Jednostka jest podana przy polu.</div>';return;
     }
-    answer.checked=true;update({focusSelector:`${prefix}[data-action="check"]`});
+    answer.checked=true;state.attempted[idOf(side)]=true;update({focusSelector:`${prefix}[data-action="check"]`});
   }
 });
 $("zoom").addEventListener("click",event=>{if(event.target===$("zoom"))$("zoom").close();});
