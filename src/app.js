@@ -14,12 +14,17 @@ const state = {
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
-  introClosed:cache.introClosed&&typeof cache.introClosed==="object"?cache.introClosed:{},
   attempted:cache.attempted&&typeof cache.attempted==="object"?cache.attempted:{},
+  parts:cache.parts&&typeof cache.parts==="object"?cache.parts:{},
 };
 for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
 const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
 const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).length;
+const partOf = topic => {
+  if(state.exam||!intros[topic])return "tasks";
+  const saved=state.parts[topic];
+  return saved==="theory"||saved==="tasks"?saved:attemptsIn(topic)?"tasks":"theory";
+};
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
@@ -87,7 +92,14 @@ function renderChrome(){
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
-  $("bridge").hidden=state.exam||attemptsIn(state.topic)<topicSize(state.topic);
+  const theory=partOf(state.topic)==="theory";
+  $("part-tabs").hidden=state.exam||!intros[state.topic];
+  $("part-tabs").innerHTML=`<button type="button" data-part="theory" aria-pressed="${theory}"><span class="part-no">1</span><span><strong>Teoria</strong><small>${intros[state.topic]?.html.match(/<h4>/g)?.length??0} sekcji</small></span></button>
+    <span class="part-arrow" aria-hidden="true">→</span>
+    <button type="button" data-part="tasks" aria-pressed="${!theory}"><span class="part-no">2</span><span><strong>Zadania</strong><small>${attemptsIn(state.topic)}/${topicSize(state.topic)} sprawdzonych</small></span></button>`;
+  $("layout").hidden=theory;
+  $("panels").hidden=theory;
+  $("bridge").hidden=theory||state.exam||attemptsIn(state.topic)<topicSize(state.topic);
   renderIntro();
   renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
@@ -98,19 +110,15 @@ function renderChrome(){
 
 function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
-  box.hidden=!intro||state.exam;
+  box.hidden=!intro||partOf(state.topic)!=="theory";
   if(box.hidden){box.replaceChildren();return;}
-  const open=state.introClosed?.[state.topic]!==true;
-  box.innerHTML=`<details class="intro-box" ${open?"open":""}><summary><span>Wstęp do tematu</span><strong>${esc(intro.title||bundles[state.topic].title)}</strong></summary>
-    <div class="intro-body">${intro.html}</div></details>`;
-  box.querySelector(".intro-box").addEventListener("toggle",event=>{
-    state.introClosed={...state.introClosed,[state.topic]:!event.target.open};storage.save();
-  });
+  box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
+    <div class="intro-next"><button type="button" class="check" data-part="tasks">Przejdź do zadań <span aria-hidden="true">→</span></button></div></div>`;
 }
 
 function renderScienceLesson(){
   const lesson=$("science-lesson"), work=state.topic===2;
-  lesson.hidden=state.topic===0||state.exam||(state.topic===1&&attemptsIn(1)===0);
+  lesson.hidden=state.topic===0||state.exam||partOf(state.topic)==="theory"||(state.topic===1&&attemptsIn(1)===0);
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
   const p=steps[index], image="own-2";
@@ -330,7 +338,16 @@ $("layout").addEventListener("click",event=>{
   state.view=btn.dataset.view;update();
 });
 document.querySelectorAll("[data-start-lesson]").forEach(link=>{
-  link.addEventListener("click",()=>{state.topic=Number(link.dataset.startLesson);state.exam=false;update();});
+  link.addEventListener("click",()=>{state.topic=Number(link.dataset.startLesson);state.exam=false;state.parts[state.topic]="theory";update();});
+});
+document.querySelector(".workspace").addEventListener("click",event=>{
+  const btn=event.target.closest("[data-part]");if(!btn)return;
+  const stuck=$("part-tabs").getBoundingClientRect().top<=1||btn.closest("#topic-intro");
+  state.parts[state.topic]=btn.dataset.part;update({focusSelector:`#part-tabs [data-part="${btn.dataset.part}"]`});
+  if(!stuck)return;
+  const target=[$("topic-intro"),$("science-lesson"),$("panels")].find(node=>!node.hidden);
+  const tabs=$("part-tabs").getBoundingClientRect();
+  window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-tabs.height-12});
 });
 $("science-lesson").addEventListener("click",event=>{
   const button=event.target.closest("[data-phase]");if(!button)return;
