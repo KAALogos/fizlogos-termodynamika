@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>fizLOGOS · Termodynamika</title>
-<meta name="description" content="Porównaj wiązki maturalne CKE z zadaniami fizLOGOS. Rozwiązuj, sprawdzaj i wracaj do wykresu.">
 <style>__STYLE__</style>
 </head>
 <body>
@@ -21,11 +20,10 @@
     <div class="wrap hero-inner">
       <div>
         <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
-        <h1>Termodynamika<span>.</span></h1>
-        <p class="lead">Zrozum fizykę na wykresie. Przećwicz ją w zadaniu CKE i sprawdź, czy umiesz użyć jej w nowej sytuacji.</p>
+        <h1>Termodynamika</h1>
         <div class="hero-links">
-          <a class="hero-cta" href="#pracownia" data-start-lesson="1" id="start-melting">Lekcja o topnieniu <span aria-hidden="true">↓</span></a>
-          <a class="hero-cta hero-cta-new" href="#pracownia" data-start-lesson="2">Lekcja o pracy i cieple <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta" href="#pracownia" data-start-lesson="1" id="start-melting">Topnienie <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta hero-cta-new" href="#pracownia" data-start-lesson="2">Praca i ciepło <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -47,9 +45,10 @@
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
+      <section id="topic-intro" class="topic-intro" hidden></section>
       <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
-      <details class="transfer" id="bridge"><summary>Co łączy obie wiązki?</summary><p id="transfer"></p></details>
+      <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
     </section>
   </div>
 </main>
@@ -58,6 +57,7 @@
 <script>const ART=__IMAGES__;
 __TASKS__
 __COACHING__
+__INTROS__
 __APP__</script>
 </body>
 </html>

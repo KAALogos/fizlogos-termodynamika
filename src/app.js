@@ -14,6 +14,7 @@ const state = {
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
   tabs:cache.tabs&&typeof cache.tabs==="object"?cache.tabs:{},
   answers:cache.answers&&typeof cache.answers==="object"?cache.answers:{},
+  introClosed:cache.introClosed&&typeof cache.introClosed==="object"?cache.introClosed:{},
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const selected = side => {
@@ -83,6 +84,7 @@ function renderChrome(){
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
   $("bridge").hidden=state.exam;
+  renderIntro();
   renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
@@ -90,18 +92,29 @@ function renderChrome(){
   updateProgress();
 }
 
+function renderIntro(){
+  const box=$("topic-intro"), intro=intros[state.topic];
+  box.hidden=!intro||state.exam;
+  if(box.hidden){box.replaceChildren();return;}
+  const open=state.introClosed?.[state.topic]!==true;
+  box.innerHTML=`<details class="intro-box" ${open?"open":""}><summary><span>Wstęp do tematu</span><strong>${esc(intro.title||bundles[state.topic].title)}</strong></summary>
+    <div class="intro-body">${intro.html}</div></details>`;
+  box.querySelector(".intro-box").addEventListener("toggle",event=>{
+    state.introClosed={...state.introClosed,[state.topic]:!event.target.open};storage.save();
+  });
+}
+
 function renderScienceLesson(){
   const lesson=$("science-lesson"), work=state.topic===2;
   lesson.hidden=state.topic===0||state.exam;
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
-  const p=steps[index], image=work?"own-3":"own-2";
+  const p=steps[index], image="own-2";
   const caption=work?p.caption:`Zaznaczony ${p.interval.replace("Odcinek","odcinek")}`;
-  const alt=work?"Dwie drogi od stanu A do stanu B: odcinek AB i łamana ACB.":
-    "Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.";
+  const alt="Temperatura próbki. AB: wzrost od 20 do 30°C. BC: stałe 30°C. CD: wzrost od 30 do 40°C.";
   lesson.innerHTML=`<section class="melting-lesson ${work?"work-lesson":""}" aria-labelledby="phase-title">
     <div class="phase-copy">
-      <p class="phase-label">${work?"Dwie drogi między tymi samymi stanami":"Trzy odcinki jednego wykresu"}</p>
+      <p class="phase-label">${work?"Podstawy pracy i bilansu energii":"Wykres temperatury w funkcji czasu"}</p>
       <div class="phase-switch" aria-label="${work?"Stany i drogi na wykresie":"Etap ogrzewania"}">${steps.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===index}">${step.label}</button>`).join("")}</div>
       <div class="phase-content" aria-live="polite">
         <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
@@ -109,10 +122,9 @@ function renderScienceLesson(){
       </div>
     </div>
     <figure class="phase-chart">
-      <div><img src="${ART[image]}" alt="${alt}">
-      ${work?`<span class="work-overlay ${p.layer}" aria-hidden="true"></span>`:
-        `<span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
-      <figcaption>${caption} · wykres z wiązki fizLOGOS</figcaption>
+      <div>${work?lessonFigures[p.figure].replace("<svg ",`<svg aria-label="${esc(p.caption)}" `):
+        `<img src="${ART[image]}" alt="${alt}"><span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
+      <figcaption>${work?caption:`${caption} · wykres z wiązki fizLOGOS`}</figcaption>
     </figure>
   </section>`;
 }

@@ -15,6 +15,18 @@ with sync_playwright() as pw:
     page.locator(".panel").last.wait_for()
     assert page.title() == "fizLOGOS · Termodynamika"
     assert page.locator(".panel").count() == 2
+    intro = page.locator(".intro-box")
+    assert intro.get_attribute("open") is not None
+    assert "Przemiany gazu" in intro.locator(":scope > summary").inner_text()
+    assert intro.locator(".intro-question details").first.get_attribute("open") is None
+    intro.locator(".intro-question summary").first.click()
+    assert "energię kinetyczną" in intro.locator(".intro-question details").first.inner_text()
+    assert intro.locator(".intro-figure svg").count() == 3
+    intro.locator(":scope > summary").click()
+    page.wait_for_function("() => JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).introClosed?.['0'] === true")
+    page.reload()
+    assert page.locator(".intro-box").get_attribute("open") is None
+    page.locator(".intro-box > summary").click()
     for image in page.locator(".diagram img").all():
         assert image.evaluate("(img) => img.complete && img.naturalWidth > 100")
 
@@ -119,9 +131,9 @@ with sync_playwright() as pw:
         assert expected in text, (topic, task, values, text)
 
     page.locator("#start-melting").click()
-    assert page.locator("#phase-title").inner_text() == "Temperatura jest stała, energia dopływa"
+    assert page.locator("#phase-title").inner_text() == "Topnienie substancji"
     page.locator('[data-phase="2"]').click()
-    assert "znowu rośnie" in page.locator("#phase-title").inner_text()
+    assert "Ogrzewanie cieczy" in page.locator("#phase-title").inner_text()
     assert "Zaznaczony odcinek CD" in page.locator(".phase-chart figcaption").inner_text()
     page.locator('[data-phase="1"]').click()
     own.locator('[data-task="1"]').click()
@@ -166,13 +178,16 @@ with sync_playwright() as pw:
     assert own.locator('.probe-step .probe-result[data-ok="true"]').count() == 3
 
     page.locator('[data-start-lesson="2"]').click()
-    assert "Ta sama zmiana" in page.locator("#phase-title").inner_text()
-    assert page.locator(".work-overlay.states").is_visible()
+    assert "Współrzędne stanu gazu" in page.locator("#phase-title").inner_text()
+    assert page.locator(".phase-chart svg").is_visible()
     page.locator('[data-phase="1"]').click()
-    assert page.locator(".work-overlay.trapezoid").is_visible()
-    assert "Pole pod drogą AB" in page.locator(".phase-chart figcaption").inner_text()
+    assert "Siła nacisku na tłok" in page.locator(".phase-chart figcaption").inner_text()
     page.locator('[data-phase="2"]').click()
-    assert page.locator(".work-overlay.rectangle").is_visible()
+    assert "ΔU = Q + W" in page.locator(".phase-equation").inner_text()
+    lesson_text = page.locator("#science-lesson").inner_text()
+    assert "ACB" not in lesson_text and "trapez" not in lesson_text
+    assert page.locator(".intro-box").count() == 1
+    assert "3.5 Energia wewnętrzna jako funkcja stanu" in page.locator(".intro-box").inner_text()
     cke.locator('[data-task="2"]').click()
     assert "pracę" in cke.locator(".plain-brief").inner_text()
     cke.locator('[data-action="hint"]').click()
@@ -199,7 +214,7 @@ with sync_playwright() as pw:
     own.locator("[data-related]").click()
     assert cke.locator("[aria-current=step]").inner_text().startswith("6.3")
     page.locator("#mode").click()
-    assert page.locator(".work-overlay, .plain-brief, .carried, .reason-card").count() == 0
+    assert page.locator(".phase-chart, .intro-box, .plain-brief, .carried, .reason-card").count() == 0
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
@@ -212,6 +227,10 @@ with sync_playwright() as pw:
     mobile.locator('button[data-topic="2"]').click()
     mobile.locator('button[data-phase="2"]').click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
-    assert mobile.locator(".work-overlay.rectangle").is_visible()
+    assert mobile.locator(".phase-chart svg").is_visible()
+    for topic in range(3):
+        mobile.locator(f'button[data-topic="{topic}"]').click()
+        mobile.locator(".intro-why summary").first.click()
+        assert mobile.evaluate("document.documentElement.scrollWidth") == 390, topic
     browser.close()
-print("OK: 18 podzadań, 2 lekcje na wykresie, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 18 podzadań, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")

@@ -13,12 +13,13 @@ def build(output):
         name: "data:image/png;base64," + base64.b64encode(
             (SOURCE / "assets" / f"{name}.png").read_bytes()
         ).decode("ascii")
-        for name in ASSETS
+        for name in ASSETS + tuple(sorted(p.stem for p in (SOURCE / "assets").glob("intro-*.png")))
     }
     replacements = {
         "__STYLE__": (SOURCE / "style.css").read_text("utf8"),
         "__TASKS__": (SOURCE / "tasks.js").read_text("utf8"),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
+        "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
         "__APP__": (SOURCE / "app.js").read_text("utf8"),
         "__IMAGES__": json.dumps(assets),
     }
