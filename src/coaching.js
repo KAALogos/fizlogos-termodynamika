@@ -242,3 +242,231 @@ const workCoaching = {
     }
   ]
 };
+
+const extraCoaching = {
+  // Temat 1
+  "0-cke2-0": {
+    plain:"Oblicz, jaką część początkowej masy wody stanowiła masa wrzuconego lodu. Uwzględnij wszystkie etapy, przez które przechodzi lód.",
+    skill:"Układam bilans cieplny obejmujący ogrzewanie, stygnięcie i topnienie.",
+    hints:[
+      "Rozpisz osobno, co dzieje się z wodą i co z lodem, aż do osiągnięcia stanu końcowego.",
+      "Woda stygnie od 40°C do 0°C. Lód ogrzewa się do temperatury topnienia, a następnie się topi; każdy etap opisz osobnym wzorem na ciepło.",
+      "Zrównaj M·c_w·40 K z m·(cₗ·10 K + L). Przekształć równanie tak, aby po jednej stronie otrzymać m/M."
+    ],
+    explain:"Energia oddana przez stygnącą wodę zostaje w układzie. Pokrywa dwa różne procesy: ogrzewanie lodu i zmianę jego stanu skupienia."
+  },
+  // Temat 2
+  "1-cke2-0": {
+    plain:"Oceń trzy stwierdzenia dotyczące energii wewnętrznej, temperatury i wymiany ciepła podczas rozprężania.",
+    skill:"Rozpoznaję skutki adiabatycznej zmiany objętości gazu.",
+    hints:[
+      "Przypomnij sobie, co oznacza słowo adiabatyczna. Ustal kierunek zmiany objętości.",
+      "Zdecyduj, czy energia przekazywana przez pracę dopływa do gazu, czy z niego odpływa. Zapisz pierwszą zasadę termodynamiki.",
+      "Porównaj znak ΔU ze znakiem W. Następnie dla ustalonej ilości gazu doskonałego powiąż znak ΔU ze zmianą temperatury; możesz też porównać iloczyny pV w obu stanach."
+    ],
+    explain:"W przemianie adiabatycznej jedyną rozpatrywaną drogą zmiany energii wewnętrznej jest praca. Energia wewnętrzna ustalonej ilości gazu doskonałego zależy od jego temperatury."
+  },
+  "1-cke2-1": {
+    plain:"Wyznacz z wykresu i podanej zależności wartość wykładnika k. Użyj obu stanów gazu.",
+    skill:"Wyznaczam wykładnik potęgi z równania opisującego przemianę gazu.",
+    hints:[
+      "Odczytaj ciśnienie i objętość w stanach A oraz B. Wielkość p·Vᵏ jest taka sama w obu stanach.",
+      "Zapisz pA·VAᵏ = pB·VBᵏ. Podziel stronami tak, aby po lewej pozostał iloraz objętości podniesiony do potęgi k.",
+      "Z równania (VA/VB)ᵏ = pB/pA otrzymasz k = log(pB/pA)/log(VA/VB). Użyj tej samej podstawy obu logarytmów."
+    ],
+    explain:"Równość p·Vᵏ w obu stanach pozwala zastąpić stałą ilorazami odczytanych wartości. Logarytm umożliwia obliczenie nieznanego wykładnika; jednostki skracają się w każdym ilorazie."
+  },
+  "1-cke2-2": {
+    plain:"Oblicz, o ile kelwinów zmieniła się temperatura gazu. Skorzystaj z podanej pracy i ciepła molowego.",
+    skill:"Wyznaczam wartość zmiany temperatury z bilansu przemiany adiabatycznej.",
+    hints:[
+      "Ustal, która wielkość w pierwszej zasadzie termodynamiki jest zerowa w tej przemianie.",
+      "Gaz się rozpręża, więc W jest ujemne. Zapisz zmianę energii wewnętrznej przez n, Cᵥ i ΔT.",
+      "Skoro Q = 0, to n·Cᵥ·|ΔT| = |W_AB|. Podziel podaną pracę przez n·(3R/2)."
+    ],
+    explain:"Cᵥ pozwala opisać zmianę energii wewnętrznej gazu doskonałego również w przemianie o zmiennej objętości. W przemianie adiabatycznej wartość bezwzględna tej zmiany jest równa wartości bezwzględnej pracy."
+  },
+  // Temat 3
+  "2-cke2-0": {
+    plain:"Ustal kierunek wymiany ciepła na izotermie C–A i porównaj całkowite ciepło pobrane oraz oddane podczas cyklu.",
+    skill:"Wnioskuję o przepływie ciepła z przebiegu izotermy i kierunku obiegu cyklu.",
+    hints:[
+      "Sprawdź kierunek zmiany objętości w C–A oraz kierunek obiegu całej pętli.",
+      "W izotermie gazu doskonałego ΔU = 0. W całym cyklu również ΔU = 0, ale z innego powodu: gaz wraca do stanu początkowego.",
+      "Dla C–A ustal znak Wg i skorzystaj z Q = ΔU + Wg. Dla całego cyklu ustal znak Wg z kierunku obiegu i porównaj go z Qpob − Qodd."
+    ],
+    explain:"Stała temperatura i powrót do stanu początkowego pozwalają w obu bilansach wyzerować zmianę energii wewnętrznej. Znak pracy wskazuje wtedy znak ciepła netto, lecz nie oznacza braku wymiany energii w poszczególnych przemianach."
+  },
+  "2-cke2-1": {
+    plain:"Wyznacz temperaturę gazu w stanie A, odczytując z wykresu odpowiednie parametry. Podaj temperaturę bezwzględną.",
+    skill:"Obliczam temperaturę stanu gazu z wykresu p(V) i równania stanu.",
+    hints:[
+      "Znajdź punkt A i odczytaj jego dwie współrzędne wraz z jednostkami osi.",
+      "Przelicz ciśnienie z MPa na Pa, a objętość z dm³ na m³. Liczba moli jest podana.",
+      "Z pA·VA = n·R·TA wyznacz TA. Podziel iloczyn ciśnienia i objętości w jednostkach SI przez nR."
+    ],
+    explain:"Iloczyn ciśnienia w paskalach i objętości w metrach sześciennych ma jednostkę dżula. Podzielenie go przez nR daje temperaturę w kelwinach."
+  },
+  "2-cke2-2": {
+    plain:"Oszacuj pracę użyteczną gazu w całym cyklu i wybierz pasującą wartość. Uwzględnij również sprężanie po krzywej.",
+    skill:"Wyznaczam pracę netto z pola wnętrza cyklu o krzywoliniowej granicy.",
+    hints:[
+      "Zaznacz obszar ograniczony wszystkimi trzema przemianami. Nie myl go z polem pod jednym odcinkiem.",
+      "Sprawdź, ile energii odpowiada jednej kratce, mnożąc jej szerokość w m³ przez wysokość w Pa. Pionowy odcinek nie daje pracy.",
+      "Zlicz pełne kratki wewnątrz pętli i oszacuj sumę części kratek przeciętych izotermą. Pomnóż łączną liczbę kratek przez energię odpowiadającą jednej kratce i porównaj z odpowiedziami."
+    ],
+    explain:"Praca rozprężania jest opisana polem pod górnym odcinkiem, a wartość pracy sprężania – polem pod dolną krzywą. Ich różnica odpowiada polu wnętrza pętli; nie trzeba znać dokładnego wzoru na pole pod izotermą, aby oszacować tę pracę."
+  },
+  // Temat 4
+  "3-cke-0": {
+    plain:"Porównaj temperatury bezwzględne gazu w stanach S₂ i S₄. Wybierz właściwy stosunek.",
+    skill:"Wyznaczam iloraz temperatur z parametrów dwóch stanów gazu.",
+    hints:[
+      "Odczytaj ciśnienie i objętość dla każdego z dwóch wskazanych stanów.",
+      "Zapisz równanie pV = nRT dla S₂ i dla S₄. Liczba moli gazu się nie zmienia.",
+      "Utwórz iloraz (p₂·V₂)/(p₄·V₄), zachowując właściwą kolejność stanów. Skróć wspólne czynniki p₁ i V₁."
+    ],
+    explain:"Temperatura zależy od iloczynu pV, a nie od samego ciśnienia czy samej objętości. Przy ustalonej ilości gazu iloraz temperatur można obliczyć bez znajomości n."
+  },
+  "3-cke-1": {
+    plain:"Porównaj wartości prac na dwóch poziomych odcinkach cyklu. Następnie ustal, w których z wymienionych przemian gaz pobiera ciepło.",
+    skill:"Porównuję prace i określam kierunek wymiany ciepła na wykresie p(V).",
+    hints:[
+      "Rozpoznaj odcinki izobaryczne i izochoryczne. Zaznacz kierunki strzałek.",
+      "Wartość pracy na poziomym odcinku to p·|ΔV|. W przemianach wskazanych w drugim stwierdzeniu prześledź zmianę iloczynu pV.",
+      "Porównaj ciśnienia i długości obu poziomych odcinków. Dla S₁–S₂ użyj Q = ΔU, a dla S₂–S₃ użyj Q = ΔU + Wg i ustal znak każdej wielkości."
+    ],
+    explain:"Porównując wartości bezwzględne pracy, uwzględniamy zarówno ciśnienie, jak i zmianę objętości. O kierunku przepływu ciepła decyduje bilans zmiany energii wewnętrznej i pracy gazu."
+  },
+  "3-cke-2": {
+    plain:"Porównaj wartości bezwzględne ciepła w dwóch przemianach o stałej objętości. Zachowaj kolejność podaną w ilorazie.",
+    skill:"Porównuję ciepło w przemianach izochorycznych na podstawie wykresu p(V).",
+    hints:[
+      "Znajdź pionowe odcinki S₁–S₂ i S₃–S₄. Porównaj ich zmiany ciśnienia oraz objętości.",
+      "W izochorze |Q| = n·Cᵥ·|ΔT|, a nR·|ΔT| = V·|Δp|.",
+      "Zapisz iloraz V₁₂·|Δp₁₂|/(V₃₄·|Δp₃₄|), gdzie V₁₂ i V₃₄ to stałe objętości odpowiednich przemian. Skróć równe czynniki."
+    ],
+    explain:"Na izochorze gaz nie wykonuje pracy objętościowej, więc ciepło odpowiada zmianie jego energii wewnętrznej. Taka sama zmiana ciśnienia może odpowiadać różnym zmianom temperatury, jeśli objętości są różne."
+  },
+  "3-cke-3": {
+    plain:"Oblicz sprawność silnika. Wykorzystaj pole wnętrza cyklu oraz podane ciepło oddane chłodnicy.",
+    skill:"Wyznaczam sprawność silnika z pracy użytecznej i bilansu cyklu.",
+    hints:[
+      "Odczytaj wysokość i szerokość prostokąta, który tworzą cztery przemiany.",
+      "Pole prostokąta odpowiada pracy użytecznej Wg,cykl. Z bilansu pełnego cyklu wyznacz Qpob na podstawie tej pracy i Qodd.",
+      "Zapisz η = Wg,cykl/(Wg,cykl + Qodd). Podstaw wartości wyrażone w jednostkach p₁V₁ i skróć ten wspólny czynnik."
+    ],
+    explain:"W pełnym cyklu energia wewnętrzna się nie zmienia, dlatego ciepło pobrane pokrywa pracę użyteczną oraz ciepło oddane. Sprawność jest stosunkiem pracy do energii pobranej, a nie do energii oddanej."
+  },
+  "3-cke2-0": {
+    plain:"Porównaj wartości bezwzględne prac na poziomych odcinkach i wartości bezwzględne ciepeł na pionowych odcinkach cyklu.",
+    skill:"Rozróżniam zależności opisujące pracę izobaryczną i ciepło izochoryczne.",
+    hints:[
+      "Wskaż, na których odcinkach nie zmienia się ciśnienie, a na których objętość.",
+      "Dla odcinków poziomych użyj p·|ΔV|. Dla pionowych połącz |Q| = n·Cᵥ·|ΔT| z równaniem gazu doskonałego.",
+      "Oblicz osobno iloraz iloczynów p·|ΔV| oraz iloraz iloczynów V·|Δp| w kolejności podanej w każdym stwierdzeniu. Porównaj je z wartościami w poleceniu."
+    ],
+    explain:"Praca na izobarze zależy od ciśnienia i zmiany objętości. Ciepło na izochorze zależy od zmiany temperatury, którą z równania stanu można powiązać z objętością i zmianą ciśnienia."
+  },
+  "3-cke2-1": {
+    plain:"Oblicz iloraz temperatur w stanach G₂ i G₄. Uważaj, który stan ma znaleźć się w liczniku.",
+    skill:"Porównuję temperatury bezwzględne na podstawie iloczynów pV.",
+    hints:[
+      "Odczytaj współrzędne obu wskazanych punktów.",
+      "Wyraź każdą temperaturę jako iloczyn ciśnienia i objętości podzielony przez nR.",
+      "Zapisz T₂/T₄ = (pG₂·VG₂)/(pG₄·VG₄). Skróć wspólne jednostki i czynniki, a następnie oblicz iloraz."
+    ],
+    explain:"Ciśnienie i objętość obu stanów wspólnie decydują o temperaturze. W ilorazie dla tej samej ilości gazu n i R się skracają."
+  },
+  "3-cke2-2": {
+    plain:"Wyznacz pracę użyteczną oraz całkowite ciepło pobrane przez gaz. Z tych dwóch wartości oblicz sprawność silnika.",
+    skill:"Wyznaczam sprawność cyklu, sumując ciepło pobierane w różnych przemianach.",
+    hints:[
+      "Ustal kierunek obiegu i pole wnętrza pętli. Sprawdź, na których odcinkach rośnie temperatura gazu.",
+      "Dla izochory użyj Q = n·Cᵥ·ΔT, a dla izobary Q = n·Cₚ·ΔT. Oblicz Cₚ = Cᵥ + R i wykorzystaj równanie stanu do zastąpienia nR·ΔT zmianą pV.",
+      "Dodaj dodatnie ciepła z odcinków ogrzewania. Podziel pole wnętrza cyklu przez tę sumę; wyraź wszystkie energie w tej samej jednostce p₁V₁."
+    ],
+    explain:"Całe ciepło pobrane jest sumą ciepła przekazanego do gazu w odpowiednich przemianach, a nie sumą algebraiczną ciepeł w cyklu. Przy stałym ciśnieniu część energii pokrywa pracę gazu, dlatego potrzebne jest Cₚ, nie Cᵥ."
+  },
+  "3-cke3-0": {
+    plain:"Uzasadnij nierówność dotyczącą ciepła oddanego i pobranego w cyklu odwróconym. Połącz wykres pracy z pierwszą zasadą termodynamiki.",
+    skill:"Wyprowadzam nierówność dotyczącą ciepła z bilansu cyklu odwróconego.",
+    hints:[
+      "Sprawdź, która krzywa odpowiada rozprężaniu, a która sprężaniu, i porównaj pola pod nimi.",
+      "Wartość pracy netto nad gazem to |W_spr| − |W_roz|. Ustal znak tej różnicy. Co dzieje się z energią wewnętrzną w pełnym cyklu?",
+      "Zapisz 0 = |Qpob| − |Qodd| + |W_spr| − |W_roz|. Przenieś składniki cieplne na jedną stronę i wykorzystaj wcześniej ustalony znak różnicy prac."
+    ],
+    explain:"Pole pod krzywą odpowiada wartości pracy objętościowej; prace sprężania i rozprężania w bilansie mają przeciwne znaki. Powrót do stanu początkowego pozwala związać różnicę prac z różnicą ilości przekazywanego ciepła."
+  },
+  "3-cke3-1": {
+    plain:"Znajdź przemiany, podczas których gaz pobiera ciepło, i oblicz ich łączny wkład. Nie odejmuj ciepła oddanego.",
+    skill:"Obliczam całkowite ciepło pobrane w cyklu odwróconym z wykresu p(V).",
+    hints:[
+      "Rozpoznaj przemiany izobaryczne i izochoryczne. Na każdym odcinku porównaj iloczyn pV na początku i na końcu.",
+      "Na odcinkach, na których temperatura rośnie, oblicz nR·ΔT = pkon·Vkon − ppocz·Vpocz. Zależnie od przemiany dobierz Cᵥ albo Cₚ.",
+      "Dla wybranej izobary pomnóż zmianę pV przez Cₚ/R, a dla wybranej izochory przez Cᵥ/R. Uwzględnij mnożniki obu osi wykresu i dodaj uzyskane dodatnie ciepła."
+    ],
+    explain:"Na izochorze ciepło zmienia energię wewnętrzną, a na izobarze uwzględnia także pracę gazu. Całkowite ciepło pobrane obejmuje tylko te części cyklu, w których energia dopływa w postaci ciepła."
+  },
+  "3-cke4-0": {
+    plain:"Wybierz schemat, na którym kierunki i szerokości wstęg odpowiadają bilansowi energii pompy ciepła.",
+    skill:"Odczytuję kierunek i względną wielkość przepływów energii na diagramie.",
+    hints:[
+      "Rozróżnij obszar chłodniejszy, obszar cieplejszy oraz czynnik roboczy. Odczytaj kierunki strzałek ciepła.",
+      "Sprawdź, która praca jest dostarczana do czynnika, a która wykonywana przez czynnik. Porównaj obie szerokości.",
+      "Dla każdej możliwości sprawdź bilans: suma szerokości wstęg dopływających do czynnika ma być równa sumie szerokości wstęg odpływających. Wykorzystaj również podane porównanie W_spr i W_roz."
+    ],
+    explain:"Szerokości wstęg przedstawiają wartości bezwzględne transferów energii, a strzałki ich kierunki. W pełnym cyklu energia wewnętrzna czynnika nie zmienia się, więc całkowity dopływ energii musi odpowiadać całkowitemu odpływowi."
+  },
+  "3-cke4-1": {
+    plain:"Oceń stwierdzenia dotyczące efektywności, ilości ciepła oraz kierunku jego przepływu w pompie ciepła.",
+    skill:"Stosuję bilans pompy ciepła i drugą zasadę termodynamiki do oceny stwierdzeń.",
+    hints:[
+      "Zapisz definicję EPC oraz bilans pełnego cyklu. Rozróżnij ciepło pobrane i oddane.",
+      "Przy takim samym cieple oddanym porównaj potrzebną pracę w zależności od ciepła pobranego. Ustal, jaki wpływ ma dodatnia praca dostarczona do czynnika na bilans.",
+      "Użyj Wcal = Qodd − Qpob oraz EPC = Qodd/Wcal dla pierwszych dwóch stwierdzeń. W trzecim rozróżnij proces samorzutny od wymuszonego dostarczeniem pracy."
+    ],
+    explain:"Efektywność zależy od energii dostarczonej przez pracę, ale pompa pobiera także energię z chłodniejszego obszaru. Druga zasada termodynamiki rozróżnia samorzutny przepływ ciepła od przepływu wymuszonego działaniem urządzenia."
+  },
+  "3-cke4-2": {
+    plain:"Oblicz najmniejszą pracę potrzebną do dostarczenia podanej ilości ciepła w ciągu godziny. Skorzystaj z granicy efektywności.",
+    skill:"Wyznaczam minimalną pracę pompy ciepła z granicy jej efektywności.",
+    hints:[
+      "Ustal, która temperatura dotyczy obszaru chłodniejszego, a która cieplejszego. Obie przelicz na kelwiny.",
+      "Podstaw temperatury do EPCmax = T₂/(T₂ − T₁). Najmniejszej pracy przy zadanym cieple oddanym odpowiada największa efektywność.",
+      "Z EPCmax = Qodd/Wcal wyznacz Wcal = Qodd/EPCmax. Użyj całej ilości ciepła oddanej w godzinę i pozostaw wynik w kJ."
+    ],
+    explain:"Przy stałej ilości oddawanego ciepła wzrost efektywności oznacza mniejsze zapotrzebowanie na pracę. Granicę efektywności wyznaczają temperatury bezwzględne zbiorników, a nie temperatury w skali Celsjusza."
+  },
+  // Wiązka fizLOGOS T04
+  "3-own-0": {
+    plain:"Wyznacz pole wnętrza cyklu. Następnie osobno oblicz ciepło w każdej przemianie, podczas której gaz się ogrzewa, i wyznacz sprawność.",
+    skill:"Obliczam sprawność silnika z wykresu cyklu i ciepeł molowych gazu.",
+    hints:[
+        "Rozpoznaj odcinki izochoryczne i izobaryczne. Na każdym sprawdź, jak zmienia się iloczyn pV.",
+        "Na izochorze użyj Cᵥ, na izobarze Cₚ. Pamiętaj, że nR·ΔT jest równe zmianie iloczynu pV.",
+        "Dodaj dodatnie ciepła z A–B i B–C. Pole wnętrza prostokąta podziel przez otrzymaną sumę."
+    ],
+    explain:"Praca użyteczna jest różnicą prac rozprężania i sprężania. Całkowite ciepło pobrane obejmuje oba odcinki ogrzewania, a wybór ciepła molowego zależy od rodzaju przemiany."
+  },
+  "3-own-1": {
+    plain:"Oblicz różnicę prac dostarczonej i odzyskanej. Następnie wyznacz brakujące ciepło z bilansu energii całego cyklu.",
+    skill:"Rozróżniam pracę sprężania, pracę rozprężania i pracę netto w cyklu odwróconym.",
+    hints:[
+        "Rozpoznaj, która z prac oznacza dopływ energii do czynnika, a która odpływ.",
+        "Przypisz pracom przeciwne znaki zgodnie z konwencją W. Pamiętaj o zerowej zmianie energii wewnętrznej w całym cyklu.",
+        "Wcal = |W_spr| − |W_roz|. Z równania 0 = Qpob − Qodd + Wcal wyznacz Qpob."
+    ],
+    explain:"Podczas sprężania energia dopływa do czynnika, a podczas rozprężania część tej energii jest oddawana w postaci pracy. W pełnym cyklu do ciepła pobranego dodaje się tylko różnicę tych prac, nie ich sumę, aby otrzymać ciepło oddane."
+  },
+  "3-own-2": {
+    plain:"Oblicz efektywność z podanych energii. Następnie wyznacz niezależnie jej teoretyczną granicę z temperatur obu zbiorników.",
+    skill:"Odróżniam rzeczywistą efektywność pompy od granicy wynikającej z temperatur zbiorników.",
+    hints:[
+        "Ustal, która wartość oznacza użyteczne ciepło oddane, a która pracę dostarczoną do urządzenia.",
+        "Podziel ciepło oddane przez pracę. Temperatury do drugiego rachunku przelicz zgodnie z podanym przelicznikiem.",
+        "W granicy teoretycznej podziel temperaturę cieplejszego zbiornika w kelwinach przez różnicę temperatur obu zbiorników."
+    ],
+    explain:"EPC opisuje efekt grzewczy przypadający na jednostkę dostarczonej pracy. EPCmax jest niezależną granicą wyznaczoną przez temperatury zbiorników i nie musi być osiągana przez rzeczywiste urządzenie."
+  }
+};

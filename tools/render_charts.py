@@ -15,6 +15,7 @@ FORMATS = (
     "own-1.png",
     "own-2.png",
     "own-3.png",
+    "own-4.png",
 )
 
 
@@ -144,6 +145,15 @@ a, b, c = (2, 100), (5, 200), (2, 200)
 g.path((a, b))
 g.path((a, c, b))
 for p, letter, offset in ((a, "A", (-14, 15)), (b, "B", (8, -7)), (c, "C", (-14, -7))):
+    g.point(p, letter, offset)
+
+g = Graph(doc, (0, 12), (0, 350))
+tx, ty = range(0, 13), range(0, 351, 50)
+g.grid(range(1, 13), range(25, 351, 25), tx, ty)
+g.axes(tx, ty, ("V", "dm³"), ("p", "kPa"))
+a, b, c, d = (5, 100), (5, 300), (11, 300), (11, 100)
+g.path((a, b, c, d, a))
+for p, letter, offset in ((a, "A", (-14, 15)), (b, "B", (-14, -7)), (c, "C", (7, -7)), (d, "D", (7, 15))):
     g.point(p, letter, offset)
 
 for page, name in zip(doc, FORMATS):

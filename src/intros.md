@@ -668,6 +668,74 @@ Odpowiedź:
 Pozwala ustalić znak ΔU. Nie wystarcza do ustalenia pracy, ponieważ nie opisuje przebiegu zmian objętości i ciśnienia.
 :::
 
+### 2.9 Przemiana adiabatyczna
+
+:::pytanie
+W cylindrze z izolowanymi cieplnie ściankami przesuwa się tłok. Czy izolacja cieplna oznacza, że temperatura gazu musi być stała?
+Odpowiedź:
+Nie. Energia może być przekazywana przez pracę tłoka, nawet jeśli nie jest przekazywana w postaci ciepła.
+:::
+
+Przemiana adiabatyczna zachodzi bez wymiany ciepła między gazem a otoczeniem. W takiej przemianie:
+
+Q = 0
+
+Z pierwszej zasady termodynamiki wynika:
+
+ΔU = W = −Wg
+
+Jeśli gaz doskonały podczas rozprężania wykonuje pracę nad otoczeniem, jego energia wewnętrzna maleje, a temperatura spada. Podczas sprężania, w którym otoczenie wykonuje pracę nad gazem, energia wewnętrzna i temperatura rosną.
+
+:::rysunek t2-adiabata
+Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T₂ > T₁, ΔU = W > 0.
+:::
+
+Dla odwracalnej przemiany adiabatycznej gazu doskonałego o stałych ciepłach molowych zachodzi zależność:
+
+p·Vᵏ = const
+
+Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = Cₚ/Cᵥ > 1). W zadaniach zależność p·Vᵏ = const może być podana jako informacja. Nie jest ona definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
+
+:::dlaczego Adiabata i izoterma
+W adiabatycznym rozprężaniu, podczas którego gaz wykonuje pracę, energia wewnętrzna gazu maleje. W izotermicznym rozprężaniu gazu doskonałego pozostaje stała, ponieważ gaz pobiera ciepło. Dla tego samego stanu początkowego odwracalna adiabata opada na wykresie p(V) szybciej niż izoterma.
+:::
+
+:::rysunek t2-adiabata-izoterma
+Wykres p(V): ze wspólnego punktu K wychodzą izoterma p·V = const (wyżej) i adiabata p·Vᵏ = const (niżej). Przy tej samej objętości końcowej ciśnienie na adiabacie jest mniejsze.
+:::
+
+**Przykład rozwiązany**
+
+W izolowanym cylindrze 0,5 mola gazu doskonałego o Cᵥ = 20 J/(mol·K) ogrzało się podczas sprężania o 24 K. Oblicz energię przekazaną gazowi przez pracę.
+
+1. ΔU = n·Cᵥ·ΔT = 0,5·20·24 J = +240 J.
+2. Q = 0, więc W = ΔU = +240 J.
+3. Praca wykonana nad gazem wynosi 240 J.
+
+**Przykład częściowo rozwiązany**
+
+W odwracalnej przemianie adiabatycznej pewnego gazu k = 1,4, a w stanie początkowym p₁ = 180 kPa. Objętość końcowa jest dwa razy większa od początkowej.
+
+:::pytanie
+Uzupełnij p₂ = 180·(…)ᵏ kPa i oblicz ciśnienie końcowe.
+Odpowiedź:
+p₂ = 180·(1/2)^(1,4) kPa ≈ 68,2 kPa (wykładnik 1,4).
+:::
+
+**Analiza błędu**
+
+:::pytanie
+W opisie adiabatycznego sprężania zapisano: „Q = 0, więc ΔU = 0”. Jakiej wielkości brakuje w rozumowaniu?
+Odpowiedź:
+Pracy wykonanej nad gazem. Z pierwszej zasady wynika ΔU = W, nie ΔU = 0.
+:::
+
+:::pytanie
+Gaz doskonały w izolowanym zbiorniku swobodnie rozpręża się do pustej części zbiornika. Nie wykonuje pracy nad otoczeniem. Czy temperatura musi się zmienić?
+Odpowiedź:
+Nie. Q = 0 oraz W = 0, więc ΔU = 0. W modelu gazu doskonałego temperatura pozostaje stała, mimo że objętość rośnie.
+:::
+
 ## Temat 3
 
 ### 3.1 Wykres p(T) i objętość gazu
@@ -855,4 +923,406 @@ W = +112 J. Q = −112 J. Gaz oddaje ciepło netto.
 W pewnym cyklu gaz oddaje netto 86 J ciepła. Oblicz Wg i W. Uzasadnij, dlaczego nie wolno w bilansie przyjąć Q = 0 tylko dlatego, że stan końcowy jest równy początkowemu.
 Odpowiedź:
 ΔU = 0, więc W = −Q = +86 J, a Wg = −86 J. Powrót do stanu początkowego dotyczy energii wewnętrznej, a nie sumy ciepła przekazanego podczas cyklu.
+:::
+
+## Temat 4
+
+### 4.1 Silnik cieplny
+
+:::pytanie
+Silnik pracujący cyklicznie napędza prądnicę. Czy jego czynnik roboczy po każdym cyklu musi mieć mniej energii wewnętrznej niż przed cyklem?
+Odpowiedź:
+Nie. Czynnik wraca do stanu początkowego. Energia przekazana przez pracę pochodzi z ciepła pobranego netto.
+:::
+
+Silnik cieplny to urządzenie, które dzięki wymianie ciepła wykonuje pracę. W modelu silnika cyklicznego czynnik roboczy pobiera ciepło z grzejnika (źródła o wyższej temperaturze), wykonuje pracę i oddaje część energii w postaci ciepła chłodnicy (odbiornikowi o niższej temperaturze).
+
+Grzejnik i chłodnica oznaczają tutaj źródło i odbiornik ciepła, a niekoniecznie określone elementy konstrukcyjne urządzenia.
+
+Przyjmujemy, że Qpob i Qodd to dodatnie wartości ilości ciepła pobranego i oddanego podczas całego cyklu. Ciepło netto to Q = Qpob − Qodd. Wg oznacza pracę gazu, W = −Wg – pracę nad gazem.
+
+ΔUcykl = 0
+
+Wg,cykl = Qpob − Qodd
+
+W silniku cieplnym Wg,cykl > 0. Dla prostego cyklu na wykresie p(V) praca użyteczna jest równa polu wnętrza pętli przebieganej zgodnie z ruchem wskazówek zegara.
+
+:::rysunek t4-silnik
+Schemat silnika cieplnego: ciepło Qpob płynie z grzejnika do czynnika roboczego, ciepło Qodd z czynnika do chłodnicy, a praca Wg,cykl na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara.
+:::
+
+**Przykład rozwiązany**
+
+Silnik wykonuje 12 jednakowych cykli. W każdym pobiera 450 J ciepła i wykonuje 120 J pracy użytecznej. Oblicz całkowite ciepło oddane chłodnicy.
+
+1. W jednym cyklu Qodd = Qpob − Wg,cykl = 450 J − 120 J = 330 J.
+2. W 12 cyklach Qodd,całk = 12·330 J = 3960 J.
+
+:::dlaczego Powtarzalność cyklu
+Energia wewnętrzna czynnika może zmieniać się w poszczególnych przemianach, ale jej zmiana w pełnym cyklu jest zerowa. Dlatego nie trzeba dostarczać dodatkowej energii na przywrócenie początkowej wartości U poza bilansem tego cyklu.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Inny silnik w każdym cyklu pobiera 240 J ciepła i oddaje chłodnicy 180 J. Wykonał łącznie 300 J pracy użytecznej.
+
+:::pytanie
+Uzupełnij N = 300/(… − …) i wyznacz liczbę cykli.
+Odpowiedź:
+N = 300/(240 − 180) = 5 cykli.
+:::
+
+:::pytanie
+Czy po zmianie kierunku obiegu tego samego prostego cyklu na wykresie p(V) zmienia się wartość geometrycznego pola wnętrza pętli?
+Odpowiedź:
+Nie. Zmienia się znak pracy netto, lecz pole pozostaje takie samo.
+:::
+
+### 4.2 Sprawność silnika cieplnego
+
+:::pytanie
+Dwa silniki wykonują tyle samo pracy. Jeden pobiera w tym czasie mniej ciepła niż drugi. Czy oba mają jednakową sprawność?
+Odpowiedź:
+Nie. Większą sprawność ma silnik, który potrzebuje mniej ciepła do wykonania tej samej pracy.
+:::
+
+Sprawność η określa, jaka część energii pobranej przez silnik w postaci ciepła zostaje przekazana w postaci użytecznej pracy.
+
+η = Wg,cykl/Qpob
+
+η = (Qpob − Qodd)/Qpob = 1 − Qodd/Qpob
+
+Sprawność jest wielkością bezwymiarową. Można ją podać jako ułamek lub procent. W oznaczeniach, w których W to praca użyteczna silnika, spotyka się zapis η = W/Qpob. W naszej konwencji W oznacza pracę nad gazem, dlatego w liczniku używamy Wg,cykl = |Wcykl| dla silnika.
+
+:::rysunek t4-sprawnosc
+Dwa paski oznaczające ciepło pobrane Qpob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane.
+:::
+
+**Przykład rozwiązany**
+
+Silnik o sprawności 35% ma wykonać pracę użyteczną 7 kJ. Oblicz, ile ciepła musi pobrać i ile odda chłodnicy.
+
+1. η = 0,35.
+2. Qpob = Wg,cykl/η = 7/0,35 kJ = 20 kJ.
+3. Qodd = Qpob − Wg,cykl = 20 kJ − 7 kJ = 13 kJ.
+
+:::dlaczego Wybór mianownika
+Sprawność odnosi pracę użyteczną do całej energii pobranej z grzejnika, nie do energii odprowadzonej do chłodnicy. Ciepło oddane nie jest energią dostarczoną do silnika.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Silnik o sprawności 24% pobiera w ciągu minuty 50 kJ ciepła.
+
+:::pytanie
+Uzupełnij Wg = …·50 kJ i oblicz średnią moc użyteczną silnika.
+Odpowiedź:
+Wg = 0,24·50 kJ = 12 kJ. P = 12 000 J/60 s = 200 W.
+:::
+
+**Analiza błędu**
+
+:::pytanie
+W dokumentacji silnika cyklicznego podano sprawność 135%. Czy może to być poprawna sprawność cieplna? Uzasadnij bez obliczeń.
+Odpowiedź:
+Nie. Praca użyteczna nie może przekraczać energii pobranej w postaci ciepła. Przy pracy między zbiornikami ciepła o skończonych dodatnich temperaturach część energii musi trafić do chłodnicy.
+:::
+
+:::pytanie
+Jeśli dwa silniki mają tę samą sprawność, a pierwszy pobiera dwa razy więcej ciepła w jednostce czasu, jak mają się ich moce użyteczne?
+Odpowiedź:
+Pierwszy ma dwukrotnie większą moc użyteczną, ponieważ P = η·Qpob/Δt.
+:::
+
+### 4.3 Ciepło w poszczególnych przemianach cyklu
+
+:::pytanie
+Gaz podczas jednej przemiany pobiera ciepło, ale podczas innej oddaje je w całości. Czy ciepło pobrane przez gaz w cyklu jest wtedy równe zeru?
+Odpowiedź:
+Nie. Zerowe jest ciepło netto. Ciepło pobrane to suma dodatnich ilości ciepła przekazanego do gazu.
+:::
+
+W każdej przemianie obowiązuje bilans Q = ΔU + Wg. W cyklu należy rozpatrzyć poszczególne przemiany i ustalić kierunek przekazywania ciepła. Jeśli kierunek wymiany ciepła zmienia się w obrębie odcinka, trzeba rozdzielić go na odpowiednie części.
+
+| Przemiana gazu doskonałego | Ciepło Q | Kiedy gaz pobiera ciepło |
+|---|---|---|
+| Izochoryczna | n·Cᵥ·ΔT | Gdy temperatura rośnie |
+| Izobaryczna | n·Cₚ·ΔT | Gdy temperatura rośnie |
+| Izotermiczna | Wg | Gdy gaz wykonuje pracę podczas rozprężania |
+| Adiabatyczna | 0 | Nie pobiera ani nie oddaje ciepła |
+| Inna | ΔU + Wg | Gdy suma jest dodatnia |
+
+Dla gazu doskonałego Cₚ = Cᵥ + R. Wartości Cᵥ i Cₚ traktujemy jako stałe w rozpatrywanym zakresie temperatur. Sumując ciepło w cyklu, odróżniamy trzy wielkości: Qpob (suma dodatnich składników), Qodd (suma wartości bezwzględnych ujemnych składników) i Qnetto = Qpob − Qodd.
+
+:::rysunek t4-ciepla
+Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Qpob = Q(I) + Q(III), Qodd = |Q(II)|, Qnetto = Qpob − Qodd.
+:::
+
+**Przykład rozwiązany**
+
+Dla pewnego cyklu zmierzono Qpob = 310 J i Qnetto = 70 J. Wiadomo, że w jednej z części gaz oddał 90 J ciepła, a pozostałe ciepło oddane przypadło na inną część cyklu. Ile ciepła oddał w tej innej części?
+
+1. Qodd = Qpob − Qnetto = 310 J − 70 J = 240 J.
+2. Pozostałe ciepło oddane to 240 J − 90 J = 150 J.
+
+**Przykład częściowo rozwiązany**
+
+Podczas pewnej przemiany gazu ΔU = −84 J i Wg = +30 J. Kierunek przekazywania ciepła nie zmienia się w trakcie tej przemiany.
+
+:::pytanie
+Uzupełnij Q = … + … i ustal, w której sumie (Qpob czy Qodd) należy uwzględnić tę przemianę.
+Odpowiedź:
+Q = −84 J + 30 J = −54 J. Do Qodd doliczamy 54 J, jeżeli kierunek przekazywania ciepła w całej przemianie jest ten sam.
+:::
+
+:::dlaczego Ciepło netto i ciepło pobrane
+Gdy w cyklu występuje zarówno pobieranie, jak i oddawanie ciepła, suma algebraiczna Q opisuje jedynie ich różnicę. Nie zastępuje ciepła pobranego w definicji sprawności.
+:::
+
+**Analiza błędu**
+
+:::pytanie
+W pewnym cyklu pomiar wykazał Qnetto = 40 J. Obliczono sprawność, dzieląc pracę użyteczną przez 40 J. Dlaczego taki rachunek nie wystarcza do ustalenia sprawności?
+Odpowiedź:
+Qnetto jest równe pracy użytecznej w cyklu, więc taki iloraz daje 1. Do wyznaczenia sprawności trzeba znać całe ciepło pobrane, nie tylko różnicę ciepła pobranego i oddanego.
+:::
+
+### 4.4 Cykl odwrócony, pompa ciepła i chłodziarka
+
+:::pytanie
+Czy działająca lodówka może ogrzewać pomieszczenie, w którym stoi, mimo że jej wnętrze się ochładza?
+Odpowiedź:
+Tak. Lodówka odbiera ciepło z wnętrza, a do pomieszczenia przekazuje to ciepło wraz z energią dostarczoną przez napęd.
+:::
+
+W cyklu odwróconym czynnik roboczy pobiera ciepło z obszaru chłodniejszego i oddaje ciepło do obszaru cieplejszego. Do działania urządzenia potrzebna jest praca dostarczona z zewnątrz. W prostym cyklu odwróconym na wykresie p(V) obieg przebiega przeciwnie do ruchu wskazówek zegara. Wcykl jest dodatnie, Wg,cykl ujemne.
+
+Qodd = Qpob + Wcykl
+
+W pompie ciepła celem jest ogrzewanie obszaru cieplejszego. W chłodziarce celem jest odbieranie ciepła z obszaru chłodniejszego. Oba urządzenia podlegają temu samemu bilansowi energii. W rzeczywistych urządzeniach czynnik roboczy może także zmieniać stan skupienia.
+
+:::rysunek t4-odwrocony
+Lodówka i pompa ciepła: ciepło płynie z obszaru chłodniejszego (wnętrze lodówki, otoczenie) przez czynnik do obszaru cieplejszego (pomieszczenie, budynek), a do czynnika dopływa praca W. W lodówce efektem użytecznym jest odbiór ciepła z wnętrza, w pompie oddawanie ciepła do budynku.
+:::
+
+**Przykład rozwiązany**
+
+W ciągu 2 minut pracująca chłodziarka pobiera z chłodzonego wnętrza 18 kJ ciepła. W tym czasie oddaje do pomieszczenia 24 kJ. Oblicz średnią moc dostarczaną do czynnika przez napęd w przyjętym modelu, przy założeniu pełnej liczby cykli.
+
+1. Wcykl,całk = Qodd − Qpob = 6 kJ.
+2. P = 6000 J/120 s = 50 W.
+
+:::dlaczego Kierunek przekazywania energii
+Praca dostarczana do urządzenia nie jest dodatkowym ciepłem pobranym z zimnego obszaru. Jest inną drogą przekazywania energii. W całym cyklu oba dopływy energii pokrywają energię oddaną cieplejszemu obszarowi.
+:::
+
+**Przykład częściowo rozwiązany**
+
+W pewnym czasie urządzenie wykonuje całkowitą liczbę cykli odwróconych. Dostarczono mu 9 kJ pracy, a z chłodniejszego obszaru pobrało 27 kJ ciepła.
+
+:::pytanie
+Jaką część energii oddanej do cieplejszego obszaru stanowi energia dostarczona przez pracę? Uzupełnij mianownik ilorazu 9/(… + …).
+Odpowiedź:
+9/(27 + 9) = 1/4 = 25%.
+:::
+
+:::pytanie
+Czy urządzenie pobierające ciepło z chłodzonej komory i oddające je do kuchni przestaje działać jak chłodziarka, jeśli jego pracę ocenia się ze względu na ogrzewanie kuchni?
+Odpowiedź:
+Nie. Przebieg wymiany energii jest ten sam. Zmienia się to, który efekt uznajemy za użyteczny.
+:::
+
+### 4.5 Efektywność pompy ciepła
+
+:::pytanie
+Współczynnik efektywności pompy ciepła wynosi 4. Czy oznacza to, że pompa wytwarza energię z niczego?
+Odpowiedź:
+Nie. Oprócz energii dostarczonej przez pracę pobiera ciepło z obszaru chłodniejszego.
+:::
+
+Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i pracy całkowitej dostarczonej czynnikowi roboczemu. W oznaczeniach stosowanych w zadaniach:
+
+EPC = |Qodd|/|Wcal|
+
+Przy przyjętej konwencji Qodd jest już dodatnią wartością, a Wcal = Wcykl > 0. Zatem:
+
+EPC = Qodd/Wcal = 1 + Qpob/Wcal
+
+Dla chłodziarki można zdefiniować współczynnik chłodniczy jako Qpob/Wcal. Jest on o 1 mniejszy od EPC dla tego samego cyklu. EPC nie jest sprawnością silnika. Może być większe od 1, ponieważ ogrzewany obszar otrzymuje energię z dwóch źródeł.
+
+:::rysunek t4-epc
+Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Qpob niż pompa 2, więc oddaje więcej ciepła Qodd = W + Qpob.
+:::
+
+**Przykład rozwiązany**
+
+Dwie pompy pracują z taką samą stałą mocą dostarczaną czynnikowi, równą 0,8 kW. EPC pierwszej wynosi 3,5, drugiej 2,5. Jakie są ich moce grzewcze w tym modelu?
+
+1. Pgrz = EPC·Pdost.
+2. Pgrz,1 = 3,5·0,8 kW = 2,8 kW.
+3. Pgrz,2 = 2,5·0,8 kW = 2,0 kW.
+
+**Przykład częściowo rozwiązany**
+
+Inna pompa ma EPC = 3 i pobiera moc 0,6 kW. Jej parametry są stałe.
+
+:::pytanie
+Uzupełnij Ppob = (… − 1)·0,6 kW i oblicz moc, z jaką pobiera ciepło z obszaru chłodniejszego.
+Odpowiedź:
+Ppob = (3 − 1)·0,6 kW = 1,2 kW.
+:::
+
+:::dlaczego Efektywność a energia
+EPC porównuje użyteczny efekt ogrzewania tylko z energią przekazaną przez pracę. Ciepło pobrane z chłodniejszego otoczenia także należy do bilansu energetycznego, ale nie znajduje się w mianowniku współczynnika.
+:::
+
+:::pytanie
+Jeżeli pompa przez pewien czas jedynie przekazuje do ogrzewanego obszaru energię dostarczaną przez pracę, bez pobierania ciepła z chłodniejszego obszaru, jaką wartość ma EPC?
+Odpowiedź:
+EPC = 1. Nie występuje dodatkowy efekt wynikający z przenoszenia ciepła z chłodniejszego obszaru.
+:::
+
+### 4.6 Maksymalna efektywność pompy ciepła
+
+:::pytanie
+Czy pompa ciepła może osiągać tę samą maksymalną efektywność niezależnie od temperatury źródła i odbiornika ciepła?
+Odpowiedź:
+Nie. Granica efektywności zależy od obu temperatur bezwzględnych.
+:::
+
+Dla pompy ciepła działającej cyklicznie między dwoma zbiornikami ciepła o stałych temperaturach T₁ i T₂, gdzie 0 < T₁ < T₂, druga zasada termodynamiki wyznacza granicę:
+
+EPCmax = T₂/(T₂ − T₁)
+
+EPC ≤ EPCmax
+
+Temperatury należy wyrazić w kelwinach. Różnica temperatur ma tę samą wartość liczbową w kelwinach i stopniach Celsjusza, ale temperatura T₂ w liczniku musi być temperaturą bezwzględną. Granica odpowiada idealnemu cyklowi odwracalnemu, nie typowej pracy rzeczywistej pompy.
+
+:::rysunek t4-granica-epc
+Wykres EPCmax w funkcji T₁ przy T₂ = 320 K: rosnąca krzywa 320/(320 − T₁) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPCmax.
+:::
+
+**Przykład rozwiązany**
+
+Rozważana pompa oddaje ciepło do zbiornika o temperaturze 320 K. Jej maksymalna teoretyczna efektywność wynosi 8. Wyznacz temperaturę chłodniejszego zbiornika.
+
+1. EPCmax = T₂/(T₂ − T₁).
+2. T₂ − T₁ = T₂/EPCmax = 320 K/8 = 40 K.
+3. T₁ = 320 K − 40 K = 280 K.
+
+**Przykład częściowo rozwiązany**
+
+Przy tej samej temperaturze zbiornika ogrzewanego granica EPC wzrosła z 8 do 16.
+
+:::pytanie
+Uzupełnij T₂ − T₁ = 320/… K. O ile wzrosła temperatura chłodniejszego zbiornika?
+Odpowiedź:
+Różnica temperatur wynosi 320/16 K = 20 K. Temperatura T₁ wzrosła z 280 K do 300 K, czyli o 20 K.
+:::
+
+:::dlaczego Granica i wynik rzeczywisty
+Im większa różnica temperatur przy ustalonej temperaturze odbiornika, tym mniejsza maksymalna efektywność pompy. Tarcie, przepływ ciepła przy skończonych różnicach temperatur i inne nieodwracalności sprawiają, że rzeczywisty wynik jest niższy od granicy teoretycznej.
+:::
+
+**Analiza błędu**
+
+:::pytanie
+Ktoś uznał, że przy jednakowej różnicy temperatur zbiorników maksymalna efektywność musi być taka sama. Czy to poprawne? Porównaj sytuacje, w których oba zbiorniki mają odpowiednio wyższe temperatury, ale różnica się nie zmienia.
+Odpowiedź:
+Nie. Przy tej samej różnicy temperatur wyższa temperatura bezwzględna cieplejszego zbiornika zwiększa licznik wyrażenia T₂/(T₂ − T₁), a zatem także granicę EPC.
+:::
+
+:::pytanie
+Dwie pompy pracują między tymi samymi zbiornikami ciepła, ale mają różną rzeczywistą efektywność. Czy różnią się również ich maksymalne teoretyczne efektywności?
+Odpowiedź:
+Nie. Granica teoretyczna wynika z temperatur zbiorników. Rzeczywista efektywność zależy także od przebiegu procesów w urządzeniu.
+:::
+
+### 4.7 Druga zasada termodynamiki
+
+:::pytanie
+Ciepła herbata stygnie w chłodniejszym pokoju. Czy pierwsza zasada termodynamiki sama wyklucza odwrotny proces, w którym herbata samorzutnie się ogrzewa kosztem pokoju?
+Odpowiedź:
+Nie. Sam bilans energii nie określa kierunku procesu. Ograniczenie wynika z drugiej zasady termodynamiki.
+:::
+
+Pierwsza zasada termodynamiki opisuje zachowanie energii. Druga zasada określa dodatkowo, jakie procesy są możliwe i w którym kierunku mogą zachodzić samorzutnie.
+
+Dwa równoważne sformułowania drugiej zasady dotyczą urządzeń cieplnych:
+
+- Nie jest możliwy proces, którego jedynym skutkiem byłoby przekazanie ciepła z ciała chłodniejszego do cieplejszego.
+- Nie jest możliwy silnik działający cyklicznie, którego jedynym skutkiem byłoby pobranie ciepła z jednego zbiornika i całkowite zamienienie go w pracę.
+
+Praca zewnętrzna umożliwia przenoszenie ciepła z obszaru chłodniejszego do cieplejszego. Nie oznacza to samorzutnego odwrócenia naturalnego kierunku przepływu ciepła.
+
+:::rysunek t4-druga-zasada
+Trzy schematy: ciepło samorzutnie płynie od gorącej filiżanki do chłodnego powietrza; przepływ od ciała chłodnego do cieplejszego jako jedyny skutek jest przekreślony; urządzenie z dopływem pracy W przenosi ciepło od ciała chłodnego do cieplejszego.
+:::
+
+**Przykład rozwiązany**
+
+Rozpatrzmy dwa ciała o różnych temperaturach. W izolowanym układzie cieplejsze ciało otrzymało 80 J ciepła od chłodniejszego. Nie wystąpił żaden inny skutek ani dopływ pracy. Czy taki opis jest zgodny z obiema zasadami termodynamiki?
+
+1. Bilans energii jest spełniony: −80 J + 80 J = 0.
+2. Opisany kierunek samorzutnego przekazywania ciepła jest sprzeczny z drugą zasadą.
+3. Zgodność z pierwszą zasadą nie wystarcza do uznania procesu za możliwy.
+
+**Analiza błędu**
+
+:::pytanie
+Stwierdzono, że druga zasada termodynamiki zabrania całkowitej przemiany pracy w energię wewnętrzną przez tarcie. Czy to poprawne?
+Odpowiedź:
+Nie. Praca może zostać w całości rozproszona wskutek tarcia. Ograniczenie dotyczące silnika cieplnego odnosi się do całkowitej zamiany ciepła pobranego z jednego zbiornika w pracę jako jedynego skutku cyklu.
+:::
+
+:::pytanie
+W izolowanym naczyniu zmieszano gorącą wodę z zimną. Czy bez dodatkowych zmian w otoczeniu możliwe jest samorzutne odtworzenie dwóch pierwotnych porcji o początkowych temperaturach?
+Odpowiedź:
+Nie. Byłoby to samorzutne odwrócenie procesu wyrównywania temperatur.
+:::
+
+### 4.8 Procesy odwracalne i nieodwracalne
+
+:::pytanie
+Tłok spręża gaz, pokonując tarcie. Po cofnięciu tłoka gaz wraca do początkowego stanu. Czy oznacza to, że cały proces był odwracalny?
+Odpowiedź:
+Nie. Energia rozproszona przez tarcie zmieniła stan otoczenia. Odwrócenie procesu musiałoby przywrócić początkowy stan zarówno układu, jak i otoczenia.
+:::
+
+Proces odwracalny jest idealizacją: można odwrócić jego przebieg tak, aby zarówno układ, jak i otoczenie wróciły do swoich stanów początkowych bez żadnych innych trwałych zmian. Wymaga m.in. braku tarcia i innych zjawisk rozpraszających energię oraz wymiany ciepła przy nieskończenie małych różnicach temperatur.
+
+Proces nieodwracalny nie pozwala na takie odtworzenie stanów układu i otoczenia. Przykładami są swobodne rozprężanie gazu, mieszanie substancji, przepływ ciepła między ciałami o różnych temperaturach i tarcie. Energia pozostaje zachowana również w procesach nieodwracalnych.
+
+:::rysunek t4-odwracalnosc
+Dwa cylindry: po lewej tłok bez tarcia przesuwany powoli w obie strony (idealizacja procesu odwracalnego), po prawej tłok trący o ścianki, energia przechodzi do ścianek (proces nieodwracalny).
+:::
+
+| Proces | Charakter |
+|---|---|
+| Idealne powolne sprężanie bez tarcia, z odwracalną wymianą ciepła lub bez wymiany ciepła | Odwracalny |
+| Swobodne rozprężanie gazu do próżni | Nieodwracalny |
+| Mieszanie dwóch porcji wody o różnych temperaturach | Nieodwracalny |
+
+**Przykład rozwiązany**
+
+Gaz znajduje się w izolowanym, sztywnym zbiorniku podzielonym przegrodą. Po usunięciu przegrody gaz wypełnia pustą część zbiornika. W modelu gazu doskonałego jego temperatura pozostaje stała. Czy proces jest odwracalny?
+
+1. Gaz nie pobiera ciepła i nie wykonuje pracy nad otoczeniem. ΔU = 0.
+2. Powrót gazu do pierwotnej części zbiornika wymagałby działania zewnętrznego, np. sprężania.
+3. Samorzutne rozprężanie do próżni jest procesem nieodwracalnym, chociaż energia wewnętrzna się nie zmienia.
+
+:::dlaczego Powrót do stanu początkowego
+Zerowa zmiana energii wewnętrznej lub zamknięta pętla na wykresie nie świadczy jeszcze o odwracalności. Trzeba uwzględnić także zmiany w otoczeniu. Odwracalność nie oznacza jedynie możliwości mechanicznego powtórzenia drogi w przeciwnym kierunku.
+:::
+
+:::pytanie
+Zwolniono ruch tłoka, ale pozostawiono tarcie. Czy samo spowolnienie wystarcza do uznania procesu za odwracalny?
+Odpowiedź:
+Nie. Tarcie nadal prowadzi do rozpraszania energii. Powolność procesu nie usuwa automatycznie nieodwracalności.
+:::
+
+:::pytanie
+W którym z dwóch procesów można w idealnym modelu odwrócić przebieg bez pozostawienia zmian w otoczeniu: w powolnym sprężaniu adiabatycznym bez tarcia, czy w swobodnym rozprężaniu do próżni?
+Odpowiedź:
+W pierwszym, jeśli gaz przechodzi przez kolejne stany równowagi. Drugi proces jest nieodwracalny.
 :::

@@ -64,7 +64,7 @@ const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
 const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
-const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching,null][state.topic]?.[side]?.[selected(side)];
+const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching][state.topic]?.[side]?.[selected(side)]??extraCoaching[`${state.topic}-${side}-${selected(side)}`];
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -257,7 +257,7 @@ function feedbackMarkup(task,answer,coaching){
     const message=score===null
       ?`${count}/${matches.length} poprawnych wskazań. Punkty zależą też od uzasadnienia.`
       :`${score}/${task.max} pkt · ${count}/${matches.length} poprawnych wskazań`;
-    if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
+    if(coaching?.probes?.length&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
   if(!task.fields.length)return '<div class="response"><strong>Uzasadnienie zapisane.</strong><p>Porównaj je z rozwiązaniem i kryteriami poniżej.</p></div>';
@@ -266,7 +266,7 @@ function feedbackMarkup(task,answer,coaching){
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching||adjusted?diagnose(field,n):
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching?.probes?.length||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
@@ -308,7 +308,7 @@ function probeResult(step,answer,i){
 }
 
 function probesMarkup(coach,answer){
-  if(!answer.checked&&!answer.probeOpen)return "";
+  if(!coach.probes?.length||!answer.checked&&!answer.probeOpen)return "";
   return `<section class="probe-card"><h5>Sprawdź obliczenia krok po kroku</h5><p>Wpisz swoje wyniki pośrednie. Każdy możesz sprawdzić osobno.</p>
     ${coach.probes.map((step,i)=>`<div class="probe-step">
       <label><span class="probe-index">${i+1}</span><span>${esc(step.label)}</span>
@@ -359,7 +359,7 @@ function renderPanel(side){
       <div class="actions">
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
         ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
-        ${ans.probeOpen||ans.checked?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
+        ${ans.probeOpen||ans.checked||!coach.probes?.length?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
         ${selected(side)<b.tasks.length-1?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
@@ -370,7 +370,7 @@ function renderPanel(side){
        <p class="task-standard">${esc(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${esc(coach.skill)}</p>
         <small>Podstawa programowa 2024 · ${esc(task.pp)}</small>
-        <button type="button" class="related" data-related="${coach.link.index}">${esc(coach.link.label)} <span aria-hidden="true">→</span></button>
+        ${coach.link?`<button type="button" class="related" data-related="${coach.link.index}">${esc(coach.link.label)} <span aria-hidden="true">→</span></button>`:""}
       </div>`:`<p class="task-standard">Podstawa 2024 · ${esc(task.pp)}</p>`}
     </div>
   </article>`;

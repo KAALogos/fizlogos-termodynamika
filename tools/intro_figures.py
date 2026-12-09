@@ -262,6 +262,179 @@ def f_first_law():
     return svg(480, 245, "".join(b))
 
 
+
+def band(x1, y1, x2, y2, w, c, head=None):
+    """Szeroka strzałka pozioma lub pionowa o grubości w."""
+    head = head or max(12, w * 0.9)
+    L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L; nx, ny = -uy, ux
+    bx, by = x2 - ux * head, y2 - uy * head
+    hw, hh = w / 2, w / 2 + max(6, w * 0.45)
+    pts = [(x1 + nx * hw, y1 + ny * hw), (bx + nx * hw, by + ny * hw), (bx + nx * hh, by + ny * hh), (x2, y2),
+           (bx - nx * hh, by - ny * hh), (bx - nx * hw, by - ny * hw), (x1 - nx * hw, y1 - ny * hw)]
+    return f'<polygon points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="{c}" fill-opacity=".85"/>'
+
+
+def box(x, y, w, h, title, sub="", fill="#f4f1fb", size=13):
+    out = [rect(x, y, w, h, fill, INK, 1.8, 8), text(x + w / 2, y + h / 2 + (-4 if sub else 5), title, size=size, weight="bold")]
+    if sub:
+        out.append(text(x + w / 2, y + h / 2 + 16, sub, size=size, italic=True))
+    return "".join(out)
+
+
+HOT, COLD = "#fde9e1", "#e1eefb"
+
+
+def f_adiabatic():
+    b = [cylinder(60, 40, 110, 170, 70, seed=5, label="stan 1: T₁"),
+         line(195, 125, 285, 125, INK, 1.8, arrow=True), text(240, 114, "sprężanie", size=13),
+         cylinder(310, 40, 110, 170, 115, prev_y=70, seed=6, label="stan 2: T₂ &gt; T₁"),
+         line(365, 58, 365, 108, GREEN, 2.6, arrow=True), text(436, 78, "W &gt; 0", "start", 14, GREEN),
+         text(48, 140, "Q = 0", "end", 14, ACC), text(432, 160, "Q = 0", "start", 14, ACC),
+         text(240, 262, "ΔU = W &gt; 0", size=15)]
+    for x in (60, 170, 310, 420):
+        b.append(line(x, 40, x, 210, "#8f88a8", 6))
+    return svg(500, 275, "".join(b))
+
+
+def f_adiabat_isotherm():
+    a = Axes(60, 250, 380, 210, (0, 5), (0, 5))
+    b = [a.draw([], [], "V", "p")]
+    k = 5 / 3
+    iso = " ".join("%.1f,%.1f" % a.p(v, 4 / v) for v in [1 + i * 0.05 for i in range(51)])
+    adi = " ".join("%.1f,%.1f" % a.p(v, 4 / v ** k) for v in [1 + i * 0.05 for i in range(51)])
+    b += [f'<polyline points="{iso}" fill="none" stroke="{GREEN}" stroke-width="2.4"/>',
+          f'<polyline points="{adi}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
+    K = a.p(1, 4); b += [f'<circle cx="{K[0]:.1f}" cy="{K[1]:.1f}" r="5" fill="{INK}"/>', text(K[0] + 10, K[1] - 6, "K", "start", 15, weight="bold")]
+    x4, yi = a.p(3.5, 4 / 3.5); _, ya = a.p(3.5, 4 / 3.5 ** k)
+    b += [line(x4, yi, x4, a.y0, INK, 1.1, dash="4 3"), f'<circle cx="{x4:.1f}" cy="{yi:.1f}" r="4" fill="{GREEN}"/>',
+          f'<circle cx="{x4:.1f}" cy="{ya:.1f}" r="4" fill="{ACC}"/>',
+          text(x4 + 10, yi - 4, "izoterma", "start", 14, GREEN), text(x4 + 10, ya + 4, "adiabata", "start", 14, ACC),
+          text(a.p(2.1, 4 / 2.1)[0] + 6, a.p(2.1, 4 / 2.1)[1] - 8, "p·V = const", "start", 13, GREEN),
+          text(a.p(1.75, 4 / 1.75 ** k)[0] - 8, a.p(1.75, 4 / 1.75 ** k)[1] + 26, "p·Vᵏ = const", "end", 13, ACC)]
+    for f in (lambda v: 4 / v, lambda v: 4 / v ** k):
+        x1, y1 = a.p(2.6, f(2.6)); x2, y2 = a.p(2.9, f(2.9))
+        b.append(line(x1, y1, x2, y2, INK, 2, arrow=True))
+    return svg(540, 280, "".join(b))
+
+
+def f_engine():
+    b = [box(150, 20, 180, 52, "GRZEJNIK", "Tgor", HOT), box(150, 150, 180, 56, "CZYNNIK ROBOCZY"), box(150, 284, 180, 52, "CHŁODNICA", "Tzim", COLD),
+         band(240, 74, 240, 148, 30, "#d9603b"), text(266, 116, "Qpob", "start", 15, "#b4472a", True),
+         band(240, 208, 240, 282, 18, "#3f7fc0"), text(260, 250, "Qodd", "start", 15, "#2f6aa6", True),
+         band(332, 178, 420, 178, 12, GREEN), text(426, 172, "Wg,cykl", "start", 15, GREEN, True),
+         text(240, 362, "Wg,cykl = Qpob − Qodd", size=15)]
+    # mała pętla p(V)
+    x0, y0 = 480, 345
+    b += [line(x0, y0, x0 + 110, y0, INK, 1.2, arrow=True), line(x0, y0, x0, y0 - 100, INK, 1.2, arrow=True),
+          text(x0 + 110, y0 + 18, "V", "end", 13), text(x0 - 6, y0 - 92, "p", "end", 13),
+          f'<path d="M{x0 + 20} {y0 - 30}C{x0 + 20} {y0 - 90} {x0 + 95} {y0 - 90} {x0 + 95} {y0 - 50}C{x0 + 95} {y0 - 15} {x0 + 20} {y0 - 10} {x0 + 20} {y0 - 30}Z" fill="{FILL}" stroke="{INK}" stroke-width="1.8"/>',
+          line(x0 + 50, y0 - 79, x0 + 66, y0 - 79, ACC, 2.4, arrow=True), line(x0 + 70, y0 - 19, x0 + 54, y0 - 17, ACC, 2.4, arrow=True)]
+    return svg(610, 385, "".join(b))
+
+
+def f_efficiency():
+    b = []
+    for i, (w, label) in enumerate(((20, "silnik 1"), (40, "silnik 2"))):
+        y = 40 + i * 80
+        W = 420 * w / 100
+        b += [text(20, y + 24, label, "start", 14),
+              rect(110, y, W, 36, "#cfe9dc", INK, 1.4), text(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold"),
+              rect(110 + W, y, 420 - W, 36, "#dbe6f6", INK, 1.4), text(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c="#2f6aa6", weight="bold")]
+    b += [line(110, 20, 530, 20, INK, 1.2), line(110, 14, 110, 26, INK, 1.2), line(530, 14, 530, 26, INK, 1.2), text(320, 14, "Qpob = 100%", size=13),
+          rect(120, 214, 18, 14, "#cfe9dc", INK, 1), text(146, 226, "praca użyteczna", "start", 13),
+          rect(320, 214, 18, 14, "#dbe6f6", INK, 1), text(346, 226, "ciepło oddane", "start", 13)]
+    return svg(560, 245, "".join(b))
+
+
+def f_heats():
+    b = [line(40, 120, 560, 120, INK, 1.6, arrow=True)]
+    for i, (name, kind) in enumerate((("I", "in"), ("II", "out"), ("III", "in"), ("IV", "zero"))):
+        x = 100 + i * 125
+        b += [line(x, 114, x, 126, INK, 1.4), text(x, 148 if kind != "out" else 98, name, size=15, weight="bold")]
+        if kind == "in":
+            b += [line(x, 40, x, 110, "#c2502e", 3, arrow=True), text(x + 8, 60, "Q &gt; 0", "start", 13, "#c2502e")]
+        elif kind == "out":
+            b += [line(x, 130, x, 200, "#2f6aa6", 3, arrow=True), text(x + 10, 192, "Q &lt; 0", "start", 13, "#2f6aa6")]
+        else:
+            b.append(text(x, 92, "Q = 0", size=13))
+    b += [text(300, 232, "Qpob = Q(I) + Q(III)", size=14), text(300, 256, "Qodd = |Q(II)|", size=14),
+          text(300, 280, "Qnetto = Qpob − Qodd", size=14)]
+    return svg(600, 295, "".join(b))
+
+
+def f_reversed():
+    b = []
+    for y0, title, cold, csub, hot, goal_cold in ((10, "lodówka", "WNĘTRZE", "lodówki", "POMIESZCZENIE", True),
+                                                   (190, "pompa ciepła", "OTOCZENIE", "", "BUDYNEK", False)):
+        b += [text(20, y0 + 16, title, "start", 14, weight="bold"),
+              box(20, y0 + 60, 140, 54, cold, csub, COLD), box(200, y0 + 60, 140, 54, "CZYNNIK"),
+              box(380, y0 + 60, 140, 54, hot, "", HOT, 11.5),
+              line(162, y0 + 87, 197, y0 + 87, "#3f7fc0", 3, arrow=True), line(342, y0 + 87, 377, y0 + 87, "#d9603b", 3, arrow=True),
+              text(180, y0 + 78, "Q", "middle", 13, "#2f6aa6", True), text(360, y0 + 78, "Q", "middle", 13, "#b4472a", True),
+              line(270, y0 + 12, 270, y0 + 56, GREEN, 3, arrow=True), text(278, y0 + 32, "W", "start", 15, GREEN, True)]
+        gx = 90 if goal_cold else 450
+        b += [line(gx, y0 + 118, gx, y0 + 134, ACC, 1.4), text(gx, y0 + 152, "efekt użyteczny", size=13, c=ACC, weight="bold")]
+    return svg(540, 360, "".join(b))
+
+def f_cop():
+    b = []
+    for i, (q, label) in enumerate(((300, "pompa 1"), (180, "pompa 2"))):
+        y = 30 + i * 70
+        b += [text(20, y + 24, label, "start", 14),
+              rect(100, y, 100, 36, "#cfe9dc", INK, 1.4), text(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold"),
+              rect(200, y, q, 36, "#dbe6f6", INK, 1.4), text(200 + q / 2, y + 24, "Qpob", size=14, c="#2f6aa6", italic=True, weight="bold"),
+              line(100, y + 46, 200 + q, y + 46, "#c2502e", 1.4), line(100, y + 41, 100, y + 51, "#c2502e", 1.4), line(200 + q, y + 41, 200 + q, y + 51, "#c2502e", 1.4),
+              text(150 + q / 2 + 50, y + 63, "Qodd", size=13, c="#c2502e", italic=True)]
+    b += [text(320, 186, "praca dostarczona W  +  ciepło pobrane Qpob  =  ciepło oddane Qodd", size=13)]
+    return svg(640, 200, "".join(b))
+
+
+def f_cop_limit():
+    a = Axes(70, 250, 400, 215, (250, 310), (0, 35))
+    b = [a.draw(range(250, 311, 10), range(0, 36, 5), "T₁ [K]", "EPCmax")]
+    xs = [250 + i * 0.25 for i in range(241)]
+    pts = [a.p(x, 320 / (320 - x)) for x in xs]
+    area = f'<polygon points="{a.x0:.1f},{a.y0:.1f} {" ".join("%.1f,%.1f" % q for q in pts)} {pts[-1][0]:.1f},{a.y0:.1f}" fill="{FILL}" fill-opacity=".7"/>'
+    b += [area, f'<polyline points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="none" stroke="{ACC}" stroke-width="2.4"/>']
+    for x, y in ((256, 5), (280, 8), (300, 16), (310, 32)):
+        X, Y = a.p(x, y)
+        b += [f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="4.5" fill="{INK}"/>', text(X + 8, Y + 20, f"({x} K; {y})", "start", 13) if x == 256 else text(X - 8, Y - 8, f"({x} K; {y})", "end", 13)]
+    b += [text(a.p(293, 4)[0], a.p(293, 4)[1], "EPC ≤ EPCmax", size=14, c=ACC), text(a.p(252, 30)[0], a.p(252, 30)[1], "T₂ = 320 K", "start", 14)]
+    return svg(520, 280, "".join(b))
+
+
+def f_second_law():
+    b = []
+    rows = ((("FILIŻANKA", "gorąca", HOT), None, ("POWIETRZE", "chłodne", COLD), "#c2502e", "samorzutnie", False),
+            (("CIAŁO", "chłodniejsze", COLD), None, ("CIAŁO", "cieplejsze", HOT), "#3f7fc0", "jako jedyny skutek: niemożliwe", True),
+            (("CIAŁO", "chłodniejsze", COLD), ("URZĄDZENIE", "", "#f4f1fb"), ("CIAŁO", "cieplejsze", HOT), "#3f7fc0", "z dopływem pracy: możliwe", False))
+    for i, (a, mid, c, col, caption, crossed) in enumerate(rows):
+        y = 30 + i * 95
+        b += [text(20, y + 32, caption, "start", 13), box(250, y, 120, 54, *a, size=12)]
+        if mid:
+            b += [box(410, y, 120, 54, *mid, size=12), box(570, y, 120, 54, *c, size=12),
+                  line(372, y + 27, 408, y + 27, col, 3, arrow=True), line(532, y + 27, 568, y + 27, "#c2502e", 3, arrow=True),
+                  line(470, y - 22, 470, y - 2, GREEN, 3, arrow=True), text(478, y - 8, "W", "start", 14, GREEN, True)]
+        else:
+            b += [box(490, y, 120, 54, *c, size=12), line(372, y + 27, 488, y + 27, col, 3, arrow=True),
+                  text(430, y + 18, "Q", size=14, c=col, italic=True)]
+            if crossed:
+                b += [line(414, y + 12, 446, y + 42, "#b0242a", 3), line(446, y + 12, 414, y + 42, "#b0242a", 3)]
+    return svg(710, 305, "".join(b))
+
+
+def f_reversibility():
+    b = [cylinder(60, 40, 110, 170, 100, seed=8, label="bez tarcia, powoli"),
+         line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
+         text(115, 262, "idealizacja procesu odwracalnego", size=13, c=ACC),
+         cylinder(330, 40, 110, 170, 100, seed=9, label="z tarciem"),
+         text(385, 262, "proces nieodwracalny", size=13, c="#b0242a")]
+    for y in (96, 104, 112):
+        b += [line(318, y, 330, y + 4, "#b0242a", 1.6), line(440, y + 4, 452, y, "#b0242a", 1.6)]
+    b += [line(322, 128, 302, 140, "#b0242a", 2, arrow=True), line(448, 128, 468, 140, "#b0242a", 2, arrow=True),
+          text(296, 160, "energia", "end", 12, "#b0242a"), text(474, 160, "do ścianek", "start", 12, "#b0242a")]
+    return svg(570, 280, "".join(b))
+
 FIGURES = {
     "t3-cylindry": (f_cylinders, "Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu."),
     "t3-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę."),
@@ -278,6 +451,16 @@ FIGURES = {
     "lekcja-punkt": (f_pv_point, "Osie wykresu p(V) z jednym punktem oznaczającym stan gazu."),
     "lekcja-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S, siła gazu F = p·S."),
     "lekcja-bilans": (f_first_law, "Granica gazu: ciepło Q i praca nad gazem W zmieniają energię wewnętrzną ΔU."),
+    "t2-adiabata": (f_adiabatic, "Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T₂ > T₁, ΔU = W > 0."),
+    "t2-adiabata-izoterma": (f_adiabat_isotherm, "Wykres p(V): ze wspólnego punktu K wychodzą izoterma p·V = const (wyżej) i adiabata p·Vᵏ = const (niżej). Przy tej samej objętości końcowej ciśnienie na adiabacie jest mniejsze."),
+    "t4-silnik": (f_engine, "Schemat silnika cieplnego: ciepło Qpob płynie z grzejnika do czynnika roboczego, ciepło Qodd z czynnika do chłodnicy, a praca Wg,cykl na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara."),
+    "t4-sprawnosc": (f_efficiency, "Dwa paski oznaczające ciepło pobrane Qpob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane."),
+    "t4-ciepla": (f_heats, "Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Qpob = Q(I) + Q(III), Qodd = |Q(II)|, Qnetto = Qpob − Qodd."),
+    "t4-odwrocony": (f_reversed, "Lodówka i pompa ciepła: ciepło płynie z obszaru chłodniejszego (wnętrze lodówki, otoczenie) przez czynnik do obszaru cieplejszego (pomieszczenie, budynek), a do czynnika dopływa praca W. W lodówce efektem użytecznym jest odbiór ciepła z wnętrza, w pompie oddawanie ciepła do budynku."),
+    "t4-epc": (f_cop, "Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Qpob niż pompa 2, więc oddaje więcej ciepła Qodd = W + Qpob."),
+    "t4-granica-epc": (f_cop_limit, "Wykres EPCmax w funkcji T₁ przy T₂ = 320 K: rosnąca krzywa 320/(320 − T₁) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPCmax."),
+    "t4-druga-zasada": (f_second_law, "Trzy schematy: ciepło samorzutnie płynie od gorącej filiżanki do chłodnego powietrza; przepływ od ciała chłodnego do cieplejszego jako jedyny skutek jest przekreślony; urządzenie z dopływem pracy W przenosi ciepło od ciała chłodnego do cieplejszego."),
+    "t4-odwracalnosc": (f_reversibility, "Dwa cylindry: po lewej tłok bez tarcia przesuwany powoli w obie strony (idealizacja procesu odwracalnego), po prawej tłok trący o ścianki, energia przechodzi do ścianek (proces nieodwracalny)."),
 }
 
 if __name__ == "__main__":
