@@ -713,20 +713,20 @@ function renderChrome(){
   updateProgress();
 }
 
-const tocClosed=new Set();
+const tocOpen=new Set();
 const sectionsOf = topic => (intros[topic]?.html.match(/<h4>.*?<\/h4>/g)??[]).map(h=>h.slice(4,-5));
 function renderToc(){
   const part=partOf(state.topic), toc=$("toc");
-  toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.open?tocClosed.delete(node.dataset.topicToc):tocClosed.add(node.dataset.topicToc));
+  toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.querySelector("summary").getAttribute("aria-current")==="true"?tocOpen.delete(node.dataset.topicToc):node.open?tocOpen.add(node.dataset.topicToc):tocOpen.delete(node.dataset.topicToc));
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${esc(task.title)}${state.attempted[`${t}-${step}-${j}`]?' <span class="toc-done" aria-label="sprawdzone">✓</span>':""}</button></li>`).join("");
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
   <ol class="toc-topics">${bundles.map((b,t)=>{
     const steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
-    return `<li><details data-topic-toc="${t}" ${t===state.topic||!tocClosed.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${t+1}</span><span class="toc-title">${esc(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
+    return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${t+1}</span><span class="toc-title">${esc(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
     <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${STEP_NAMES[step][0]}${stepDone(t,step)?' <span class="toc-done" aria-label="ukończone">✓</span>':""}</button>
-      <ol class="toc-items">${item(t,step)}</ol></li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
+      ${t===state.topic&&step===part?`<ol class="toc-items">${item(t,step)}</ol>`:""}</li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
   spyToc();
 }
 function spyToc(){

@@ -25,7 +25,8 @@ with sync_playwright() as pw:
     assert tabs.locator("button").count() == 3
     assert page.locator("#toc").inner_text().count("0/3 kroków") == 3
     assert page.locator("#toc").is_visible() and page.locator("#toc-toggle").is_hidden()
-    assert page.locator("#toc details[open]").count() == 3
+    assert page.locator("#toc details[open]").count() == 1
+    assert page.locator("#toc [data-subtask]").count() == 0 and page.locator("#toc [data-section]").count() == 6
     assert page.locator("#panels").is_hidden() and page.locator("#compare").is_hidden()
     intro = page.locator(".intro-box")
     assert intro.locator(".intro-question details").first.get_attribute("open") is None
@@ -284,7 +285,7 @@ with sync_playwright() as pw:
     nav = browser.new_page(viewport={"width": 1440, "height": 900})
     nav.goto(target)
     toc = nav.locator("#toc")
-    assert toc.is_visible() and toc.locator("details[open]").count() == 3
+    assert toc.is_visible() and toc.locator("details[open]").count() == 1
     assert toc.locator('[data-toc-go="0:theory"][data-section]').count() == 6
     toc.locator('[data-toc-go="0:theory"][data-section="2"]').click()
     head = nav.locator("#topic-intro h4").nth(2)
@@ -295,12 +296,13 @@ with sync_playwright() as pw:
     nav.wait_for_timeout(100)
     assert toc.locator('[data-toc-go="0:theory"][data-section="2"]').get_attribute("aria-current") == "true"
     assert toc.bounding_box()["y"] < 20
-    toc.locator('summary[data-topic-sum="2"]').click()
+    toc.locator('summary[data-topic-sum="1"]').click()
     assert toc.locator("details[open]").count() == 2
+    toc.locator('.toc-step[data-toc-go="1:cke"]').click()
     toc.locator('[data-toc-go="1:cke"][data-subtask="1"]').click()
     assert toc.locator('[data-topic-sum="1"]').get_attribute("aria-current") == "true"
     assert nav.locator(".panel.cke [aria-current=step]").inner_text().startswith("6.2")
-    assert toc.locator("details[open]").count() == 2
+    assert toc.locator("details[open]").count() == 1
     nav.close()
     small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     small.goto(target)
@@ -309,6 +311,10 @@ with sync_playwright() as pw:
     small.wait_for_timeout(300)
     assert small.locator("#toc").is_visible()
     assert small.evaluate("document.documentElement.scrollWidth") == 390
+    small.locator('#toc .toc-step[data-toc-go="0:own"]').click()
+    small.wait_for_timeout(300)
+    small.locator("#toc-toggle").click()
+    small.wait_for_timeout(300)
     small.locator('#toc [data-toc-go="0:own"][data-subtask="2"]').click()
     small.wait_for_timeout(300)
     assert not small.locator("#toc").is_visible()
