@@ -113,3 +113,7 @@ body.toc-open::after{content:"";position:fixed;inset:0;z-index:45;background:rgb
 .toc-where{max-width:min(62vw,280px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .part-tabs{overflow-x:auto;scrollbar-width:thin}.part-tabs button{flex:1 0 auto;min-width:150px}
 @media(max-width:710px){.part-tabs button{min-width:110px}}
+.sections{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.sections button{border:1px solid #6c5c99;background:transparent;color:#e9e2fb;font:700 14px Aptos,"Segoe UI",system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer}.sections button:hover{background:#3a3153}.sections button[aria-pressed="true"]{background:#efe8ff;border-color:#efe8ff;color:#271c4a}
+.toc-sections{display:flex;gap:6px;padding:4px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}.toc-sections button{flex:1;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 13px Aptos,"Segoe UI",system-ui,sans-serif;padding:7px 8px;border-radius:9px;cursor:pointer}.toc-sections button[aria-pressed="true"]{background:#5b3fa0;border-color:#5b3fa0;color:#fff}
+
+.eyebrow #section-eyebrow{display:inline;width:auto;height:auto;background:none;border-radius:0;margin:0}
