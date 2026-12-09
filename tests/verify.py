@@ -7,8 +7,8 @@ target = (root / "fizLOGOS-termodynamika.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
 def go(pg, topic, part="cke"):
-    pg.locator(f'button[data-topic="{topic}"]').click()
-    pg.locator(f'#part-tabs button[data-part="{part}"]').click()
+    pg.evaluate(f"document.querySelector('#toc .toc-step[data-toc-go=\"{topic}:{part}\"]').click()")
+    pg.locator(f'#part-tabs button[data-part="{part}"][aria-pressed="true"]').wait_for()
 
 
 with sync_playwright() as pw:
@@ -23,7 +23,9 @@ with sync_playwright() as pw:
     assert tabs.locator('[data-part="theory"]').get_attribute("aria-pressed") == "true"
     assert "6 sekcji" in tabs.inner_text() and "0/3 sprawdzone" in tabs.inner_text()
     assert tabs.locator("button").count() == 3
-    assert page.locator("#topics").inner_text().count("0/3 kroków") == 3
+    assert page.locator("#toc").inner_text().count("0/3 kroków") == 3
+    assert page.locator("#toc").is_visible() and page.locator("#toc-toggle").is_hidden()
+    assert page.locator("#toc details[open]").count() == 3
     assert page.locator("#panels").is_hidden() and page.locator("#compare").is_hidden()
     intro = page.locator(".intro-box")
     assert intro.locator(".intro-question details").first.get_attribute("open") is None
@@ -37,7 +39,7 @@ with sync_playwright() as pw:
     assert page.locator(".panel").count() == 1 and page.locator(".panel.cke").is_visible()
     assert tabs.locator('[data-part="cke"]').get_attribute("aria-pressed") == "true"
     assert tabs.locator('[data-part="theory"]').get_attribute("data-done") == "true"
-    assert "1/3 kroków" in page.locator('[data-topic="0"]').inner_text()
+    assert "1/3 kroków" in page.locator('#toc [data-topic-sum="0"]').inner_text()
     assert "Dalej: Zadania fizLOGOS" in page.locator("#next-step").inner_text()
     gap = page.evaluate("document.getElementById('panels').getBoundingClientRect().top - document.getElementById('part-tabs').getBoundingClientRect().bottom")
     assert 0 <= gap < 40, gap
@@ -47,7 +49,7 @@ with sync_playwright() as pw:
     assert page.locator(".panel").count() == 1 and page.locator(".panel.own").is_visible()
     assert "Dalej: Temat 2: Praca i pierwsza zasada" in page.locator("#next-step").inner_text()
     page.locator("#next-step [data-go]").click()
-    assert page.locator('[data-topic="1"]').get_attribute("aria-current") == "true"
+    assert page.locator('#toc [data-topic-sum="1"]').get_attribute("aria-current") == "true"
     assert page.locator("#topic-intro").is_visible()
     page.locator("#compare").wait_for(state="hidden")
     go(page, 2)
@@ -281,10 +283,8 @@ with sync_playwright() as pw:
         assert mobile.evaluate("document.documentElement.scrollWidth") == 390, topic
     nav = browser.new_page(viewport={"width": 1440, "height": 900})
     nav.goto(target)
-    assert nav.locator("#toc").is_hidden()
-    nav.locator("#toc-toggle").click()
     toc = nav.locator("#toc")
-    assert toc.locator("details").count() == 3 and toc.locator("details[open]").count() == 1
+    assert toc.is_visible() and toc.locator("details[open]").count() == 3
     assert toc.locator('[data-toc-go="0:theory"][data-section]').count() == 6
     toc.locator('[data-toc-go="0:theory"][data-section="2"]').click()
     head = nav.locator("#topic-intro h4").nth(2)
@@ -294,21 +294,30 @@ with sync_playwright() as pw:
     nav.mouse.wheel(0, 10)
     nav.wait_for_timeout(100)
     assert toc.locator('[data-toc-go="0:theory"][data-section="2"]').get_attribute("aria-current") == "true"
-    toc.locator('summary:has-text("Praca i pierwsza zasada")').click()
+    assert toc.bounding_box()["y"] < 20
+    toc.locator('summary[data-topic-sum="2"]').click()
+    assert toc.locator("details[open]").count() == 2
     toc.locator('[data-toc-go="1:cke"][data-subtask="1"]').click()
-    assert nav.locator('[data-topic="1"]').get_attribute("aria-current") == "true"
+    assert toc.locator('[data-topic-sum="1"]').get_attribute("aria-current") == "true"
     assert nav.locator(".panel.cke [aria-current=step]").inner_text().startswith("6.2")
-    assert toc.is_visible()
-    toc.locator("[data-toc-close]").click()
-    assert toc.is_hidden()
+    assert toc.locator("details[open]").count() == 2
     nav.close()
     small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     small.goto(target)
+    assert not small.locator("#toc").is_visible()
     small.locator("#toc-toggle").click()
+    small.wait_for_timeout(300)
+    assert small.locator("#toc").is_visible()
     assert small.evaluate("document.documentElement.scrollWidth") == 390
     small.locator('#toc [data-toc-go="0:own"][data-subtask="2"]').click()
-    assert small.locator("#toc").is_hidden()
+    small.wait_for_timeout(300)
+    assert not small.locator("#toc").is_visible()
     assert small.locator(".panel.own [aria-current=step]").inner_text().startswith("1.3")
+    small.locator("#toc-toggle").click()
+    small.wait_for_timeout(300)
+    small.mouse.click(370, 400)
+    small.wait_for_timeout(300)
+    assert not small.locator("#toc").is_visible()
     small.close()
     old = browser.new_page()
     old.goto(target)
@@ -316,7 +325,7 @@ with sync_playwright() as pw:
       answers:{'1-cke-0':{values:{0:'336'},note:'',checked:true,hint:false,method:{},strokes:[]}, '0-own-1':{values:{0:'4/9'},note:'',checked:true,hint:false,method:{},strokes:[]}},
       parts:{1:'tasks'}}))""")
     old.reload()
-    assert old.locator('[data-topic="0"]').get_attribute("aria-current") == "true"
+    assert old.locator('#toc [data-topic-sum="0"]').get_attribute("aria-current") == "true"
     assert old.locator(".panel.cke [data-value]").input_value() == "336"
     saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
     assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]

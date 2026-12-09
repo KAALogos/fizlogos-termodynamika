@@ -111,10 +111,6 @@ function drawHero(){
 
 function renderChrome(){
   const b=bundles[state.topic];
-  $("topics").innerHTML=bundles.map((item,i)=>{
-    const done=stepsOf(i).filter(step=>stepDone(i,step)).length, all=stepsOf(i).length;
-    return `<button class="topic" type="button" data-topic="${i}" aria-current="${i===state.topic}">
-  <span class="formula" aria-hidden="true">${i+1}</span><span><strong>${item.title}</strong><small>${done===all?"Ukończony":`${done}/${all} kroków`}</small></span></button>`;}).join("");
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
@@ -134,41 +130,47 @@ function renderChrome(){
   $("next-step").innerHTML=next?`<button type="button" class="check" data-go="${next.topic}:${next.part}">Dalej: ${esc(next.label)} <span aria-hidden="true">→</span></button>`:"";
   renderIntro();
   renderScienceLesson();
-  if(!$("toc").hidden)renderToc();
+  renderToc();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   updateProgress();
 }
 
-const tocOpen=new Set();
+const tocClosed=new Set();
 const sectionsOf = topic => (intros[topic]?.html.match(/<h4>.*?<\/h4>/g)??[]).map(h=>h.slice(4,-5));
 function renderToc(){
   const part=partOf(state.topic), toc=$("toc");
-  toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.open?tocOpen.add(node.dataset.topicToc):tocOpen.delete(node.dataset.topicToc));
+  toc.querySelectorAll("details[data-topic-toc]").forEach(node=>node.open?tocClosed.delete(node.dataset.topicToc):tocClosed.add(node.dataset.topicToc));
   const item=(t,step)=>step==="theory"
     ?sectionsOf(t).map((title,i)=>`<li><button type="button" data-toc-go="${t}:theory" data-section="${i}">${title}</button></li>`).join("")
     :bundles[t][step].tasks.map((task,j)=>`<li><button type="button" data-toc-go="${t}:${step}" data-subtask="${j}" aria-current="${t===state.topic&&step===part&&!state.compare&&j===(Number.isInteger(state.tabs[`${t}-${step}`])?state.tabs[`${t}-${step}`]:0)?"true":"false"}"><span class="toc-id">${task.id}</span> ${esc(task.title)}${state.attempted[`${t}-${step}-${j}`]?' <span class="toc-done" aria-label="sprawdzone">✓</span>':""}</button></li>`).join("");
   toc.innerHTML=`<div class="toc-head"><strong>Spis treści</strong><button type="button" class="toc-close" data-toc-close aria-label="Zamknij spis treści">×</button></div>
   <ol class="toc-topics">${bundles.map((b,t)=>{
     const steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
-    return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary${t===state.topic?' class="toc-current"':""}><span class="toc-no">${t+1}</span><span class="toc-title">${esc(b.title)}</span><small>${done}/${steps.length}</small></summary>
+    return `<li><details data-topic-toc="${t}" ${t===state.topic||!tocClosed.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${t+1}</span><span class="toc-title">${esc(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
     <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${STEP_NAMES[step][0]}${stepDone(t,step)?' <span class="toc-done" aria-label="ukończone">✓</span>':""}</button>
       <ol class="toc-items">${item(t,step)}</ol></li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
   spyToc();
 }
 function spyToc(){
-  if($("toc").hidden||partOf(state.topic)!=="theory")return;
+  const part=partOf(state.topic);
+  if(part!=="theory"){
+    const task=bundles[state.topic][part].tasks[selected(part)];
+    $("toc-where").textContent=state.compare?`Temat ${state.topic+1} · zadania`:`${STEP_NAMES[part][1]} ${task.id} ${task.title}`;return;
+  }
   const line=$("part-tabs").getBoundingClientRect().bottom+60;
   const heads=[...$("topic-intro").querySelectorAll("h4")];
   let current=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<line)current=i;});
+  $("toc-where").textContent=sectionsOf(state.topic)[current].replace(/<[^>]+>/g,"");
   $("toc").querySelectorAll("[data-section]").forEach(btn=>btn.setAttribute("aria-current",btn.dataset.tocGo===`${state.topic}:theory`&&Number(btn.dataset.section)===current?"true":"false"));
 }
 function setToc(open){
-  $("toc").hidden=!open;$("toc-toggle").setAttribute("aria-expanded",open);
-  if(open){renderToc();$("toc").querySelector('[aria-current="true"],[aria-current="location"]')?.scrollIntoView({block:"center"});}
+  $("toc").classList.toggle("open",open);document.body.classList.toggle("toc-open",open);$("toc-toggle").setAttribute("aria-expanded",open);
+  if(open){renderToc();$("toc").querySelector('button[aria-current="true"],button[aria-current="location"]')?.scrollIntoView({block:"center"});}
 }
-$("toc-toggle").addEventListener("click",()=>setToc($("toc").hidden));
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("toc").hidden){setToc(false);$("toc-toggle").focus();}});
+$("toc-toggle").addEventListener("click",()=>setToc(!$("toc").classList.contains("open")));
+document.addEventListener("click",event=>{if($("toc").classList.contains("open")&&!event.target.closest("#toc,#toc-toggle"))setToc(false);});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&$("toc").classList.contains("open")){setToc(false);$("toc-toggle").focus();}});
 let spyQueued=false;
 window.addEventListener("scroll",()=>{if(spyQueued)return;spyQueued=true;requestAnimationFrame(()=>{spyQueued=false;spyToc();});},{passive:true});
 $("toc").addEventListener("click",event=>{
@@ -182,7 +184,7 @@ $("toc").addEventListener("click",event=>{
   if(btn.dataset.section!==undefined)target=$("topic-intro").querySelectorAll("h4")[Number(btn.dataset.section)];
   if(btn.dataset.subtask!==undefined)target=document.querySelector(`#panels [data-side="${part}"]`);
   if(target)window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-offset});
-  if(window.matchMedia("(max-width: 900px)").matches)setToc(false);else renderToc();
+  setToc(false);
 });
 function renderIntro(){
   const box=$("topic-intro"), intro=intros[state.topic];
@@ -405,11 +407,6 @@ function update({focusSelector}={}){
   if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
 }
 
-$("topics").addEventListener("click",event=>{
-  const btn=event.target.closest("[data-topic]");if(!btn)return;
-  state.topic=Number(btn.dataset.topic);$("bridge").open=false;
-  update({focusSelector:`[data-topic="${state.topic}"]`});
-});
 $("compare").addEventListener("click",()=>{state.compare=!state.compare;update({focusSelector:"#compare"});});
 function goTo(topic,part,{scroll=true}={}){
   if(partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
