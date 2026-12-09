@@ -1,6 +1,278 @@
 ## Temat 1
 
-### 1.1 Parametry stanu gazu
+### 1.1 Bilans cieplny
+
+:::pytanie
+Metalowa łyżka włożona do ciepłej wody nagrzewa się. Skąd pochodzi energia przekazana łyżce?
+Odpowiedź:
+Z wody i ewentualnie z innych cieplejszych elementów otoczenia. Energia jest przekazywana w postaci ciepła wskutek różnicy temperatur.
+:::
+
+Ciepło to energia przekazywana między układami wskutek różnicy temperatur. Samorzutnie ciepło przepływa od ciała o wyższej temperaturze do ciała o niższej temperaturze. Przekazywanie ciepła może zmieniać temperaturę lub stan skupienia substancji.
+
+W układzie izolowanym od otoczenia, w którym nie wykonuje się pracy i nie zachodzą inne transfery energii, energia oddana przez jedno ciało jest równa energii pobranej przez drugie.
+
+Q₁ + Q₂ = 0
+
+Przyjmujemy Q > 0 dla ciała pobierającego ciepło i Q < 0 dla ciała oddającego ciepło. Gdy używamy dodatnich wartości bezwzględnych, zapisujemy Qodd = Qpob.
+
+:::rysunek t2-ciala
+Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q₁ < 0, Q₂ > 0.
+:::
+
+**Przykład rozwiązany**
+
+Gorący metal przekazuje chłodniejszej cieczy 750 J ciepła. Układ jest izolowany od otoczenia.
+
+1. Metal oddaje energię, więc Qmetal = −750 J.
+2. Ciecz pobiera energię, więc Qciecz = +750 J.
+3. Bilans: −750 J + 750 J = 0 J.
+
+:::dlaczego Bilans układu
+Ciepło oddane przez jedno ciało nie znika. Jeżeli układ jest izolowany i nie zachodzą inne transfery energii, tę samą ilość energii otrzymuje drugie ciało. W rzeczywistym doświadczeniu część energii może trafić także do naczynia lub otoczenia.
+:::
+
+:::pytanie
+W izolowanym układzie jedno ciało oddało 470 J, a drugie i trzecie pobrały odpowiednio 150 J oraz nieznaną ilość ciepła. Oblicz ciepło pobrane przez trzecie ciało.
+Odpowiedź:
+−470 J + 150 J + Q₃ = 0, więc Q₃ = +320 J.
+:::
+
+### 1.2 Ciepło właściwe
+
+:::pytanie
+Dwie próbki o tej samej temperaturze i takiej samej masie są wykonane z różnych materiałów. Każda pobiera tyle samo energii. Czy ich temperatury muszą wzrosnąć o tę samą wartość?
+Odpowiedź:
+Nie. Przyrost temperatury zależy również od ciepła właściwego materiału.
+:::
+
+Ciepło właściwe c określa ilość energii potrzebną do ogrzania 1 kg substancji o 1 K w określonych warunkach, bez zmiany stanu skupienia. Jego jednostką jest J/(kg·K).
+
+Jeżeli c można uznać za stałe w rozpatrywanym przedziale temperatur:
+
+Q = m·c·ΔT
+
+ΔT = T₂ − T₁
+
+**Przykład rozwiązany**
+
+Aluminiowy element o masie 0,35 kg i cieple właściwym 900 J/(kg·K) początkowo ma temperaturę 21°C. Pobiera 6300 J ciepła. Pomijamy straty. Oblicz temperaturę końcową.
+
+1. ΔT = Q/(m·c).
+2. ΔT = 6300/(0,35·900) K = 20 K.
+3. Temperatura końcowa wynosi 21°C + 20°C = 41°C.
+
+:::dlaczego Różnica temperatur
+Przyrost o 1 K jest równy przyrostowi o 1°C. W obliczaniu ciepła właściwego istotna jest różnica temperatur, a nie wybór początku skali.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Mosiężny element o masie 0,25 kg i cieple właściwym 380 J/(kg·K) stygnie od 58°C do 42°C.
+
+:::pytanie
+Uzupełnij Q = 0,25·380·(…) J. Oblicz ciepło i określ, czy element je pobrał, czy oddał.
+Odpowiedź:
+ΔT = −16 K. Q = −1520 J. Element oddał 1520 J ciepła.
+:::
+
+:::pytanie
+Na etykiecie materiału widnieje c = 840 J/(kg·K). Wyjaśnij znaczenie tego zapisu bez wykonywania obliczeń.
+Odpowiedź:
+Ogrzanie jednego kilograma tego materiału o jeden kelwin wymaga około 840 J ciepła, jeśli w tym zakresie nie zmienia się stan skupienia ani ciepło właściwe.
+:::
+
+### 1.3 Temperatura końcowa w bilansie cieplnym
+
+:::pytanie
+Po zmieszaniu cieplejszej i chłodniejszej wody temperatura końcowa zawsze jest średnią arytmetyczną temperatur początkowych. Czy to prawda?
+Odpowiedź:
+Nie. Dla tej samej substancji bez strat ciepła jest tak tylko wtedy, gdy mieszamy równe masy o takim samym cieple właściwym.
+:::
+
+Jeżeli dwa ciała osiągają wspólną temperaturę Tₖ, a nie zmieniają stanu skupienia, ich ciepło można opisać zależnością Q = m·c·ΔT. W układzie izolowanym, pomijając pojemność cieplną naczynia:
+
+m₁·c₁·(Tₖ − T₁) + m₂·c₂·(Tₖ − T₂) = 0
+
+**Przykład rozwiązany**
+
+Zmieszano 0,4 kg wody o temperaturze 55°C i 0,6 kg wody o temperaturze 25°C. Pomijamy straty ciepła i ogrzewanie naczynia. Przyjmujemy stałe ciepło właściwe wody.
+
+1. Woda cieplejsza oddaje ciepło, a chłodniejsza je pobiera.
+2. Obie porcje mają to samo c, które skraca się w równaniu bilansu.
+3. 0,4·(55 − tₖ) = 0,6·(tₖ − 25).
+4. 22 − 0,4·tₖ = 0,6·tₖ − 15.
+5. tₖ = 37°C. Wynik leży między temperaturami początkowymi i jest bliższy temperaturze większej porcji wody.
+
+**Przykład częściowo rozwiązany**
+
+W tych samych warunkach zmieszano 0,3 kg wody o temperaturze 70°C i 0,9 kg wody o temperaturze 18°C.
+
+:::pytanie
+Uzupełnij równanie 0,3·(70 − tₖ) = 0,9·(tₖ − …) i wyznacz temperaturę końcową.
+Odpowiedź:
+0,3·(70 − tₖ) = 0,9·(tₖ − 18). Stąd 1,2·tₖ = 37,2 i tₖ = 31°C.
+:::
+
+**Analiza błędu**
+
+W pierwszym doświadczeniu ktoś podał temperaturę końcową 40°C, obliczając (55 + 25)/2.
+
+:::pytanie
+Jakiego składnika bilansu nie uwzględniono?
+Odpowiedź:
+Różnych mas wody. Obie porcje nie mają tej samej pojemności cieplnej, więc nie można użyć zwykłej średniej arytmetycznej.
+:::
+
+:::pytanie
+W izolowanym naczyniu zmieszano dwie porcje wody o temperaturach 12°C i 48°C. Czy temperatura równowagi może wynieść 52°C bez dodatkowego źródła energii?
+Odpowiedź:
+Nie. Przy tych założeniach temperatura końcowa musi leżeć między temperaturami początkowymi.
+:::
+
+### 1.4 Ciepło topnienia
+
+:::pytanie
+Czysta substancja topi się przy stałym ciśnieniu. Dlaczego trzeba dostarczać energię, chociaż jej temperatura nie wzrasta?
+Odpowiedź:
+Energia jest potrzebna do zmiany stanu skupienia, w szczególności do zmiany oddziaływań między cząstkami. Nie musi zwiększać średniej energii kinetycznej związanej z temperaturą.
+:::
+
+Ciepło topnienia L określa ilość energii potrzebną do stopienia jednego kilograma substancji w temperaturze topnienia przy określonym ciśnieniu.
+
+Q = m·L
+
+Jednostką L jest J/kg. Masa m oznacza masę, która rzeczywiście zmieniła stan skupienia, a nie koniecznie masę całej próbki.
+
+:::rysunek t2-fazy
+Trzy schematy cząstek w temperaturze topnienia: uporządkowane ciało stałe, ciało stałe razem z cieczą oraz ciecz. Między nimi dopływ energii.
+:::
+
+**Przykład rozwiązany**
+
+Porcja czystej substancji o masie 0,18 kg znajduje się w temperaturze topnienia. L = 185 kJ/kg. Ile energii trzeba dostarczyć, aby stopić całą porcję?
+
+1. L = 185 000 J/kg.
+2. Q = m·L = 0,18·185 000 J.
+3. Q = 33 300 J = 33,3 kJ.
+
+:::dlaczego Topnienie i krzepnięcie
+Przy tym samym ciśnieniu stopienie określonej masy czystej substancji wymaga takiej samej wartości ciepła, jaką ta masa oddaje podczas krzepnięcia w tej samej temperaturze. Zmienia się kierunek przekazywania energii.
+:::
+
+**Przykład częściowo rozwiązany**
+
+W temperaturze krzepnięcia zestala się 0,07 kg tej samej substancji o L = 185 kJ/kg.
+
+:::pytanie
+Uzupełnij Q = −0,07·… J. Oblicz ciepło.
+Odpowiedź:
+Q = −0,07·185 000 J = −12 950 J. Substancja oddaje 12,95 kJ ciepła.
+:::
+
+:::pytanie
+Z próbki o masie 0,5 kg stopiło się tylko 0,16 kg. Której masy należy użyć w równaniu opisującym energię zużytą na tę zmianę stanu skupienia?
+Odpowiedź:
+0,16 kg, ponieważ tylko ta część próbki przeszła w stan ciekły.
+:::
+
+### 1.5 Moc grzałki i energia
+
+:::pytanie
+Dwie grzałki dostarczyły taką samą ilość energii. Czy musiały pracować równie długo?
+Odpowiedź:
+Nie. Czas zależy od mocy grzałki. Większa moc oznacza większą ilość energii dostarczanej w jednostce czasu.
+:::
+
+Moc P to iloraz przekazywanej energii E i czasu Δt. Jeden wat jest równy jednemu dżulowi na sekundę.
+
+P = E/Δt
+
+Przy stałej mocy:
+
+E = P·Δt
+
+Czas Δt oznacza czas trwania rozpatrywanego procesu, a nie chwilę odczytaną na zegarze.
+
+**Przykład rozwiązany**
+
+Licznik energii wskazał, że grzałka podczas pracy zużyła 19,8 kJ energii w ciągu 45 s. Oblicz jej średnią moc.
+
+1. E = 19 800 J.
+2. P = E/Δt = 19 800/45 W.
+3. P = 440 W.
+
+**Przykład częściowo rozwiązany**
+
+Grzałka o stałej mocy 720 W ma przekazać 54 kJ energii. Oblicz czas jej pracy.
+
+:::pytanie
+Uzupełnij Δt = …/720 s.
+Odpowiedź:
+Δt = 54 000/720 s = 75 s.
+:::
+
+:::dlaczego Moc i energia
+Moc wyrażona w watach nie jest ilością energii. Żeby określić całkowitą energię przekazaną przez grzałkę, potrzebujemy także czasu jej pracy.
+:::
+
+:::pytanie
+Grzałka o mocy 350 W pracowała przez 1,5 minuty. Ile energii zużyła?
+Odpowiedź:
+Δt = 90 s; E = 350·90 J = 31 500 J = 31,5 kJ.
+:::
+
+### 1.6 Straty energii i bilans ogrzewania
+
+:::pytanie
+Grzałka ogrzewa ciecz w otwartym naczyniu. Czy cała energia elektryczna pobierana przez grzałkę musi zwiększać energię wewnętrzną cieczy?
+Odpowiedź:
+Nie. Część energii może ogrzewać naczynie lub trafiać do otoczenia.
+:::
+
+W bilansie ogrzewania należy rozróżnić energię dostarczoną przez grzałkę E, energię otrzymaną przez próbkę Qpob oraz energię przekazaną pozostałym elementom układu i otoczeniu Estrat. Gdy nie ma innych istotnych składników bilansu:
+
+E = Qpob + Estrat
+
+Wszystkie trzy wielkości w tym zapisie oznaczają nieujemne wartości energii. Jeżeli każdemu strumieniowi energii odpowiada stała moc, ten sam bilans można opisać mocami:
+
+P = Ppróbki + Pstrat
+
+:::rysunek t2-grzalka
+Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Qpob i energię przekazaną naczyniu i otoczeniu Estrat.
+:::
+
+**Przykład rozwiązany**
+
+W pomiarze zużycia energii grzałka pobrała 72 kJ. Na ogrzewanie próbki przypadło 61 kJ. Wyznacz energię przekazaną pozostałym elementom i otoczeniu oraz jej udział w energii dostarczonej.
+
+1. E = Qpob + Estrat.
+2. Estrat = 72 kJ − 61 kJ = 11 kJ.
+3. Udział strat = 11/72 ≈ 0,153, czyli około 15,3%.
+
+:::dlaczego Strata energii
+Energia określana jako strata nie znika. Nie trafia jedynie do wybranego odbiornika, którego ogrzewanie jest celem doświadczenia.
+:::
+
+**Przykład częściowo rozwiązany**
+
+W innym pomiarze próbka otrzymała 43 kJ, a pozostałe elementy i otoczenie 7 kJ.
+
+:::pytanie
+Uzupełnij E = … + … . Oblicz udział energii otrzymanej przez próbkę w całkowitej energii dostarczonej.
+Odpowiedź:
+E = 43 kJ + 7 kJ = 50 kJ. Udział energii otrzymanej przez próbkę to 43/50 = 86%.
+:::
+
+:::pytanie
+Po zaizolowaniu naczynia zmniejszono energię przekazywaną otoczeniu. Przy tej samej całkowitej energii dostarczonej i niezmienionych pozostałych składnikach bilansu, czy próbka otrzyma więcej, czy mniej energii?
+Odpowiedź:
+Więcej. Mniejsza część energii trafia do otoczenia, a większa pozostaje w rozpatrywanej próbce.
+:::
+
+## Temat 2
+
+### 2.1 Parametry stanu gazu
 
 :::pytanie
 Szczelny pojemnik z gazem ogrzano, nie zmieniając jego objętości. Dlaczego cząsteczki silniej oddziałują na ścianki?
@@ -53,7 +325,7 @@ Odpowiedź:
 T = 290,15 K. Nie należy podstawiać liczby 17 jako temperatury bezwzględnej.
 :::
 
-### 1.2 Przemiany gazowe
+### 2.2 Przemiany gazowe
 
 :::pytanie
 Gaz zamknięto w sztywnym pojemniku, a następnie umieszczono w cieplejszym otoczeniu. Który parametr stanu nie może się zmienić?
@@ -97,473 +369,7 @@ Odpowiedź:
 Przemiana izotermiczna. Rozpoznajemy ją po stałej temperaturze, niezależnie od zmian ciśnienia i objętości.
 :::
 
-### 1.3 Wykres p(T) i objętość gazu
-
-:::pytanie
-Czy pionowa odległość punktu od osi temperatury na wykresie p(T) przedstawia objętość gazu?
-Odpowiedź:
-Nie. Przedstawia ciśnienie zgodnie ze skalą osi pionowej. Objętość nie jest na tym wykresie współrzędną.
-:::
-
-Na osi poziomej wykresu p(T) odkładamy temperaturę bezwzględną T, na pionowej – ciśnienie p. Każdy punkt odpowiada stanowi gazu, a niekoniecznie określonej chwili pomiaru.
-
-Dla ustalonej liczby moli:
-
-p = (n·R/V)·T
-
-Przy stałej objętości wykres jest prostą, której przedłużenie przechodzi przez początek układu współrzędnych. Współczynnik kierunkowy tej prostej wynosi n·R/V. Zatem przy tej samej ilości gazu większej objętości odpowiada mniejsze nachylenie izochory. Ogólna zależność pozwalająca wyznaczać objętość to V = n·R·T/p.
-
-:::rysunek t1-izochory
-Wykres p(T) z dwiema prostymi przez początek układu: V₁ przez (200 K; 100 kPa), V₂ przez (200 K; 60 kPa). Prosta V₁ jest bardziej stroma.
-:::
-
-**Przykład rozwiązany**
-
-Dla dwóch sztywnych zbiorników z taką samą liczbą moli gazu otrzymano powyższe proste. Który zbiornik ma większą objętość?
-
-1. Nachylenie izochory V₁ jest większe od nachylenia izochory V₂.
-2. Współczynnik kierunkowy n·R/V jest odwrotnie proporcjonalny do V przy ustalonym n.
-3. V₂ > V₁. Zbiornik oznaczony V₂ ma większą objętość.
-
-:::dlaczego Znaczenie nachylenia
-Nachylenie prostej izochory ma jednostkę Pa/K. Nie jest ono ani objętością, ani szybkością ogrzewania. Dotyczy zależności między ciśnieniem a temperaturą, a nie zależności od czasu.
-:::
-
-**Przykład częściowo rozwiązany**
-
-Dwie izochory dla tej samej ilości gazu mają współczynniki kierunkowe 0,38 kPa/K i 0,62 kPa/K.
-
-:::pytanie
-Uzupełnij: większej objętości odpowiada izochora o nachyleniu … . Wyjaśnij dlaczego.
-Odpowiedź:
-0,38 kPa/K, ponieważ współczynnik kierunkowy n·R/V maleje ze wzrostem objętości przy stałej liczbie moli.
-:::
-
-:::pytanie
-Na wykresie p(T) prosta ma stałe nachylenie, ale jej przedłużenie nie przechodzi przez początek układu. Czy może przedstawiać izochorę ustalonej ilości gazu doskonałego?
-Odpowiedź:
-Nie, jeżeli obie osie są liniowe, temperatura jest podana w kelwinach, a ciśnienie jest ciśnieniem bezwzględnym. Izochora musi spełniać zależność p = const·T.
-:::
-
-### 1.4 Ciepło molowe przy stałej objętości
-
-:::pytanie
-Gaz ogrzewa się w sztywnym zbiorniku. Czy może wykonać pracę objętościową na nieruchomych ściankach?
-Odpowiedź:
-Nie. Siły działają na ścianki, ale granica układu się nie przesuwa.
-:::
-
-Ciepło molowe przy stałej objętości Cᵥ określa, ile ciepła należy dostarczyć jednemu molowi gazu, aby zwiększyć jego temperaturę o 1 K przy stałej objętości. Jednostką jest J/(mol·K).
-
-Dla gazu doskonałego o stałym Cᵥ:
-
-ΔU = n·Cᵥ·ΔT
-
-W przemianie izochorycznej W = 0, dlatego z pierwszej zasady termodynamiki ΔU = Q + W wynika:
-
-Qᵥ = n·Cᵥ·ΔT
-
-**Przykład rozwiązany**
-
-Do 0,7 mola gazu w sztywnym naczyniu dostarczono 294 J ciepła. Cᵥ = 21 J/(mol·K). Oblicz przyrost temperatury.
-
-1. Objętość jest stała, więc Qᵥ = n·Cᵥ·ΔT.
-2. ΔT = Qᵥ/(n·Cᵥ).
-3. ΔT = 294/(0,7·21) K = 20 K.
-
-:::dlaczego Energia wewnętrzna i ciepło
-Wzór ΔU = n·Cᵥ·ΔT stosujemy do zmiany energii wewnętrznej gazu doskonałego o stałym Cᵥ również wtedy, gdy jego objętość się zmienia. Zapis Q = n·Cᵥ·ΔT dotyczy tutaj przemiany izochorycznej. Nie należy utożsamiać tych dwóch wielkości we wszystkich przemianach.
-:::
-
-**Przykład częściowo rozwiązany**
-
-0,9 mola gazu o Cᵥ = 24 J/(mol·K) w sztywnym zbiorniku otrzymuje 367,2 J ciepła.
-
-:::pytanie
-Uzupełnij ΔT = …/(0,9·24) K. Oblicz przyrost temperatury.
-Odpowiedź:
-ΔT = 367,2/(0,9·24) K = 17 K.
-:::
-
-:::pytanie
-Wartość Cᵥ wynosi 21 J/(mol·K). Czy jest to energia potrzebna do ogrzania 1 kg gazu o 1 K?
-Odpowiedź:
-Nie. Cᵥ odnosi się do jednego mola gazu, a nie do jednego kilograma.
-:::
-
-### 1.5 Ciepło molowe przy stałym ciśnieniu
-
-:::pytanie
-Gaz ogrzewa się w cylindrze pod ruchomym tłokiem przy stałym ciśnieniu. Czy cała dostarczona energia musi pozostać w gazie?
-Odpowiedź:
-Nie. Część energii gaz przekazuje otoczeniu, przesuwając tłok.
-:::
-
-Ciepło molowe przy stałym ciśnieniu Cₚ określa ilość ciepła potrzebną do ogrzania jednego mola gazu o 1 K przy stałym ciśnieniu.
-
-Qₚ = n·Cₚ·ΔT
-
-Dla gazu doskonałego obowiązuje zależność Mayera:
-
-Cₚ = Cᵥ + R
-
-:::rysunek t1-cp
-Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę Wg. Obok podział Q na ΔU i Wg.
-:::
-
-:::dlaczego Zależność Mayera
-Przy stałym ciśnieniu p·ΔV = n·R·ΔT. Pierwsza zasada w konwencji ΔU = Q + W, gdzie W = −Wg, daje Q = ΔU + Wg. Dla gazu doskonałego ΔU = n·Cᵥ·ΔT i Wg = n·R·ΔT. Stąd Qₚ = n·(Cᵥ + R)·ΔT. Przy stałym ciśnieniu część ciepła podczas ogrzewania pokrywa pracę gazu, dlatego Cₚ jest większe od Cᵥ.
-:::
-
-**Przykład rozwiązany**
-
-W doświadczeniu zmierzono Cₚ gazu doskonałego: 30,5 J/(mol·K). Oblicz Cᵥ.
-
-1. Cₚ = Cᵥ + R.
-2. Cᵥ = Cₚ − R.
-3. Cᵥ = (30,5 − 8,31) J/(mol·K) = 22,19 J/(mol·K).
-
-**Przykład częściowo rozwiązany**
-
-Przy stałym ciśnieniu 0,55 mola gazu o Cₚ = 29 J/(mol·K) pobiera 478,5 J ciepła.
-
-:::pytanie
-Oblicz przyrost temperatury. Uzupełnij ΔT = …/(0,55·29) K.
-Odpowiedź:
-ΔT = 478,5/(0,55·29) K = 30 K.
-:::
-
-**Analiza błędu**
-
-Dla tego samego gazu podano Cₚ = 25 J/(mol·K) i Cᵥ = 33,31 J/(mol·K).
-
-:::pytanie
-Czy wartości są zgodne z zależnością Mayera? Wskaż błąd.
-Odpowiedź:
-Nie. Cₚ powinno być większe od Cᵥ o R, a nie mniejsze. Przy Cₚ = 25 J/(mol·K) wartość Cᵥ wynosi około 16,69 J/(mol·K).
-:::
-
-### 1.6 Bilans energii i znaki wielkości
-
-:::pytanie
-Gaz pobiera ciepło, ale jego temperatura maleje. Czy jest to możliwe?
-Odpowiedź:
-Tak. Gaz może przekazać otoczeniu przez pracę więcej energii, niż pobrał w postaci ciepła.
-:::
-
-Dla ustalonej ilości gazu doskonałego rozpatrujemy wymianę ciepła i pracę objętościową. Pierwsza zasada termodynamiki ma postać:
-
-ΔU = Q + W
-
-W = −Wg
-
-| Znak | Q | W | Wg |
-|---|---|---|---|
-| + | Gaz pobiera ciepło netto | Energia przez pracę dopływa do gazu | Energia przez pracę odpływa od gazu |
-| − | Gaz oddaje ciepło netto | Energia przez pracę odpływa od gazu | Energia przez pracę dopływa do gazu |
-| 0 | Brak wymiany ciepła netto | Zerowa praca netto | Zerowa praca netto |
-
-Znak ΔU wynika z całego bilansu. Dla ustalonej ilości gazu doskonałego jest taki sam jak znak zmiany temperatury. W izotermicznej przemianie tego gazu ΔU = 0. Nie oznacza to automatycznie, że Q i W są osobno równe zeru.
-
-**Przykład rozwiązany**
-
-Podczas powolnego sprężania gazu w izolowanym cieplnie cylindrze otoczenie wykonuje nad nim pracę 63 J. Oblicz ΔU.
-
-1. Izolacja cieplna oznacza Q = 0.
-2. Energia przez pracę dopływa do gazu, więc W = +63 J.
-3. ΔU = 0 + 63 J = +63 J. Temperatura gazu wzrasta.
-
-**Przykład częściowo rozwiązany**
-
-W innym doświadczeniu gaz ma Q = 0 i Wg = +42 J.
-
-:::pytanie
-Uzupełnij W oraz ΔU. Ustal kierunek zmiany temperatury.
-Odpowiedź:
-W = −42 J; ΔU = −42 J. Temperatura maleje.
-:::
-
-:::pytanie
-Na podstawie samego wzrostu temperatury gazu można ustalić znak ΔU. Czy można z niego ustalić także znak Q? Uzasadnij odpowiedź.
-Odpowiedź:
-Nie. Wzrost temperatury wskazuje dodatnią zmianę energii wewnętrznej, ale gaz mógł otrzymać energię przez pracę. Do ustalenia Q potrzebne są dodatkowe informacje o wymianie energii.
-:::
-
-## Temat 2
-
-### 2.1 Bilans cieplny
-
-:::pytanie
-Metalowa łyżka włożona do ciepłej wody nagrzewa się. Skąd pochodzi energia przekazana łyżce?
-Odpowiedź:
-Z wody i ewentualnie z innych cieplejszych elementów otoczenia. Energia jest przekazywana w postaci ciepła wskutek różnicy temperatur.
-:::
-
-Ciepło to energia przekazywana między układami wskutek różnicy temperatur. Samorzutnie ciepło przepływa od ciała o wyższej temperaturze do ciała o niższej temperaturze. Przekazywanie ciepła może zmieniać temperaturę lub stan skupienia substancji.
-
-W układzie izolowanym od otoczenia, w którym nie wykonuje się pracy i nie zachodzą inne transfery energii, energia oddana przez jedno ciało jest równa energii pobranej przez drugie.
-
-Q₁ + Q₂ = 0
-
-Przyjmujemy Q > 0 dla ciała pobierającego ciepło i Q < 0 dla ciała oddającego ciepło. Gdy używamy dodatnich wartości bezwzględnych, zapisujemy Qodd = Qpob.
-
-:::rysunek t2-ciala
-Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q₁ < 0, Q₂ > 0.
-:::
-
-**Przykład rozwiązany**
-
-Gorący metal przekazuje chłodniejszej cieczy 750 J ciepła. Układ jest izolowany od otoczenia.
-
-1. Metal oddaje energię, więc Qmetal = −750 J.
-2. Ciecz pobiera energię, więc Qciecz = +750 J.
-3. Bilans: −750 J + 750 J = 0 J.
-
-:::dlaczego Bilans układu
-Ciepło oddane przez jedno ciało nie znika. Jeżeli układ jest izolowany i nie zachodzą inne transfery energii, tę samą ilość energii otrzymuje drugie ciało. W rzeczywistym doświadczeniu część energii może trafić także do naczynia lub otoczenia.
-:::
-
-:::pytanie
-W izolowanym układzie jedno ciało oddało 470 J, a drugie i trzecie pobrały odpowiednio 150 J oraz nieznaną ilość ciepła. Oblicz ciepło pobrane przez trzecie ciało.
-Odpowiedź:
-−470 J + 150 J + Q₃ = 0, więc Q₃ = +320 J.
-:::
-
-### 2.2 Ciepło właściwe
-
-:::pytanie
-Dwie próbki o tej samej temperaturze i takiej samej masie są wykonane z różnych materiałów. Każda pobiera tyle samo energii. Czy ich temperatury muszą wzrosnąć o tę samą wartość?
-Odpowiedź:
-Nie. Przyrost temperatury zależy również od ciepła właściwego materiału.
-:::
-
-Ciepło właściwe c określa ilość energii potrzebną do ogrzania 1 kg substancji o 1 K w określonych warunkach, bez zmiany stanu skupienia. Jego jednostką jest J/(kg·K).
-
-Jeżeli c można uznać za stałe w rozpatrywanym przedziale temperatur:
-
-Q = m·c·ΔT
-
-ΔT = T₂ − T₁
-
-**Przykład rozwiązany**
-
-Aluminiowy element o masie 0,35 kg i cieple właściwym 900 J/(kg·K) początkowo ma temperaturę 21°C. Pobiera 6300 J ciepła. Pomijamy straty. Oblicz temperaturę końcową.
-
-1. ΔT = Q/(m·c).
-2. ΔT = 6300/(0,35·900) K = 20 K.
-3. Temperatura końcowa wynosi 21°C + 20°C = 41°C.
-
-:::dlaczego Różnica temperatur
-Przyrost o 1 K jest równy przyrostowi o 1°C. W obliczaniu ciepła właściwego istotna jest różnica temperatur, a nie wybór początku skali.
-:::
-
-**Przykład częściowo rozwiązany**
-
-Mosiężny element o masie 0,25 kg i cieple właściwym 380 J/(kg·K) stygnie od 58°C do 42°C.
-
-:::pytanie
-Uzupełnij Q = 0,25·380·(…) J. Oblicz ciepło i określ, czy element je pobrał, czy oddał.
-Odpowiedź:
-ΔT = −16 K. Q = −1520 J. Element oddał 1520 J ciepła.
-:::
-
-:::pytanie
-Na etykiecie materiału widnieje c = 840 J/(kg·K). Wyjaśnij znaczenie tego zapisu bez wykonywania obliczeń.
-Odpowiedź:
-Ogrzanie jednego kilograma tego materiału o jeden kelwin wymaga około 840 J ciepła, jeśli w tym zakresie nie zmienia się stan skupienia ani ciepło właściwe.
-:::
-
-### 2.3 Temperatura końcowa w bilansie cieplnym
-
-:::pytanie
-Po zmieszaniu cieplejszej i chłodniejszej wody temperatura końcowa zawsze jest średnią arytmetyczną temperatur początkowych. Czy to prawda?
-Odpowiedź:
-Nie. Dla tej samej substancji bez strat ciepła jest tak tylko wtedy, gdy mieszamy równe masy o takim samym cieple właściwym.
-:::
-
-Jeżeli dwa ciała osiągają wspólną temperaturę Tₖ, a nie zmieniają stanu skupienia, ich ciepło można opisać zależnością Q = m·c·ΔT. W układzie izolowanym, pomijając pojemność cieplną naczynia:
-
-m₁·c₁·(Tₖ − T₁) + m₂·c₂·(Tₖ − T₂) = 0
-
-**Przykład rozwiązany**
-
-Zmieszano 0,4 kg wody o temperaturze 55°C i 0,6 kg wody o temperaturze 25°C. Pomijamy straty ciepła i ogrzewanie naczynia. Przyjmujemy stałe ciepło właściwe wody.
-
-1. Woda cieplejsza oddaje ciepło, a chłodniejsza je pobiera.
-2. Obie porcje mają to samo c, które skraca się w równaniu bilansu.
-3. 0,4·(55 − tₖ) = 0,6·(tₖ − 25).
-4. 22 − 0,4·tₖ = 0,6·tₖ − 15.
-5. tₖ = 37°C. Wynik leży między temperaturami początkowymi i jest bliższy temperaturze większej porcji wody.
-
-**Przykład częściowo rozwiązany**
-
-W tych samych warunkach zmieszano 0,3 kg wody o temperaturze 70°C i 0,9 kg wody o temperaturze 18°C.
-
-:::pytanie
-Uzupełnij równanie 0,3·(70 − tₖ) = 0,9·(tₖ − …) i wyznacz temperaturę końcową.
-Odpowiedź:
-0,3·(70 − tₖ) = 0,9·(tₖ − 18). Stąd 1,2·tₖ = 37,2 i tₖ = 31°C.
-:::
-
-**Analiza błędu**
-
-W pierwszym doświadczeniu ktoś podał temperaturę końcową 40°C, obliczając (55 + 25)/2.
-
-:::pytanie
-Jakiego składnika bilansu nie uwzględniono?
-Odpowiedź:
-Różnych mas wody. Obie porcje nie mają tej samej pojemności cieplnej, więc nie można użyć zwykłej średniej arytmetycznej.
-:::
-
-:::pytanie
-W izolowanym naczyniu zmieszano dwie porcje wody o temperaturach 12°C i 48°C. Czy temperatura równowagi może wynieść 52°C bez dodatkowego źródła energii?
-Odpowiedź:
-Nie. Przy tych założeniach temperatura końcowa musi leżeć między temperaturami początkowymi.
-:::
-
-### 2.4 Ciepło topnienia
-
-:::pytanie
-Czysta substancja topi się przy stałym ciśnieniu. Dlaczego trzeba dostarczać energię, chociaż jej temperatura nie wzrasta?
-Odpowiedź:
-Energia jest potrzebna do zmiany stanu skupienia, w szczególności do zmiany oddziaływań między cząstkami. Nie musi zwiększać średniej energii kinetycznej związanej z temperaturą.
-:::
-
-Ciepło topnienia L określa ilość energii potrzebną do stopienia jednego kilograma substancji w temperaturze topnienia przy określonym ciśnieniu.
-
-Q = m·L
-
-Jednostką L jest J/kg. Masa m oznacza masę, która rzeczywiście zmieniła stan skupienia, a nie koniecznie masę całej próbki.
-
-:::rysunek t2-fazy
-Trzy schematy cząstek w temperaturze topnienia: uporządkowane ciało stałe, ciało stałe razem z cieczą oraz ciecz. Między nimi dopływ energii.
-:::
-
-**Przykład rozwiązany**
-
-Porcja czystej substancji o masie 0,18 kg znajduje się w temperaturze topnienia. L = 185 kJ/kg. Ile energii trzeba dostarczyć, aby stopić całą porcję?
-
-1. L = 185 000 J/kg.
-2. Q = m·L = 0,18·185 000 J.
-3. Q = 33 300 J = 33,3 kJ.
-
-:::dlaczego Topnienie i krzepnięcie
-Przy tym samym ciśnieniu stopienie określonej masy czystej substancji wymaga takiej samej wartości ciepła, jaką ta masa oddaje podczas krzepnięcia w tej samej temperaturze. Zmienia się kierunek przekazywania energii.
-:::
-
-**Przykład częściowo rozwiązany**
-
-W temperaturze krzepnięcia zestala się 0,07 kg tej samej substancji o L = 185 kJ/kg.
-
-:::pytanie
-Uzupełnij Q = −0,07·… J. Oblicz ciepło.
-Odpowiedź:
-Q = −0,07·185 000 J = −12 950 J. Substancja oddaje 12,95 kJ ciepła.
-:::
-
-:::pytanie
-Z próbki o masie 0,5 kg stopiło się tylko 0,16 kg. Której masy należy użyć w równaniu opisującym energię zużytą na tę zmianę stanu skupienia?
-Odpowiedź:
-0,16 kg, ponieważ tylko ta część próbki przeszła w stan ciekły.
-:::
-
-### 2.5 Moc grzałki i energia
-
-:::pytanie
-Dwie grzałki dostarczyły taką samą ilość energii. Czy musiały pracować równie długo?
-Odpowiedź:
-Nie. Czas zależy od mocy grzałki. Większa moc oznacza większą ilość energii dostarczanej w jednostce czasu.
-:::
-
-Moc P to iloraz przekazywanej energii E i czasu Δt. Jeden wat jest równy jednemu dżulowi na sekundę.
-
-P = E/Δt
-
-Przy stałej mocy:
-
-E = P·Δt
-
-Czas Δt oznacza czas trwania rozpatrywanego procesu, a nie chwilę odczytaną na zegarze.
-
-**Przykład rozwiązany**
-
-Licznik energii wskazał, że grzałka podczas pracy zużyła 19,8 kJ energii w ciągu 45 s. Oblicz jej średnią moc.
-
-1. E = 19 800 J.
-2. P = E/Δt = 19 800/45 W.
-3. P = 440 W.
-
-**Przykład częściowo rozwiązany**
-
-Grzałka o stałej mocy 720 W ma przekazać 54 kJ energii. Oblicz czas jej pracy.
-
-:::pytanie
-Uzupełnij Δt = …/720 s.
-Odpowiedź:
-Δt = 54 000/720 s = 75 s.
-:::
-
-:::dlaczego Moc i energia
-Moc wyrażona w watach nie jest ilością energii. Żeby określić całkowitą energię przekazaną przez grzałkę, potrzebujemy także czasu jej pracy.
-:::
-
-:::pytanie
-Grzałka o mocy 350 W pracowała przez 1,5 minuty. Ile energii zużyła?
-Odpowiedź:
-Δt = 90 s; E = 350·90 J = 31 500 J = 31,5 kJ.
-:::
-
-### 2.6 Straty energii i bilans ogrzewania
-
-:::pytanie
-Grzałka ogrzewa ciecz w otwartym naczyniu. Czy cała energia elektryczna pobierana przez grzałkę musi zwiększać energię wewnętrzną cieczy?
-Odpowiedź:
-Nie. Część energii może ogrzewać naczynie lub trafiać do otoczenia.
-:::
-
-W bilansie ogrzewania należy rozróżnić energię dostarczoną przez grzałkę E, energię otrzymaną przez próbkę Qpob oraz energię przekazaną pozostałym elementom układu i otoczeniu Estrat. Gdy nie ma innych istotnych składników bilansu:
-
-E = Qpob + Estrat
-
-Wszystkie trzy wielkości w tym zapisie oznaczają nieujemne wartości energii. Jeżeli każdemu strumieniowi energii odpowiada stała moc, ten sam bilans można opisać mocami:
-
-P = Ppróbki + Pstrat
-
-:::rysunek t2-grzalka
-Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Qpob i energię przekazaną naczyniu i otoczeniu Estrat.
-:::
-
-**Przykład rozwiązany**
-
-W pomiarze zużycia energii grzałka pobrała 72 kJ. Na ogrzewanie próbki przypadło 61 kJ. Wyznacz energię przekazaną pozostałym elementom i otoczeniu oraz jej udział w energii dostarczonej.
-
-1. E = Qpob + Estrat.
-2. Estrat = 72 kJ − 61 kJ = 11 kJ.
-3. Udział strat = 11/72 ≈ 0,153, czyli około 15,3%.
-
-:::dlaczego Strata energii
-Energia określana jako strata nie znika. Nie trafia jedynie do wybranego odbiornika, którego ogrzewanie jest celem doświadczenia.
-:::
-
-**Przykład częściowo rozwiązany**
-
-W innym pomiarze próbka otrzymała 43 kJ, a pozostałe elementy i otoczenie 7 kJ.
-
-:::pytanie
-Uzupełnij E = … + … . Oblicz udział energii otrzymanej przez próbkę w całkowitej energii dostarczonej.
-Odpowiedź:
-E = 43 kJ + 7 kJ = 50 kJ. Udział energii otrzymanej przez próbkę to 43/50 = 86%.
-:::
-
-:::pytanie
-Po zaizolowaniu naczynia zmniejszono energię przekazywaną otoczeniu. Przy tej samej całkowitej energii dostarczonej i niezmienionych pozostałych składnikach bilansu, czy próbka otrzyma więcej, czy mniej energii?
-Odpowiedź:
-Więcej. Mniejsza część energii trafia do otoczenia, a większa pozostaje w rozpatrywanej próbce.
-:::
-
-## Temat 3
-
-### 3.1 Praca objętościowa gazu
+### 2.3 Praca objętościowa gazu
 
 :::pytanie
 Gaz w szczelnym cylindrze podnosi obciążony tłok. Który układ przekazuje energię przez pracę: gaz czy otoczenie? Uzasadnij odpowiedź.
@@ -605,7 +411,7 @@ Odpowiedź:
 W = +27 J, Wg = −27 J. Obie wielkości opisują ten sam transfer energii, ale z przeciwnych perspektyw.
 :::
 
-### 3.2 Praca przy stałym ciśnieniu
+### 2.4 Praca przy stałym ciśnieniu
 
 :::pytanie
 Dwa tłoki o takich samych powierzchniach przesuwają się o tę samą odległość. Gaz pod jednym tłokiem wywiera większą siłę niż gaz pod drugim. Który gaz wykonuje większą pracę?
@@ -656,7 +462,7 @@ Odpowiedź:
 W = 760·0,025 J = +19 J. Siła zewnętrzna wykonuje pracę nad gazem.
 :::
 
-### 3.3 Praca na wykresie p(V)
+### 2.5 Praca na wykresie p(V)
 
 :::pytanie
 Na wykresie p(V) zaznaczono krzywą. Czy sam kształt krzywej, bez informacji o kierunku przemiany, wystarcza do ustalenia znaku pracy?
@@ -700,7 +506,7 @@ Odpowiedź:
 Nie. Praca zależy od pola pod krzywą i kierunku przemiany, a nie od długości narysowanej linii.
 :::
 
-### 3.4 Pierwsza zasada termodynamiki
+### 2.6 Pierwsza zasada termodynamiki
 
 :::pytanie
 Gaz oddaje ciepło do otoczenia, a jednocześnie jest sprężany. Czy jego temperatura musi zmaleć?
@@ -771,7 +577,53 @@ Odpowiedź:
 W = ΔU − Q = −9 J − (−24 J) = +15 J. Otoczenie wykonało pracę nad gazem.
 :::
 
-### 3.5 Energia wewnętrzna jako funkcja stanu
+### 2.7 Ciepło molowe przy stałej objętości
+
+:::pytanie
+Gaz ogrzewa się w sztywnym zbiorniku. Czy może wykonać pracę objętościową na nieruchomych ściankach?
+Odpowiedź:
+Nie. Siły działają na ścianki, ale granica układu się nie przesuwa.
+:::
+
+Ciepło molowe przy stałej objętości Cᵥ określa, ile ciepła należy dostarczyć jednemu molowi gazu, aby zwiększyć jego temperaturę o 1 K przy stałej objętości. Jednostką jest J/(mol·K).
+
+Dla gazu doskonałego o stałym Cᵥ:
+
+ΔU = n·Cᵥ·ΔT
+
+W przemianie izochorycznej W = 0, dlatego z pierwszej zasady termodynamiki ΔU = Q + W wynika:
+
+Qᵥ = n·Cᵥ·ΔT
+
+**Przykład rozwiązany**
+
+Do 0,7 mola gazu w sztywnym naczyniu dostarczono 294 J ciepła. Cᵥ = 21 J/(mol·K). Oblicz przyrost temperatury.
+
+1. Objętość jest stała, więc Qᵥ = n·Cᵥ·ΔT.
+2. ΔT = Qᵥ/(n·Cᵥ).
+3. ΔT = 294/(0,7·21) K = 20 K.
+
+:::dlaczego Energia wewnętrzna i ciepło
+Wzór ΔU = n·Cᵥ·ΔT stosujemy do zmiany energii wewnętrznej gazu doskonałego o stałym Cᵥ również wtedy, gdy jego objętość się zmienia. Zapis Q = n·Cᵥ·ΔT dotyczy tutaj przemiany izochorycznej. Nie należy utożsamiać tych dwóch wielkości we wszystkich przemianach.
+:::
+
+**Przykład częściowo rozwiązany**
+
+0,9 mola gazu o Cᵥ = 24 J/(mol·K) w sztywnym zbiorniku otrzymuje 367,2 J ciepła.
+
+:::pytanie
+Uzupełnij ΔT = …/(0,9·24) K. Oblicz przyrost temperatury.
+Odpowiedź:
+ΔT = 367,2/(0,9·24) K = 17 K.
+:::
+
+:::pytanie
+Wartość Cᵥ wynosi 21 J/(mol·K). Czy jest to energia potrzebna do ogrzania 1 kg gazu o 1 K?
+Odpowiedź:
+Nie. Cᵥ odnosi się do jednego mola gazu, a nie do jednego kilograma.
+:::
+
+### 2.8 Energia wewnętrzna jako funkcja stanu
 
 :::pytanie
 W szczelnym cylindrze gaz najpierw się ogrzał, a później ochłodził do temperatury początkowej. Czy jego energia wewnętrzna po tych zmianach jest inna niż na początku?
@@ -816,7 +668,155 @@ Odpowiedź:
 Pozwala ustalić znak ΔU. Nie wystarcza do ustalenia pracy, ponieważ nie opisuje przebiegu zmian objętości i ciśnienia.
 :::
 
-### 3.6 Cykl termodynamiczny
+## Temat 3
+
+### 3.1 Wykres p(T) i objętość gazu
+
+:::pytanie
+Czy pionowa odległość punktu od osi temperatury na wykresie p(T) przedstawia objętość gazu?
+Odpowiedź:
+Nie. Przedstawia ciśnienie zgodnie ze skalą osi pionowej. Objętość nie jest na tym wykresie współrzędną.
+:::
+
+Na osi poziomej wykresu p(T) odkładamy temperaturę bezwzględną T, na pionowej – ciśnienie p. Każdy punkt odpowiada stanowi gazu, a niekoniecznie określonej chwili pomiaru.
+
+Dla ustalonej liczby moli:
+
+p = (n·R/V)·T
+
+Przy stałej objętości wykres jest prostą, której przedłużenie przechodzi przez początek układu współrzędnych. Współczynnik kierunkowy tej prostej wynosi n·R/V. Zatem przy tej samej ilości gazu większej objętości odpowiada mniejsze nachylenie izochory. Ogólna zależność pozwalająca wyznaczać objętość to V = n·R·T/p.
+
+:::rysunek t1-izochory
+Wykres p(T) z dwiema prostymi przez początek układu: V₁ przez (200 K; 100 kPa), V₂ przez (200 K; 60 kPa). Prosta V₁ jest bardziej stroma.
+:::
+
+**Przykład rozwiązany**
+
+Dla dwóch sztywnych zbiorników z taką samą liczbą moli gazu otrzymano powyższe proste. Który zbiornik ma większą objętość?
+
+1. Nachylenie izochory V₁ jest większe od nachylenia izochory V₂.
+2. Współczynnik kierunkowy n·R/V jest odwrotnie proporcjonalny do V przy ustalonym n.
+3. V₂ > V₁. Zbiornik oznaczony V₂ ma większą objętość.
+
+:::dlaczego Znaczenie nachylenia
+Nachylenie prostej izochory ma jednostkę Pa/K. Nie jest ono ani objętością, ani szybkością ogrzewania. Dotyczy zależności między ciśnieniem a temperaturą, a nie zależności od czasu.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Dwie izochory dla tej samej ilości gazu mają współczynniki kierunkowe 0,38 kPa/K i 0,62 kPa/K.
+
+:::pytanie
+Uzupełnij: większej objętości odpowiada izochora o nachyleniu … . Wyjaśnij dlaczego.
+Odpowiedź:
+0,38 kPa/K, ponieważ współczynnik kierunkowy n·R/V maleje ze wzrostem objętości przy stałej liczbie moli.
+:::
+
+:::pytanie
+Na wykresie p(T) prosta ma stałe nachylenie, ale jej przedłużenie nie przechodzi przez początek układu. Czy może przedstawiać izochorę ustalonej ilości gazu doskonałego?
+Odpowiedź:
+Nie, jeżeli obie osie są liniowe, temperatura jest podana w kelwinach, a ciśnienie jest ciśnieniem bezwzględnym. Izochora musi spełniać zależność p = const·T.
+:::
+
+### 3.2 Ciepło molowe przy stałym ciśnieniu
+
+:::pytanie
+Gaz ogrzewa się w cylindrze pod ruchomym tłokiem przy stałym ciśnieniu. Czy cała dostarczona energia musi pozostać w gazie?
+Odpowiedź:
+Nie. Część energii gaz przekazuje otoczeniu, przesuwając tłok.
+:::
+
+Ciepło molowe przy stałym ciśnieniu Cₚ określa ilość ciepła potrzebną do ogrzania jednego mola gazu o 1 K przy stałym ciśnieniu.
+
+Qₚ = n·Cₚ·ΔT
+
+Dla gazu doskonałego obowiązuje zależność Mayera:
+
+Cₚ = Cᵥ + R
+
+:::rysunek t1-cp
+Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę Wg. Obok podział Q na ΔU i Wg.
+:::
+
+:::dlaczego Zależność Mayera
+Przy stałym ciśnieniu p·ΔV = n·R·ΔT. Pierwsza zasada w konwencji ΔU = Q + W, gdzie W = −Wg, daje Q = ΔU + Wg. Dla gazu doskonałego ΔU = n·Cᵥ·ΔT i Wg = n·R·ΔT. Stąd Qₚ = n·(Cᵥ + R)·ΔT. Przy stałym ciśnieniu część ciepła podczas ogrzewania pokrywa pracę gazu, dlatego Cₚ jest większe od Cᵥ.
+:::
+
+**Przykład rozwiązany**
+
+W doświadczeniu zmierzono Cₚ gazu doskonałego: 30,5 J/(mol·K). Oblicz Cᵥ.
+
+1. Cₚ = Cᵥ + R.
+2. Cᵥ = Cₚ − R.
+3. Cᵥ = (30,5 − 8,31) J/(mol·K) = 22,19 J/(mol·K).
+
+**Przykład częściowo rozwiązany**
+
+Przy stałym ciśnieniu 0,55 mola gazu o Cₚ = 29 J/(mol·K) pobiera 478,5 J ciepła.
+
+:::pytanie
+Oblicz przyrost temperatury. Uzupełnij ΔT = …/(0,55·29) K.
+Odpowiedź:
+ΔT = 478,5/(0,55·29) K = 30 K.
+:::
+
+**Analiza błędu**
+
+Dla tego samego gazu podano Cₚ = 25 J/(mol·K) i Cᵥ = 33,31 J/(mol·K).
+
+:::pytanie
+Czy wartości są zgodne z zależnością Mayera? Wskaż błąd.
+Odpowiedź:
+Nie. Cₚ powinno być większe od Cᵥ o R, a nie mniejsze. Przy Cₚ = 25 J/(mol·K) wartość Cᵥ wynosi około 16,69 J/(mol·K).
+:::
+
+### 3.3 Bilans energii i znaki wielkości
+
+:::pytanie
+Gaz pobiera ciepło, ale jego temperatura maleje. Czy jest to możliwe?
+Odpowiedź:
+Tak. Gaz może przekazać otoczeniu przez pracę więcej energii, niż pobrał w postaci ciepła.
+:::
+
+Dla ustalonej ilości gazu doskonałego rozpatrujemy wymianę ciepła i pracę objętościową. Pierwsza zasada termodynamiki ma postać:
+
+ΔU = Q + W
+
+W = −Wg
+
+| Znak | Q | W | Wg |
+|---|---|---|---|
+| + | Gaz pobiera ciepło netto | Energia przez pracę dopływa do gazu | Energia przez pracę odpływa od gazu |
+| − | Gaz oddaje ciepło netto | Energia przez pracę odpływa od gazu | Energia przez pracę dopływa do gazu |
+| 0 | Brak wymiany ciepła netto | Zerowa praca netto | Zerowa praca netto |
+
+Znak ΔU wynika z całego bilansu. Dla ustalonej ilości gazu doskonałego jest taki sam jak znak zmiany temperatury. W izotermicznej przemianie tego gazu ΔU = 0. Nie oznacza to automatycznie, że Q i W są osobno równe zeru.
+
+**Przykład rozwiązany**
+
+Podczas powolnego sprężania gazu w izolowanym cieplnie cylindrze otoczenie wykonuje nad nim pracę 63 J. Oblicz ΔU.
+
+1. Izolacja cieplna oznacza Q = 0.
+2. Energia przez pracę dopływa do gazu, więc W = +63 J.
+3. ΔU = 0 + 63 J = +63 J. Temperatura gazu wzrasta.
+
+**Przykład częściowo rozwiązany**
+
+W innym doświadczeniu gaz ma Q = 0 i Wg = +42 J.
+
+:::pytanie
+Uzupełnij W oraz ΔU. Ustal kierunek zmiany temperatury.
+Odpowiedź:
+W = −42 J; ΔU = −42 J. Temperatura maleje.
+:::
+
+:::pytanie
+Na podstawie samego wzrostu temperatury gazu można ustalić znak ΔU. Czy można z niego ustalić także znak Q? Uzasadnij odpowiedź.
+Odpowiedź:
+Nie. Wzrost temperatury wskazuje dodatnią zmianę energii wewnętrznej, ale gaz mógł otrzymać energię przez pracę. Do ustalenia Q potrzebne są dodatkowe informacje o wymianie energii.
+:::
+
+### 3.4 Cykl termodynamiczny
 
 :::pytanie
 Po jednym pełnym cyklu gaz wraca do stanu początkowego. Czy musi to oznaczać, że w cyklu nie wykonał pracy netto?

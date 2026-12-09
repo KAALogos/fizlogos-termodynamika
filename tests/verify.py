@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 target = (root / "fizLOGOS-termodynamika.html").as_uri()
 edge = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 browser_path = environ.get("FIZLOGOS_BROWSER") or (str(edge) if edge.exists() else None)
-def go(pg, topic, part="tasks"):
+def go(pg, topic, part="cke"):
     pg.locator(f'button[data-topic="{topic}"]').click()
     pg.locator(f'#part-tabs button[data-part="{part}"]').click()
 
@@ -21,23 +21,38 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Termodynamika"
     tabs = page.locator("#part-tabs")
     assert tabs.locator('[data-part="theory"]').get_attribute("aria-pressed") == "true"
-    assert "6 sekcji" in tabs.inner_text() and "0/6 sprawdzonych" in tabs.inner_text()
-    assert page.locator("#panels").is_hidden() and page.locator("#layout").is_hidden()
+    assert "6 sekcji" in tabs.inner_text() and "0/3 sprawdzone" in tabs.inner_text()
+    assert tabs.locator("button").count() == 3
+    assert page.locator("#topics").inner_text().count("0/3 kroków") == 3
+    assert page.locator("#panels").is_hidden() and page.locator("#compare").is_hidden()
     intro = page.locator(".intro-box")
     assert intro.locator(".intro-question details").first.get_attribute("open") is None
     intro.locator(".intro-question summary").first.click()
-    assert "energię kinetyczną" in intro.locator(".intro-question details").first.inner_text()
+    assert "Z wody" in intro.locator(".intro-question details").first.inner_text()
     assert intro.locator(".intro-figure svg").count() == 3
     page.mouse.wheel(0, 3000)
     assert tabs.is_visible() and tabs.bounding_box()["y"] < 20
-    intro.locator(".intro-next [data-part=tasks]").click()
+    intro.locator(".intro-next [data-go]").click()
     assert page.locator("#topic-intro").is_hidden()
-    assert page.locator(".panel").count() == 2 and page.locator(".panel").first.is_visible()
-    assert tabs.locator('[data-part="tasks"]').get_attribute("aria-pressed") == "true"
+    assert page.locator(".panel").count() == 1 and page.locator(".panel.cke").is_visible()
+    assert tabs.locator('[data-part="cke"]').get_attribute("aria-pressed") == "true"
+    assert tabs.locator('[data-part="theory"]').get_attribute("data-done") == "true"
+    assert "1/3 kroków" in page.locator('[data-topic="0"]').inner_text()
+    assert "Dalej: Zadania fizLOGOS" in page.locator("#next-step").inner_text()
     gap = page.evaluate("document.getElementById('panels').getBoundingClientRect().top - document.getElementById('part-tabs').getBoundingClientRect().bottom")
     assert 0 <= gap < 40, gap
     page.reload()
-    assert page.locator(".panel").first.is_visible()
+    assert page.locator(".panel.cke").is_visible()
+    page.locator("#next-step [data-go]").click()
+    assert page.locator(".panel").count() == 1 and page.locator(".panel.own").is_visible()
+    assert "Dalej: Temat 2: Praca i pierwsza zasada" in page.locator("#next-step").inner_text()
+    page.locator("#next-step [data-go]").click()
+    assert page.locator('[data-topic="1"]').get_attribute("aria-current") == "true"
+    assert page.locator("#topic-intro").is_visible()
+    page.locator("#compare").wait_for(state="hidden")
+    go(page, 2)
+    page.locator("#compare").click()
+    assert page.locator(".panel").count() == 2
     for image in page.locator(".diagram img").all():
         assert image.evaluate("(img) => img.complete && img.naturalWidth > 100")
 
@@ -77,18 +92,18 @@ with sync_playwright() as pw:
     page.mouse.down()
     page.mouse.move(box["x"] + 100, box["y"] + 65, steps=3)
     page.mouse.up()
-    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['0-cke-1'].strokes[0].length") > 1
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['2-cke-1'].strokes[0].length") > 1
     cke.locator("[data-action=clear-sketch]").click()
-    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['0-cke-1'].strokes.length") == 0
+    assert page.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1')).answers['2-cke-1'].strokes.length") == 0
     page.locator("#mode").click()
     assert page.locator(".solution, [data-action=hint], .meta-links a:nth-child(2)").count() == 0
     own.locator("[data-action=check]").click()
     assert "Odpowiedź zapisana" in own.locator("[data-message]").inner_text()
     page.locator("#mode").click()
-    page.locator('button[data-view="own"]').click()
+    page.locator("#compare").click()
     assert page.locator(".panel").count() == 1
-    page.locator('button[data-view="both"]').click()
-    go(page, 1)
+    page.locator("#compare").click()
+    go(page, 0)
     assert page.locator("#science-lesson").is_hidden()
     assert page.locator("#bridge").is_hidden()
     cke.locator('[data-task="2"]').click()
@@ -117,43 +132,43 @@ with sync_playwright() as pw:
         return panel.locator("[data-message]").inner_text()
 
     cases = [
-        (0, cke, 2, ["5"], "1/1 poprawnych"),
-        (0, cke, 2, ["-5"], "Wartość bezwzględna jest poprawna"),
-        (0, cke, 2, ["3"], "użyj Cₚ = Cᵥ + R"),
-        (1, cke, 0, ["336000"], "Wartość jest poprawna w J/kg"),
-        (1, cke, 0, ["3,36·10^5"], "podziel wynik przez 1000"),
-        (1, cke, 0, ["378"], "Sprawdź jeden krok"),
-        (1, cke, 1, ["2,05"], "1/1 poprawnych"),
-        (1, cke, 1, ["1,9"], "1/1 poprawnych"),
-        (1, cke, 1, ["0,5"], "Sprawdź jeden krok"),
-        (1, own, 1, ["100000"], "Wartość jest poprawna w J/kg"),
-        (1, own, 1, ["120"], "Sprawdź jeden krok"),
-        (1, own, 2, ["1,3"], "1/1 poprawnych"),
-        (1, own, 2, ["0,75"], "Sprawdź jeden krok"),
-        (2, cke, 2, ["2,1"], "Wartość jest poprawna w kJ"),
-        (2, cke, 2, ["2625"], "Sprawdź jeden krok"),
-        (2, cke, 2, ["1050"], "Sprawdź jeden krok"),
-        (2, own, 0, ["6,25"], "Sprawdź jeden krok"),
-        (2, own, 0, ["2,5"], "Sprawdź jeden krok"),
-        (2, own, 2, ["1650", "600"], "Sprawdź jeden krok"),
-        (2, own, 2, ["1650", "1200"], "Sprawdź jeden krok"),
-        (2, own, 2, ["1,65", "1,8"], "Wartość jest poprawna w kJ"),
-        (2, own, 2, ["1650", "1800"], "2/2 poprawnych"),
+        (2, cke, 2, ["5"], "1/1 poprawnych"),
+        (2, cke, 2, ["-5"], "Wartość bezwzględna jest poprawna"),
+        (2, cke, 2, ["3"], "użyj Cₚ = Cᵥ + R"),
+        (0, cke, 0, ["336000"], "Wartość jest poprawna w J/kg"),
+        (0, cke, 0, ["3,36·10^5"], "podziel wynik przez 1000"),
+        (0, cke, 0, ["378"], "Sprawdź jeden krok"),
+        (0, cke, 1, ["2,05"], "1/1 poprawnych"),
+        (0, cke, 1, ["1,9"], "1/1 poprawnych"),
+        (0, cke, 1, ["0,5"], "Sprawdź jeden krok"),
+        (0, own, 1, ["100000"], "Wartość jest poprawna w J/kg"),
+        (0, own, 1, ["120"], "Sprawdź jeden krok"),
+        (0, own, 2, ["1,3"], "1/1 poprawnych"),
+        (0, own, 2, ["0,75"], "Sprawdź jeden krok"),
+        (1, cke, 2, ["2,1"], "Wartość jest poprawna w kJ"),
+        (1, cke, 2, ["2625"], "Sprawdź jeden krok"),
+        (1, cke, 2, ["1050"], "Sprawdź jeden krok"),
+        (1, own, 0, ["6,25"], "Sprawdź jeden krok"),
+        (1, own, 0, ["2,5"], "Sprawdź jeden krok"),
+        (1, own, 2, ["1650", "600"], "Sprawdź jeden krok"),
+        (1, own, 2, ["1650", "1200"], "Sprawdź jeden krok"),
+        (1, own, 2, ["1,65", "1,8"], "Wartość jest poprawna w kJ"),
+        (1, own, 2, ["1650", "1800"], "2/2 poprawnych"),
     ]
     for topic, side, task, values, expected in cases:
         go(page, topic)
         text = answer(side, task, values)
         assert expected in text, (topic, task, values, text)
 
-    go(page, 1)
+    go(page, 0)
     assert page.locator("#bridge").is_hidden()
     answer(own, 0, ["1"] * own.locator("input[data-value]").count())
     assert page.locator("#bridge").is_visible()
     page.reload()
     assert page.locator("#bridge").is_visible()
-    page.locator("#start-melting").click()
+    go(page, 0, "theory")
     assert page.locator("#topic-intro").is_visible() and page.locator("#science-lesson").is_hidden()
-    page.locator('#part-tabs [data-part="tasks"]').click()
+    page.locator('#part-tabs [data-part="cke"]').click()
     assert page.locator("#phase-title").inner_text() == "Topnienie substancji"
     page.locator('[data-phase="2"]').click()
     assert "Ogrzewanie cieczy" in page.locator("#phase-title").inner_text()
@@ -200,9 +215,9 @@ with sync_playwright() as pw:
     page.locator("#mode").click()
     assert own.locator('.probe-step .probe-result[data-ok="true"]').count() == 3
 
-    page.locator('[data-start-lesson="2"]').click()
-    assert "3.5 Energia wewnętrzna jako funkcja stanu" in page.locator(".intro-box").inner_text()
-    page.locator('#part-tabs [data-part="tasks"]').click()
+    go(page, 1, "theory")
+    assert "2.8 Energia wewnętrzna jako funkcja stanu" in page.locator(".intro-box").inner_text()
+    page.locator('#part-tabs [data-part="cke"]').click()
     assert "Współrzędne stanu gazu" in page.locator("#phase-title").inner_text()
     assert page.locator(".phase-chart svg").is_visible()
     page.locator('[data-phase="1"]').click()
@@ -226,7 +241,7 @@ with sync_playwright() as pw:
     assert "Na drodze AB" in own.locator(".carried").inner_text()
     assert "Na drodze ACB" not in own.locator(".carried").inner_text()
     own.locator('[data-action="previous-work"]').click()
-    assert own.locator("[aria-current=step]").inner_text().startswith("3.2")
+    assert own.locator("[aria-current=step]").inner_text().startswith("2.2")
     assert "2/2 poprawnych" in answer(own, 1, ["450", "600"])
     own.locator('[data-task="2"]').click()
     assert own.locator('input[data-value="0"]').input_value() == "1600"
@@ -238,15 +253,17 @@ with sync_playwright() as pw:
     assert cke.locator("[aria-current=step]").inner_text().startswith("6.3")
     page.locator("#mode").click()
     assert page.locator(".phase-chart, .intro-box, .plain-brief, .carried, .reason-card").count() == 0
-    assert page.locator("#part-tabs").is_hidden()
+    assert page.locator('#part-tabs [data-part="theory"]').count() == 0
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
-    mobile.locator('#part-tabs [data-part="tasks"]').click()
+    mobile.locator('#part-tabs [data-part="cke"]').click()
+    assert mobile.evaluate("document.documentElement.scrollWidth") == 390
+    mobile.locator("#compare").click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     boxes = mobile.locator(".panel").all()
     assert boxes[1].bounding_box()["y"] > boxes[0].bounding_box()["y"]
-    go(mobile, 1)
+    go(mobile, 0)
     assert mobile.locator("#science-lesson").is_hidden()
     mobile_cke = mobile.locator(".panel.cke")
     mobile_cke.locator('[data-task="2"]').click()
@@ -254,7 +271,7 @@ with sync_playwright() as pw:
     mobile_cke.locator("[data-action=check]").click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     assert mobile.locator(".phase-chart").is_visible()
-    go(mobile, 2)
+    go(mobile, 1)
     mobile.locator('button[data-phase="2"]').click()
     assert mobile.evaluate("document.documentElement.scrollWidth") == 390
     assert mobile.locator(".phase-chart svg").is_visible()
@@ -262,5 +279,15 @@ with sync_playwright() as pw:
         go(mobile, topic, "theory")
         mobile.locator(".intro-why summary").first.click()
         assert mobile.evaluate("document.documentElement.scrollWidth") == 390, topic
+    old = browser.new_page()
+    old.goto(target)
+    old.evaluate("""localStorage.setItem('fizlogos.termolab.v1', JSON.stringify({topic:1, view:'both',
+      answers:{'1-cke-0':{values:{0:'336'},note:'',checked:true,hint:false,method:{},strokes:[]}, '0-own-1':{values:{0:'4/9'},note:'',checked:true,hint:false,method:{},strokes:[]}},
+      parts:{1:'tasks'}}))""")
+    old.reload()
+    assert old.locator('[data-topic="0"]').get_attribute("aria-current") == "true"
+    assert old.locator(".panel.cke [data-value]").input_value() == "336"
+    saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
+    assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]
     browser.close()
-print("OK: 18 podzadań, menu teoria/zadania, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 18 podzadań, kroki teoria/CKE/fizLOGOS, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")

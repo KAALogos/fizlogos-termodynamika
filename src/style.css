@@ -84,3 +84,8 @@ dialog{max-width:min(920px,94vw);max-height:91vh;padding:14px;border:1px solid #
 .intro-box{border-left:1px solid var(--line)}.intro-body{padding-top:6px}.intro-body>h4:first-child{margin-top:16px}
 .intro-next{padding:4px clamp(15px,2.4vw,26px) 22px}.intro-next .check{--accent:#11182a;font-size:15px;padding:12px 18px}
 @media(max-width:710px){.part-tabs{gap:6px}.part-tabs button{padding:9px 10px;gap:8px}.part-no{width:26px;height:26px}.part-arrow{display:none}.part-tabs strong{font-size:15px}}
+
+.next-step{display:flex;justify-content:flex-end;margin:18px auto 0}.compare.single~.next-step{max-width:860px}.next-step .check{--accent:#11182a;font-size:15px;padding:12px 18px}
+.part-tabs button[data-done=true]:not([aria-pressed=true]) .part-no{background:#e1f3eb;color:#17654d;border-color:#17654d}
+.topic .formula{font:700 18px Aptos,"Segoe UI",system-ui,sans-serif;font-style:normal}
+#compare[aria-pressed=true]{background:var(--nav);color:#fff;border-color:var(--nav)}

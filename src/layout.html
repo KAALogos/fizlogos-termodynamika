@@ -21,10 +21,6 @@
       <div>
         <p class="eyebrow"><span></span> Matura z fizyki · Dział VI</p>
         <h1>Termodynamika</h1>
-        <div class="hero-links">
-          <a class="hero-cta" href="#pracownia" data-start-lesson="1" id="start-melting">Topnienie <span aria-hidden="true">↓</span></a>
-          <a class="hero-cta hero-cta-new" href="#pracownia" data-start-lesson="2">Praca i ciepło <span aria-hidden="true">↓</span></a>
-        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <canvas id="hero-diagram" width="640" height="230"></canvas>
@@ -32,16 +28,12 @@
     </div>
   </section>
   <div class="wrap lab" id="pracownia">
-    <div id="topics" class="topics" aria-label="Wiązki termodynamiki"></div>
+    <nav id="topics" class="topics" aria-label="Tematy"></nav>
     <section class="workspace" aria-labelledby="topic-title">
       <div class="workspace-head">
         <div><p class="small-tag" id="topic-tag"></p><h2 id="topic-title"></h2></div>
         <div class="controls">
-          <div class="seg" id="layout" aria-label="Widok zadań">
-            <button type="button" data-view="both"><span class="wide-label">Obok siebie</span><span class="narrow-label">Obie wiązki</span></button>
-            <button type="button" data-view="cke">CKE</button>
-            <button type="button" data-view="own">fizLOGOS</button>
-          </div>
+          <button type="button" id="compare" class="mode" aria-pressed="false">Obie wiązki obok siebie</button>
           <button type="button" id="mode" class="mode" aria-pressed="false" title="Tryb egzaminu ukrywa wskazówki i klucz">Tryb nauki</button>
         </div>
       </div>
@@ -49,6 +41,7 @@
       <section id="topic-intro" class="topic-intro" hidden></section>
       <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
+      <div id="next-step" class="next-step" hidden></div>
       <details class="transfer" id="bridge"><summary>Porównanie wiązek</summary><p id="transfer"></p></details>
     </section>
   </div>

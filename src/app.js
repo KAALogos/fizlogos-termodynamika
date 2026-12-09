@@ -1,14 +1,28 @@
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
 const allKeys = bundles.flatMap((b,i)=>["cke","own"].flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
+function migrate(data){
+  if(data.order===2)return data;
+  const map={0:2,1:0,2:1};
+  const remap=obj=>Object.fromEntries(Object.entries(obj&&typeof obj==="object"?obj:{}).map(([key,value])=>{
+    const [head,...rest]=key.split("-");
+    return [map[head]===undefined?key:[map[head],...rest].join("-"),value];
+  }));
+  for(const field of ["answers","attempted","tabs","parts"])data[field]=remap(data[field]);
+  for(const key of Object.keys(data.parts))if(data.parts[key]==="tasks")data.parts[key]="cke";
+  if(Number.isInteger(data.topic))data.topic=map[data.topic]??0;
+  return data;
+}
 const storage = {
   load(){try{return JSON.parse(localStorage.getItem(STORAGE)) || {};}catch{return {};}},
   save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch{/* plik może działać bez zapisu */}}
 };
-const cache = storage.load();
+const cache = migrate(storage.load());
 const state = {
+  order:2,
   topic:Number.isInteger(cache.topic)&&bundles[cache.topic]?cache.topic:0,
-  view:["both","cke","own"].includes(cache.view)?cache.view:"both",
+  compare:cache.compare===true,
+  seen:cache.seen&&typeof cache.seen==="object"?cache.seen:{},
   exam:cache.exam===true,
   phase:Number.isInteger(cache.phase)&&meltingPhases[cache.phase]?cache.phase:1,
   workPhase:Number.isInteger(cache.workPhase)&&workPhases[cache.workPhase]?cache.workPhase:0,
@@ -20,10 +34,20 @@ const state = {
 for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
 const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
 const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).length;
+const STEP_NAMES = {theory:["Teoria","Teoria"],cke:["Zadania CKE","CKE"],own:["Zadania fizLOGOS","fizLOGOS"]};
+const stepsOf = topic => state.exam||!intros[topic]?["cke","own"]:["theory","cke","own"];
+const sideAttempts = (topic,side) => [0,1,2].filter(j=>state.attempted[`${topic}-${side}-${j}`]).length;
+const stepDone = (topic,step) => step==="theory"?state.seen[topic]===true:sideAttempts(topic,step)===3;
 const partOf = topic => {
-  if(state.exam||!intros[topic])return "tasks";
-  const saved=state.parts[topic];
-  return saved==="theory"||saved==="tasks"?saved:attemptsIn(topic)?"tasks":"theory";
+  const steps=stepsOf(topic), saved=state.parts[topic];
+  if(steps.includes(saved))return saved;
+  return steps.find(step=>!stepDone(topic,step))??steps[0];
+};
+const nextStep = () => {
+  const steps=stepsOf(state.topic), i=steps.indexOf(partOf(state.topic));
+  if(i<steps.length-1)return {topic:state.topic,part:steps[i+1],label:STEP_NAMES[steps[i+1]][0]};
+  if(state.topic<bundles.length-1)return {topic:state.topic+1,part:stepsOf(state.topic+1)[0],label:`Temat ${state.topic+2}: ${bundles[state.topic+1].title}`};
+  return null;
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const selected = side => {
@@ -33,7 +57,7 @@ const selected = side => {
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
-const coachingFor = side => state.exam?null:[null,meltingCoaching,workCoaching][state.topic]?.[side][selected(side)];
+const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching,null][state.topic]?.[side][selected(side)];
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -87,24 +111,31 @@ function drawHero(){
 
 function renderChrome(){
   const b=bundles[state.topic];
-  $("topics").innerHTML=bundles.map((item,i)=>`<button class="topic" type="button" data-topic="${i}" aria-current="${i===state.topic}">
-  <span class="formula" aria-hidden="true">${item.icon}</span><span><strong>${item.title}</strong><small>${item.tag}</small></span></button>`).join("");
+  $("topics").innerHTML=bundles.map((item,i)=>{
+    const done=stepsOf(i).filter(step=>stepDone(i,step)).length, all=stepsOf(i).length;
+    return `<button class="topic" type="button" data-topic="${i}" aria-current="${i===state.topic}">
+  <span class="formula" aria-hidden="true">${i+1}</span><span><strong>${item.title}</strong><small>${done===all?"Ukończony":`${done}/${all} kroków`}</small></span></button>`;}).join("");
   $("topic-tag").textContent=b.tag;
   $("topic-title").textContent=b.title;
   $("transfer").textContent=b.transfer;
-  const theory=partOf(state.topic)==="theory";
-  $("part-tabs").hidden=state.exam||!intros[state.topic];
-  $("part-tabs").innerHTML=`<button type="button" data-part="theory" aria-pressed="${theory}"><span class="part-no">1</span><span><strong>Teoria</strong><small>${intros[state.topic]?.html.match(/<h4>/g)?.length??0} sekcji</small></span></button>
-    <span class="part-arrow" aria-hidden="true">→</span>
-    <button type="button" data-part="tasks" aria-pressed="${!theory}"><span class="part-no">2</span><span><strong>Zadania</strong><small>${attemptsIn(state.topic)}/${topicSize(state.topic)} sprawdzonych</small></span></button>`;
-  $("layout").hidden=theory;
+  const part=partOf(state.topic), theory=part==="theory";
+  $("part-tabs").innerHTML=stepsOf(state.topic).map((step,i)=>{
+    const done=stepDone(state.topic,step);
+    const info=step==="theory"?`${intros[state.topic].html.match(/<h4>/g).length} sekcji`:`${sideAttempts(state.topic,step)}/3 sprawdzone`;
+    return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
+      <span class="part-no">${done?"✓":i+1}</span><span><strong><span class="wide-label">${STEP_NAMES[step][0]}</span><span class="narrow-label">${STEP_NAMES[step][1]}</span></strong><small>${info}</small></span></button>`;
+  }).join("");
+  $("compare").hidden=theory;
+  $("compare").setAttribute("aria-pressed",state.compare);
   $("panels").hidden=theory;
   $("bridge").hidden=theory||state.exam||attemptsIn(state.topic)<topicSize(state.topic);
+  const next=nextStep();
+  $("next-step").hidden=theory||!next;
+  $("next-step").innerHTML=next?`<button type="button" class="check" data-go="${next.topic}:${next.part}">Dalej: ${esc(next.label)} <span aria-hidden="true">→</span></button>`:"";
   renderIntro();
   renderScienceLesson();
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
-  document.querySelectorAll("[data-view]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.view===state.view));
   updateProgress();
 }
 
@@ -113,12 +144,12 @@ function renderIntro(){
   box.hidden=!intro||partOf(state.topic)!=="theory";
   if(box.hidden){box.replaceChildren();return;}
   box.innerHTML=`<div class="intro-box"><div class="intro-body">${intro.html}</div>
-    <div class="intro-next"><button type="button" class="check" data-part="tasks">Przejdź do zadań <span aria-hidden="true">→</span></button></div></div>`;
+    <div class="intro-next"><button type="button" class="check" data-go="${state.topic}:cke">Dalej: Zadania CKE <span aria-hidden="true">→</span></button></div></div>`;
 }
 
 function renderScienceLesson(){
-  const lesson=$("science-lesson"), work=state.topic===2;
-  lesson.hidden=state.topic===0||state.exam||partOf(state.topic)==="theory"||(state.topic===1&&attemptsIn(1)===0);
+  const lesson=$("science-lesson"), work=state.topic===1;
+  lesson.hidden=state.topic===2||state.exam||partOf(state.topic)==="theory"||(state.topic===0&&attemptsIn(0)===0);
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
   const p=steps[index], image="own-2";
@@ -175,33 +206,33 @@ function feedbackMarkup(task,answer,coaching){
     if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
-  const carried=state.topic===2&&task.id==="3.3"?carriedWork(task,answer):[];
+  const carried=state.topic===1&&task.id==="2.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
     const n=parseNumber(answer.values[i]);
     const adjusted=(field.scales||[]).some(scale=>near(field,n/scale.factor,field.expected));
-    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 3.2.":!coaching||adjusted?diagnose(field,n):
+    const message=ok?"Wynik jest poprawny.":carried[i]?"Twój wynik zgadza się z bilansem, jeśli użyjesz pracy wpisanej w zadaniu 2.2.":!coaching||adjusted?diagnose(field,n):
       "Sprawdź jeden krok poniżej. Zacznij od tego, którego nie jesteś pewien.";
     return `<li><strong>${esc(field.label)}</strong> · ${esc(message)}</li>`;
   }).join("");
   const previous=carried.filter(Boolean);
   return `<div class="response"><strong>${count}/${matches.length} poprawnych wyników</strong><ul>${list}</ul></div>
-  ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 3.2</strong>
+  ${previous.length?`<aside class="carried"><strong>Sprawdź pracę w zadaniu 2.2</strong>
   <ul>${previous.map(row=>`<li>${esc(row)}</li>`).join("")}</ul>
-  <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 3.2</button></aside>`:""}`;
+  <button type="button" class="quiet" data-action="previous-work">Wróć do zadania 2.2</button></aside>`:""}`;
 }
 
 function carriedWork(task,answer){
-  const workAnswer=state.answers["2-own-1"];
+  const workAnswer=state.answers["1-own-1"];
   if(!workAnswer?.checked)return [];
   const fmt=new Intl.NumberFormat("pl-PL",{maximumFractionDigits:4});
-  const workFields=bundles[2].own.tasks[1].fields;
+  const workFields=bundles[1].own.tasks[1].fields;
   return task.fields.map((field,i)=>{
     const heat=parseNumber(answer.values[i]), work=parseNumber(workAnswer.values[i]);
     if(!Number.isFinite(work)||near(workFields[i],work,workFields[i].expected)||
       !near(field,heat,1200+work)||near(field,heat,field.expected))return null;
     const path=i===0?"AB":"ACB";
-    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w 3.2. Sprawdź pole pod tą drogą.`;
+    return `Na drodze ${path} Twój wynik ${fmt.format(heat)} J jest równy 1200 J + ${fmt.format(work)} J. To prawidłowy bilans dla pracy wpisanej przez Ciebie w 2.2. Sprawdź pole pod tą drogą.`;
   });
 }
 
@@ -274,7 +305,7 @@ function renderPanel(side){
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
         ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
         ${ans.probeOpen||ans.checked?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
-        ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Dalej →</button>':""}
+        ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
       ${coach?probesMarkup(coach,ans):""}
@@ -317,7 +348,8 @@ function sketch(canvas,answer){
 }
 
 function renderPanels(){
-  const sides=state.view==="both"?["cke","own"]:[state.view];
+  const part=partOf(state.topic);
+  const sides=part==="theory"?[]:state.compare?["cke","own"]:[part];
   $("panels").classList.toggle("single",sides.length===1);
   $("panels").innerHTML=sides.map(renderPanel).join("");
   $("panels").querySelectorAll(".sketch canvas").forEach(canvas=>sketch(canvas,answerFor(canvas.closest("[data-side]").dataset.side)));
@@ -333,16 +365,22 @@ $("topics").addEventListener("click",event=>{
   state.topic=Number(btn.dataset.topic);$("bridge").open=false;
   update({focusSelector:`[data-topic="${state.topic}"]`});
 });
-$("layout").addEventListener("click",event=>{
-  const btn=event.target.closest("[data-view]");if(!btn)return;
-  state.view=btn.dataset.view;update();
-});
-document.querySelectorAll("[data-start-lesson]").forEach(link=>{
-  link.addEventListener("click",()=>{state.topic=Number(link.dataset.startLesson);state.exam=false;state.parts[state.topic]="theory";update();});
-});
+$("compare").addEventListener("click",()=>{state.compare=!state.compare;update({focusSelector:"#compare"});});
+function goTo(topic,part,{scroll=true}={}){
+  if(partOf(state.topic)==="theory"&&(topic!==state.topic||part!=="theory"))state.seen[state.topic]=true;
+  state.topic=topic;state.parts[topic]=part;$("bridge").open=false;
+  update({focusSelector:`#part-tabs [data-part="${part}"]`});
+  if(!scroll)return;
+  const target=[$("topic-intro"),$("science-lesson"),$("panels")].find(node=>!node.hidden);
+  const tabs=$("part-tabs").getBoundingClientRect();
+  window.scrollTo({top:target.getBoundingClientRect().top+window.scrollY-tabs.height-12});
+}
 document.querySelector(".workspace").addEventListener("click",event=>{
+  const go=event.target.closest("[data-go]");
+  if(go){const [topic,part]=go.dataset.go.split(":");goTo(Number(topic),part);return;}
   const btn=event.target.closest("[data-part]");if(!btn)return;
-  const stuck=$("part-tabs").getBoundingClientRect().top<=1||btn.closest("#topic-intro");
+  const stuck=$("part-tabs").getBoundingClientRect().top<=1;
+  if(partOf(state.topic)==="theory"&&btn.dataset.part!=="theory")state.seen[state.topic]=true;
   state.parts[state.topic]=btn.dataset.part;update({focusSelector:`#part-tabs [data-part="${btn.dataset.part}"]`});
   if(!stuck)return;
   const target=[$("topic-intro"),$("science-lesson"),$("panels")].find(node=>!node.hidden);
@@ -352,7 +390,7 @@ document.querySelector(".workspace").addEventListener("click",event=>{
 $("science-lesson").addEventListener("click",event=>{
   const button=event.target.closest("[data-phase]");if(!button)return;
   const i=Number(button.dataset.phase);
-  if(state.topic===2)state.workPhase=i;else state.phase=i;
+  if(state.topic===1)state.workPhase=i;else state.phase=i;
   storage.save();renderScienceLesson();
   $("science-lesson").querySelector(`[data-phase="${i}"]`)?.focus({preventScroll:true});
 });
@@ -418,14 +456,14 @@ $("panels").addEventListener("click",event=>{
     input.focus();input.scrollIntoView({block:"nearest"});return;
   }
   if(coach&&btn.dataset.action==="previous-work"){
-    state.tabs["2-own"]=1;
+    state.tabs["1-own"]=1;
     const selector=`${prefix}[data-task="1"]`;
     update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
   }
   if(coach&&btn.dataset.related!==undefined){
     const target=side==="cke"?"own":"cke", i=Number(btn.dataset.related);
     state.tabs[`${state.topic}-${target}`]=i;
-    if(state.view!=="both")state.view=target;
+    if(!state.compare)state.parts[state.topic]=target;
     const selector=`[data-side="${target}"] [data-task="${i}"]`;
     update({focusSelector:selector});document.querySelector(selector)?.scrollIntoView({block:"center"});return;
   }

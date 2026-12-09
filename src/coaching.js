@@ -28,7 +28,7 @@ const meltingCoaching = {
           {18:"Podałeś chwilę zakończenia. Początek topnienia wypada po 2 min. Odejmij czasy."}),
         probe("Ile energii otrzymał lód w czasie topnienia?", "J", 16800, "Poprawnie łączysz czas z energią dostarczaną w każdej minucie.", "Użyj energii dostarczanej w ciągu jednej minuty i czasu samego topnienia.")
       ],
-      link:{index:1,label:"Zadanie fizLOGOS 2.2 – bilans energii"}
+      link:{index:1,label:"Zadanie fizLOGOS 1.2 – bilans energii"}
     },
     {
       plain:"Porównaj czas potrzebny na ogrzanie lodu i wody o tyle samo kelwinów. Oblicz iloraz ciepła właściwego wody i ciepła właściwego lodu.",
@@ -43,7 +43,7 @@ const meltingCoaching = {
         probe("Ile trwało ogrzewanie lodu od 253 K do 273 K?", "min", 2, "Poprawnie odczytujesz pierwszy odcinek.", "Odczytaj czas od początku pomiaru do początku topnienia."),
         probe("Ile trwało ogrzewanie wody od 273 K do około 293 K?", "min", 4, "Poprawnie odczytujesz odcinek ogrzewania wody.", "Czas dla wody licz od chwili zakończenia topnienia.", {22:"To chwila końcowa. Odejmij chwilę, w której skończyło się topnienie."})
       ],
-      link:{index:2,label:"Zadanie fizLOGOS 2.3 – ciepła właściwe"}
+      link:{index:2,label:"Zadanie fizLOGOS 1.3 – ciepła właściwe"}
     },
     {
       plain:"Grzałka działa tak samo, lecz lodu jest o połowę mniej. Wybierz wykres, który poprawnie pokazuje czas ogrzewania i topnienia mniejszej próbki.",
@@ -57,7 +57,7 @@ const meltingCoaching = {
       probes:[
         probe("Jaki ułamek pierwotnego czasu zajmie teraz samo topnienie?", "", .5, "Tak. Połowa masy wymaga połowy energii, a moc jest stała.", "Najpierw porównaj masy w Q = mL. Potem zastanów się, jak przy stałej mocy zależą od siebie czas i energia.")
       ],
-      link:{index:0,label:"Zadanie fizLOGOS 2.1 – czas topnienia"}
+      link:{index:0,label:"Zadanie fizLOGOS 1.1 – czas topnienia"}
     }
   ],
   own:[
@@ -150,7 +150,7 @@ const workCoaching = {
           "Tak. Ciśnienie i objętość rosną tu w tym samym stosunku.",
           "Odczytaj ciśnienia w obu stanach i podziel wartość końcową przez początkową.")
       ],
-      link:{index:0,label:"Zadanie fizLOGOS 3.1 – temperatury"}
+      link:{index:0,label:"Zadanie fizLOGOS 2.1 – temperatury"}
     },
     {
       plain:"Oblicz stosunek temperatury w stanie B do temperatury w stanie A. Dla każdego stanu odczytaj z wykresu ciśnienie i objętość.",
@@ -165,7 +165,7 @@ const workCoaching = {
         probe("Ile razy rośnie objętość od A do B?", "", 2.5, "Tak. Objętość jest jednym z dwóch czynników.", "Odczytaj obie objętości i podziel końcową przez początkową."),
         probe("Ile razy rośnie ciśnienie od A do B?", "", 2.5, "Tak. Teraz połącz oba czynniki.", "Odczytaj oba ciśnienia i podziel końcowe przez początkowe.")
       ],
-      link:{index:0,label:"Zadanie fizLOGOS 3.1 – temperatury"}
+      link:{index:0,label:"Zadanie fizLOGOS 2.1 – temperatury"}
     },
     {
       plain:"Oblicz ciepło pobrane przez gaz. Osobno wyznacz zmianę jego energii wewnętrznej i pracę wykonaną przez gaz.",
@@ -183,7 +183,7 @@ const workCoaching = {
         probe("Jaką pracę wykonał gaz?", "J", 525, "Tak. To pole trapezu pod odcinkiem AB.",
           "Pomnóż średnią dwóch wartości ciśnienia przez przyrost objętości.")
       ],
-      link:{index:2,label:"Zadanie fizLOGOS 3.3 – ciepło"}
+      link:{index:2,label:"Zadanie fizLOGOS 2.3 – ciepło"}
     }
   ],
   own:[
@@ -222,7 +222,7 @@ const workCoaching = {
       skill:"Odróżniam wielkość zależną od stanów końcowych od wielkości zależnej od drogi.",
       hints:[
         "Stany A i B są wspólne. Ustal, co w bilansie musi być takie samo.",
-        "Na wykresie p(V) sprawdź pracę na każdej drodze. Porównaj ją z wynikami z zadania 3.2.",
+        "Na wykresie p(V) sprawdź pracę na każdej drodze. Porównaj ją z wynikami z zadania 2.2.",
         "Do wspólnej ΔU dodaj pracę osobno dla AB i dla ACB. Różnica ciepeł powinna być równa różnicy prac."
       ],
       explain:"Zmiana energii wewnętrznej zależy od stanów A i B. Praca zależy od drogi. Jeśli gaz wykonuje więcej pracy przy tym samym przyroście energii wewnętrznej, musi pobrać więcej ciepła.",
