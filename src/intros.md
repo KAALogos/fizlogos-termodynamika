@@ -1326,3 +1326,889 @@ W którym z dwóch procesów można w idealnym modelu odwrócić przebieg bez po
 Odpowiedź:
 W pierwszym, jeśli gaz przechodzi przez kolejne stany równowagi. Drugi proces jest nieodwracalny.
 :::
+
+## Temat 5
+
+### 1.1 Położenie, tor, droga i przemieszczenie
+
+:::pytanie
+Czy pasażer siedzący w jadącym autobusie jednocześnie spoczywa i porusza się?
+Odpowiedź:
+Tak. Spoczywa względem siedzenia, ale porusza się względem przystanku. Opis ruchu zależy od układu odniesienia.
+:::
+
+Położenie punktu materialnego określają jego współrzędne w wybranym układzie odniesienia. Punkt materialny to model ciała, którego rozmiary i obrót można pominąć w rozpatrywanym zjawisku. Tor jest linią, po której porusza się punkt. Droga s to długość przebytej części toru. Przemieszczenie jest wektorem skierowanym od położenia początkowego do końcowego. Wzdłuż osi x jego składowa wynosi Δx = x_k − x_0. W dwóch wymiarach Δr = [Δx; Δy], a |Δr| = √(Δx² + Δy²). Droga nie może być ujemna i jest nie mniejsza od wartości przemieszczenia. Jednostką jest metr.
+
+:::rysunek mech-1-1-tor
+Układ osi x i y w metrach. Robot przechodzi po łamanej z punktu A(1; 1) do B(5; 1), a potem do C(5; 4); odcinki mają 4 m i 3 m. Przerywana strzałka od A do C to przemieszczenie Δr o wartości 5 m.
+:::
+
+**Przykład rozwiązany**
+
+Robot przemieszcza się po łamanej z rysunku. Droga wynosi 4 m + 3 m = 7 m. Przemieszczenie ma składowe [4; 3] m. Jego wartość wynosi √(4² + 3²) m = 5 m. Kierunek przemieszczenia nie jest kierunkiem żadnego z obu odcinków toru.
+
+:::dlaczego Droga i położenie
+Samo położenie końcowe nie informuje o przebiegu całego ruchu. Różne tory łączące te same punkty mają to samo przemieszczenie, ale mogą mieć różne długości.
+:::
+
+:::pytanie
+Dron przeleciał 6 m na wschód i 8 m na północ. Uzupełnij |Δr| = √(6² + …) m. Porównaj tę wartość z drogą.
+Odpowiedź:
+|Δr| = 10 m, droga = 14 m. Przemieszczenie opisuje skrót między końcami toru.
+:::
+
+:::pytanie
+Dwa roboty kończą ruch w tym samym punkcie, ale rozpoczęły go w różnych miejscach. Czy ich przemieszczenia muszą być jednakowe?
+Odpowiedź:
+Nie. Przemieszczenie zależy także od punktu początkowego.
+:::
+
+### 1.2 Prędkość i przyspieszenie
+
+:::pytanie
+Ruchome schody jadą w dół, a osoba idzie po nich w górę. Czy prędkość osoby względem podłogi jest sumą wartości obu prędkości?
+Odpowiedź:
+Nie. Trzeba uwzględnić przeciwne zwroty obu prędkości.
+:::
+
+Prędkość chwilowa jest wektorem stycznym do toru, gdy jest niezerowa. Średnia prędkość wektorowa to Δr/Δt, natomiast średnia szybkość to s/Δt. Jednostka obu wielkości to m/s. W ruchu prostoliniowym składowa v_x jest dodatnia dla ruchu zgodnego z osią x i ujemna dla ruchu przeciwnego; szybkość to |v_x|. Przyspieszenie średnie a_śr = Δv/Δt określa zmianę wektora prędkości na jednostkę czasu; jednostką jest m/s². Przy stałym przyspieszeniu jest ono równe przyspieszeniu chwilowemu. Przyspieszenie może zmieniać wartość lub kierunek prędkości.
+
+**Przykład rozwiązany**
+
+Taśma przesuwa się względem hali z prędkością 0,7 m/s w prawo. Robot porusza się względem taśmy z prędkością 1,1 m/s w lewo. Przyjmując oś w prawo, otrzymujemy v_x = 0,7 − 1,1 = −0,4 m/s. Robot względem hali jedzie w lewo z szybkością 0,4 m/s.
+
+:::dlaczego Znak przyspieszenia
+Ujemne a_x nie zawsze oznacza hamowanie. Gdy v_x i a_x są ujemne, wartość prędkości rośnie. O hamowaniu decydują przeciwne zwroty prędkości i przyspieszenia w ruchu po prostej.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Wózek poruszający się w lewo przyspiesza jednostajnie: v_x zmienia się z −2 m/s do −5 m/s w ciągu 1,5 s.
+
+:::pytanie
+Uzupełnij a_x = (−5 − (…))/1,5 m/s². Czy wózek zwalnia?
+Odpowiedź:
+a_x = −2 m/s². Wózek nie zwalnia, ponieważ jego szybkość rośnie.
+:::
+
+:::pytanie
+Czy dwa ciała o tej samej szybkości mogą mieć różne prędkości?
+Odpowiedź:
+Tak. Mogą poruszać się w różnych kierunkach lub zwrotach.
+:::
+
+### 1.3 Ruch jednostajny i jednostajnie zmienny
+
+:::pytanie
+Czy ciało poruszające się ze stałym przyspieszeniem pokonuje w kolejnych równych odstępach czasu jednakowe drogi?
+Odpowiedź:
+Nie, jeśli przyspieszenie zmienia szybkość. Jednakowe odcinki w równych czasach charakteryzują ruch jednostajny.
+:::
+
+W ruchu prostoliniowym jednostajnym v_x jest stałe, a a_x = 0. Przyjmujemy t = 0 w chwili początkowej. W ruchu prostoliniowym o stałym przyspieszeniu:
+
+v_x = v_0x + a_x·t
+
+x = x_0 + v_0x·t + a_x·t²/2
+
+v_x² − v_0x² = 2a_x·(x − x_0)
+
+W ostatnim równaniu występują kwadraty składowych prędkości; nie określa ono samo zwrotu ruchu. Droga jest równa |x − x_0| tylko wtedy, gdy ciało nie zmienia zwrotu w badanym przedziale. W ruchu jednostajnym x = x_0 + v_x·t.
+
+**Przykład rozwiązany**
+
+Na odcinku testowym pojazd hamuje od 11 m/s do 5 m/s na dystansie 24 m. Przyspieszenie jest stałe, a ruch zgodny z osią x. Zależność bez czasu pozwala obliczyć a_x = (5² − 11²)/(2·24) m/s² = −2 m/s². Oznacza to zmniejszanie szybkości o 2 m/s w każdej sekundzie.
+
+**Analiza błędu**
+
+Ktoś obliczył (5 − 11)/24 i uznał wynik za przyspieszenie. Jednostką otrzymanego ilorazu jest 1/s, a nie m/s²: podzielono zmianę prędkości przez drogę zamiast przez czas.
+
+:::pytanie
+Na kolejnym odcinku pojazd rusza z szybkością 3 m/s, a a_x = 1 m/s². Po przebyciu 8 m uzupełnij v_x² = 3² + 2·1·… . Jaka jest jego szybkość?
+Odpowiedź:
+v_x = 5 m/s. Dodatni zwrot wynika z opisu ruchu.
+:::
+
+:::pytanie
+W ruchu jednostajnym prędkość jest skierowana w lewo. Co można powiedzieć o przyspieszeniu?
+Odpowiedź:
+W ruchu jednostajnym prostoliniowym przyspieszenie jest zerowe niezależnie od zwrotu prędkości.
+:::
+
+### 1.4 Wykresy położenia, prędkości i przyspieszenia
+
+:::pytanie
+Czy pozioma linia na wykresie x(t) oznacza to samo co pozioma linia na wykresie v_x(t)?
+Odpowiedź:
+Nie. Pierwsza oznacza stałe położenie, druga stałą składową prędkości, która może być różna od zera.
+:::
+
+Nachylenie wykresu x(t) określa składową prędkości: dla prostej jest to Δx/Δt, dla krzywej – nachylenie stycznej. Nachylenie wykresu v_x(t) określa a_x. Pole algebraiczne między wykresem v_x(t) a osią czasu jest przemieszczeniem Δx; pola geometryczne obu znaków sumowane bez znaku dają drogę. Pole algebraiczne pod a_x(t) daje zmianę v_x. Wysokość wykresu i jego nachylenie to różne wielkości.
+
+| Wykres | Nachylenie | Pole algebraiczne |
+| --- | --- | --- |
+| x(t) | v_x | brak używanej tu interpretacji kinematycznej |
+| v_x(t) | a_x | Δx |
+| a_x(t) | tempo zmiany przyspieszenia | Δv_x |
+
+:::rysunek mech-1-4-przyspieszenie
+Dwa wykresy o wspólnej osi czasu od 0 do 6 s. Górny: a_x = 2 m/s² od 0 do 2 s i a_x = −1 m/s² od 2 do 6 s; zacienione pola oznaczają zmiany prędkości +4 m/s i −4 m/s. Dolny: v_x rośnie od 3 m/s do 7 m/s w chwili 2 s, a potem maleje do 3 m/s w chwili 6 s.
+:::
+
+**Przykład rozwiązany**
+
+Pojazd startuje z v_0x = 3 m/s i ma przyspieszenie jak na rysunku. W pierwszym przedziale Δv_x = 2·2 = 4 m/s, więc v_x = 7 m/s. W drugim Δv_x = −1·4 = −4 m/s. Końcowa składowa wynosi 3 m/s. Oba pola pod a_x(t) mają tę samą wartość bezwzględną, ale przeciwne znaki.
+
+:::dlaczego Wykres a tor
+Krzywa x(t) nie jest obrazem toru. Oś pozioma tego wykresu przedstawia czas, nie drugi wymiar przestrzeni.
+:::
+
+:::pytanie
+Jeśli zamiast −1 m/s² w drugim przedziale przyspieszenie wynosi −0,5 m/s², jaka będzie końcowa składowa prędkości?
+Odpowiedź:
+7 − 0,5·4 = 5 m/s.
+:::
+
+:::pytanie
+Na wykresie v_x(t) linia rośnie, lecz cały czas leży poniżej osi czasu. Czy szybkość rośnie?
+Odpowiedź:
+Nie. Składowa v_x rośnie w stronę zera, więc jej wartość bezwzględna maleje.
+:::
+
+### 1.5 Ruch w jednorodnym polu grawitacyjnym
+
+:::pytanie
+Dwa przedmioty bez oporu powietrza mijają się: jeden wznosi się, drugi opada. Czy ich przyspieszenia mają przeciwne zwroty?
+Odpowiedź:
+Nie. Przyspieszenia obu są skierowane pionowo w dół.
+:::
+
+W pobliżu powierzchni Ziemi, w jednorodnym polu i bez oporów, przyjmujemy g = 9,81 m/s². Oś y kierujemy w górę, a y = 0 wybieramy na poziomie odniesienia. W spadku swobodnym oraz w rzucie pionowym:
+
+v_y = v_0y − g·t
+
+y = y_0 + v_0y·t − g·t²/2
+
+a_y = −g
+
+Przy rzucie w górę v_0y > 0, w dół v_0y < 0, a przy puszczeniu ciała v_0y = 0. Wartość g jest dodatnia, znak minus wynika z wyboru osi. Równania obowiązują tylko w czasie swobodnego ruchu, nie podczas kontaktu z podłożem.
+
+**Przykład rozwiązany**
+
+Piłka porusza się pionowo w dół, gdy jej szybkość wynosi 2,5 m/s. Rozpatrzmy następną ćwierć sekundy, bez kontaktu z podłożem. Współrzędna przyspieszenia to −9,81 m/s². Zmiana składowej prędkości: Δv_y = −9,81·0,25 = −2,4525 m/s. Końcowa szybkość wynosi |−2,5 − 2,4525| ≈ 4,95 m/s.
+
+:::dlaczego Prędkość a siła grawitacji
+Siła grawitacji działa przez cały czas lotu, także w punkcie, w którym ciało chwilowo się zatrzymuje. Chwilowe v_y = 0 nie oznacza a_y = 0.
+:::
+
+:::pytanie
+Piłka wznosi się w pewnej chwili z szybkością 6 m/s. Jak zmieni się składowa jej prędkości w ciągu następnych 0,2 s?
+Odpowiedź:
+Δv_y = −1,962 m/s; prędkość nadal jest skierowana w górę, a jej wartość wynosi 4,038 m/s.
+:::
+
+:::pytanie
+W najwyższym punkcie toru piłki zdjęcie nie pokazuje rozmycia ruchu. Czy na tej podstawie można wywnioskować, że piłka pozostanie na tej wysokości?
+Odpowiedź:
+Nie. Ma chwilowo zerową prędkość, lecz niezerowe przyspieszenie.
+:::
+
+### 1.6 Rzut poziomy jako ruch dwuwymiarowy
+
+:::pytanie
+Piłka leci poziomo nad stołem. Czy działanie grawitacji wymaga istnienia siły skierowanej poziomo, żeby piłka nadal poruszała się w bok?
+Odpowiedź:
+Nie. Bez siły w poziomie składowa pozioma prędkości pozostaje stała.
+:::
+
+W rzucie poziomym ruch poziomy i pionowy odbywają się równocześnie. W modelu bez oporów, przy osiach x w prawo i y w górę:
+
+x = x_0 + v_0x·t; v_x = v_0x; a_x = 0
+
+y = y_0 − g·t²/2; v_y = −g·t; a_y = −g
+
+Wektory położenia, prędkości i przyspieszenia mają po dwie składowe. Prędkość jest styczna do parabolicznego toru, a przyspieszenie pionowe. Eliminując t, dla v_0x ≠ 0 otrzymujemy y = y_0 − g·(x − x_0)²/(2v_0x²). Oba ruchy opisuje ten sam czas. Przy danych warunkach początkowych g jest niezależne od ruchu w poziomie.
+
+:::rysunek mech-1-6-rzut
+Tor rzutu poziomego z wysokości 4 m z prędkością początkową 5 m/s: parabola do punktu uderzenia x ≈ 4,52 m. W punkcie P(2; 3,22) prędkość jest styczna do toru, a przyspieszenie skierowane pionowo w dół, a_y = −g.
+:::
+
+**Przykład rozwiązany**
+
+Dla toru z rysunku obliczamy obniżenie po przebyciu 2 m w poziomie, eliminując czas z równań współrzędnych: Δy = −9,81·2²/(2·5²) m = −0,7848 m. Wysokość wynosi 3,2152 m. Znak ujemny zmiany wysokości oznacza opadanie.
+
+:::dlaczego Niezależność składowych
+Grawitacja nie zmienia v_x w tym modelu, lecz zmienia v_y. Rzut poziomy nie jest ruchem po linii prostej, mimo że składowa pozioma prędkości się nie zmienia.
+:::
+
+:::pytanie
+Dla tego samego startu porównaj obniżenie w punkcie x = 1 m i x = 2 m. Użyj zależności Δy = −g·x²/(2v_0x²).
+Odpowiedź:
+Obniżenia wynoszą odpowiednio 0,1962 m i 0,7848 m, czyli drugie jest cztery razy większe.
+:::
+
+:::pytanie
+Kamera filmuje rzut poziomy. Z kolejnych klatek w równych odstępach czasu wynika, że odległości poziome między położeniami są jednakowe, a pionowe rosną. Czy taki obraz jest zgodny z modelem bez oporów?
+Odpowiedź:
+Tak. Stałe przyrosty x wynikają ze stałej składowej poziomej prędkości, a rosnące przyrosty w dół – z pionowego przyspieszenia.
+:::
+
+## Temat 6
+
+### 2.1 Zasady dynamiki i układ odniesienia
+
+:::pytanie
+Pasażer w autobusie bez podtrzymania przechyla się do przodu, gdy autobus hamuje. Czy musi działać na niego rzeczywista siła popychająca go do przodu?
+Odpowiedź:
+Nie. Pasażer zachowuje dotychczasową prędkość, dopóki siły nie zmienią jego ruchu.
+:::
+
+W układzie inercjalnym obowiązują zasady dynamiki Newtona. Jeżeli suma wektorowa sił zewnętrznych działających na ciało jest zerowa, ciało spoczywa lub porusza się ruchem jednostajnym prostoliniowym (I zasada). Jeżeli wypadkowa F_W nie jest zerowa, dla stałej masy m:
+
+F_W = m·a
+
+Jest to równanie wektorowe. Wypadkowa to suma sił działających na jedno ciało, a przyspieszenie ma jej kierunek i zwrot. Jednostka siły: 1 N = 1 kg·m/s².
+
+III zasada: siły wzajemnego oddziaływania dwóch ciał mają równe wartości i przeciwne zwroty, ale działają na różne ciała. Nie równoważą się na diagramie jednego ciała. Układ poruszający się ze stałą prędkością względem układu inercjalnego także jest inercjalny. Układ hamującego autobusu nim nie jest.
+
+:::rysunek mech-2-1-sily
+Wózek widziany z góry. Z jego środka wychodzą siła F_1 = 6 N w prawo i siła F_2 = 8 N w górę rysunku. Przekątna równoległoboku zbudowanego na tych siłach to wypadkowa F_W = 10 N.
+:::
+
+**Przykład rozwiązany**
+
+Na wózek o masie 2,5 kg działają poziome siły jak na rysunku: 6 N w prawo i 8 N w górę rysunku. Wypadkowa ma składowe [6; 8] N i wartość √(6² + 8²) = 10 N. Składowe przyspieszenia to [2,4; 3,2] m/s², jego wartość to 4 m/s².
+
+:::dlaczego Diagram sił
+Na diagramie umieszcza się tylko siły działające na wybrane ciało. Siła wywierana przez wózek na inne ciało należy do diagramu tamtego ciała.
+:::
+
+:::pytanie
+Jeśli do wózka dołożono 2,5 kg, a poziome siły pozostały takie same, jak zmieni się wartość przyspieszenia?
+Odpowiedź:
+Zmniejszy się do 2 m/s², ponieważ masa wzrosła dwukrotnie.
+:::
+
+:::pytanie
+Czy zerowa wypadkowa sił oznacza, że na ciało nie działają żadne siły?
+Odpowiedź:
+Nie. Siły mogą się równoważyć.
+:::
+
+### 2.2 Siła grawitacji, nacisk i równia pochyła
+
+:::pytanie
+Dlaczego człowiek stojący na podłodze nie spada, mimo że działa na niego siła grawitacji?
+Odpowiedź:
+Podłoga działa na niego siłą reakcji, która w spoczynku na poziomej podłodze równoważy siłę grawitacji.
+:::
+
+W jednorodnym polu grawitacyjnym F_g = m·g co do wartości; jej zwrot jest pionowo w dół. Siła reakcji podłoża F_r jest prostopadła do powierzchni. Nacisk jest siłą wywieraną przez ciało na podłoże, a reakcja działa na ciało. Ich wartości są równe na mocy III zasady dynamiki. Nie są to dwie siły działające na ciało.
+
+Na równi nachylonej do poziomu pod kątem α wybieramy oś x w dół równi, oś y prostopadle od równi. Składowe siły grawitacji: F_gx = mg·sin α, F_gy = −mg·cos α. Wypadkowa składowych sił wynika z m·a_x i m·a_y; składowe nie są dodatkowymi siłami. Jeżeli ciało pozostaje w kontakcie z prostą równią i nie ma innych sił normalnych, a_y = 0 oraz F_r = mg·cos α.
+
+:::rysunek mech-2-2-rownia
+Równia o kącie α, dla której sin α = 0,6. Na ciało działa siła grawitacji F_g pionowo w dół, rozłożona przerywanymi strzałkami na składową F_gx wzdłuż równi w dół i F_gy prostopadłą do równi. Reakcja F_r jest prostopadła do równi, skierowana od niej. Osie x wzdłuż równi w dół i y prostopadle od równi.
+:::
+
+**Przykład rozwiązany**
+
+Sanki bez tarcia zsuwają się po równi o kącie α = 30°. Nie działają na nie inne siły poza grawitacją i reakcją. Wzdłuż równi m·a_x = mg·sin α. Masa skraca się: a_x = 9,81·0,5 = 4,905 m/s². W kierunku prostopadłym przyspieszenie jest zerowe.
+
+:::dlaczego Składowe grawitacji
+Kąt między pionowym wektorem F_g a kierunkiem prostopadłym do równi, skierowanym do podłoża, wynosi α. Dlatego wartość składowej prostopadłej zawiera cos α, a równoległej sin α.
+:::
+
+:::pytanie
+Dla gładkiej równi z rysunku oblicz a_x, korzystając z sin α = 3/5.
+Odpowiedź:
+a_x = 9,81·3/5 = 5,886 m/s². Siła reakcji nie przyspiesza ciała wzdłuż równi.
+:::
+
+:::pytanie
+Czy po zmianie masy sanek na tej samej gładkiej równi zmieni się ich przyspieszenie?
+Odpowiedź:
+Nie, jeśli zachowane są założenia modelu. Zmiana masy zmienia siłę grawitacji w tym samym stosunku.
+:::
+
+### 2.3 Tarcie statyczne i kinetyczne
+
+:::pytanie
+Czy tarcie statyczne między książką a poziomym stołem jest zawsze niezerowe?
+Odpowiedź:
+Nie. Gdy żadna siła nie próbuje przesunąć książki względem stołu, tarcie statyczne może wynosić zero.
+:::
+
+Tarcie statyczne przeciwdziała względnemu przesuwaniu się stykających powierzchni. Przyjmuje wartość potrzebną do utrzymania braku poślizgu, aż do granicy modelu:
+
+0 ≤ F_ts ≤ μ_s·F_r
+
+Tarcie kinetyczne działa przy poślizgu, przeciwnie do względnej prędkości powierzchni. W prostym modelu suchego tarcia F_tk = μ_k·F_r. Współczynniki μ_s i μ_k są bezwymiarowe; zwykle μ_k ≤ μ_s. Opór ośrodka jest innym oddziaływaniem i zależy m.in. od prędkości względnej oraz kształtu ciała.
+
+**Przykład rozwiązany**
+
+Pudełko na poziomym stole ma F_r = 20 N, μ_s = 0,4 i μ_k = 0,25. Graniczne tarcie statyczne wynosi 0,4·20 = 8 N. Przy poziomej sile ciągnącej 6 N pudełko pozostaje w spoczynku i F_ts = 6 N. Gdy siła wzrasta do 10 N, następuje poślizg, a w tym modelu F_tk = 0,25·20 = 5 N. Wypadkowa w poziomie ma wartość 5 N w stronę ciągnięcia.
+
+:::dlaczego Granica tarcia
+Równość F_ts = μ_s·F_r dotyczy granicy poślizgu, a nie każdego stanu spoczynku. Tarcie może przyjmować mniejsze wartości, zależnie od pozostałych sił.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Na innym poziomym stole F_r = 40 N, μ_s = 0,3. Siła pozioma wynosi 9 N.
+
+:::pytanie
+Uzupełnij F_ts,max = 0,3·… N. Czy ciało zacznie się przesuwać? Jaka jest wartość tarcia?
+Odpowiedź:
+Granica wynosi 12 N. Nie dojdzie do poślizgu; tarcie statyczne wynosi 9 N.
+:::
+
+:::pytanie
+Dlaczego przyspieszające auto może korzystać z tarcia statycznego, chociaż się porusza?
+Odpowiedź:
+Przy toczeniu bez poślizgu powierzchnie opony i jezdni chwilowo nie przesuwają się względem siebie w punkcie styku. Tarcie statyczne nie oznacza spoczynku całego ciała.
+:::
+
+### 2.4 Pęd i działanie siły w czasie
+
+:::pytanie
+Czy lekka i ciężka piłka poruszające się z taką samą prędkością jednakowo trudno zmienić w ruchu w tym samym czasie?
+Odpowiedź:
+Nie. Większa masa przy tej samej zmianie prędkości oznacza większą zmianę pędu, a więc potrzebną większą średnią siłę wypadkową.
+:::
+
+Pęd p = m·v jest wektorem o jednostce kg·m/s. W układzie inercjalnym średnia siła wypadkowa w czasie Δt spełnia F_W,śr = Δp/Δt; dla stałej siły zapis można uprościć do F_W = Δp/Δt. Przy stałej masie Δp = m·Δv, więc F_W,śr = m·a_śr. Popęd siły wypadkowej jest równy zmianie pędu. Pole algebraiczne pod wykresem F_Wx(t) odpowiada popędowi wzdłuż osi x.
+
+:::rysunek mech-2-4-sila
+Wykres F_Wx od t: 6 N od 0 do 2 s i −2 N od 2 do 5 s. Prostokąt nad osią czasu oznacza popęd dodatni, prostokąt pod osią – popęd ujemny.
+:::
+
+**Przykład rozwiązany**
+
+Wózek o początkowym p_x = −3 kg·m/s podlega siłom z wykresu. Popęd pierwszego etapu wynosi 6·2 = 12 N·s, drugiego −2·3 = −6 N·s. Zmiana pędu w całym przedziale to 6 kg·m/s, a p_x na końcu wynosi −3 + 6 = 3 kg·m/s. Popęd jest zmianą pędu, nie pędem końcowym.
+
+:::dlaczego Wykres siły i wykres pędu
+Na wykresie siły względem czasu pole informuje o zmianie pędu. Na wykresie pędu względem czasu informacja o sile jest zawarta w nachyleniu. Nie można stosować tych interpretacji zamiennie.
+:::
+
+:::pytanie
+Dla drugiego etapu z rysunku zmieniono siłę na −4 N, zachowując czas 3 s. Jaki będzie p_x na końcu obu etapów?
+Odpowiedź:
+p_x = −3 + 12 − 12 = −3 kg·m/s. Popęd całkowity jest równy zeru.
+:::
+
+:::pytanie
+Wózek porusza się jednostajnie po prostej. Jak zmienia się jego pęd, jeżeli masa jest stała?
+Odpowiedź:
+Nie zmienia się. Wypadkowa sił jest zerowa.
+:::
+
+## Temat 7
+
+### 3.1 Kinematyka ruchu po okręgu
+
+:::pytanie
+Czy prędkość w ruchu po okręgu jest stałym wektorem, jeśli szybkość jest stała?
+Odpowiedź:
+Nie. Zmienia się kierunek wektora prędkości.
+:::
+
+Punkt porusza się po okręgu o promieniu r. Kąt obrotu φ wyrażamy w radianach; pełny obrót odpowiada 2π rad. Długość łuku s = r·|Δφ|. Dla ruchu jednostajnego po okręgu okres T to czas pełnego obrotu, częstotliwość f = 1/T ma jednostkę Hz, a wartość prędkości kątowej ω = 2π/T = 2πf ma jednostkę rad/s. Szybkość liniowa v = ωr. Prędkość liniowa jest styczna do okręgu, promień jest do niej prostopadły.
+
+:::rysunek mech-3-1-okrag
+Okrąg o środku O i promieniu 0,6 m. Ciało przechodzi po łuku z punktu A na osi x do punktu B na osi y, przeciwnie do ruchu wskazówek zegara, zakreślając kąt φ = π/2. Prędkość w A jest skierowana w górę, w B – w lewo; obie są styczne do okręgu.
+:::
+
+**Przykład rozwiązany**
+
+Czujnik porusza się po okręgu z okresem 3 s i promieniem 0,6 m. W czasie 0,75 s wykonuje 1/4 obrotu, czyli Δφ = π/2 rad. Przebywa łuk s = 0,6·π/2 = 0,3π m ≈ 0,942 m. Częstotliwość f = 1/3 Hz ≈ 0,333 Hz.
+
+:::dlaczego Radian
+W radianach kąt jest ilorazem długości łuku i promienia. Wzór s = r·|Δφ| nie działa po wstawieniu liczby stopni zamiast radianów.
+:::
+
+:::pytanie
+Czujnik z rysunku wykonuje obrót o π/3 rad. Uzupełnij s = 0,6·… m i oblicz długość łuku.
+Odpowiedź:
+s = 0,2π m ≈ 0,628 m.
+:::
+
+:::pytanie
+Czy droga po półokręgu jest równa odległości między jego końcami?
+Odpowiedź:
+Nie. Droga to długość łuku, a przemieszczenie ma wartość równą średnicy.
+:::
+
+### 3.2 Przyspieszenie dośrodkowe i styczne
+
+:::pytanie
+Czy pojazd jadący po łuku ze stałą szybkością ma przyspieszenie?
+Odpowiedź:
+Tak. Przyspieszenie opisuje również zmianę kierunku prędkości.
+:::
+
+Przyspieszenie dośrodkowe a_r jest skierowane ku środkowi okręgu i ma wartość a_r = v²/r = ω²r. W ruchu niejednostajnym po okręgu zmienia się również szybkość. Składowa styczna a_s jest skierowana zgodnie z prędkością przy wzroście szybkości, przeciwnie przy jej spadku. Przy stałym promieniu a_s (ze znakiem wzdłuż przyjętego dodatniego zwrotu obrotu) = r·ε, gdzie ε = Δω/Δt dla stałego przyspieszenia kątowego. Składowe są prostopadłe, więc a = √(a_r² + a_s²). Wartość a_r pozostaje nieujemna.
+
+**Przykład rozwiązany**
+
+W pewnej chwili pojazd jedzie po zakręcie o promieniu 25 m z szybkością 10 m/s. Jego szybkość chwilowo maleje w tempie 3 m/s². a_r = 10²/25 = 4 m/s², a wartość a_s = 3 m/s². Wartość całkowitego przyspieszenia wynosi √(4² + 3²) = 5 m/s². W odróżnieniu od składowej dośrodkowej składowa styczna jest skierowana wstecz wzdłuż toru.
+
+:::rysunek mech-3-2-hamowanie
+Fragment okręgu o promieniu 25 m, punkt P z prędkością skierowaną w górę. Obok wektory przyspieszenia w P: dośrodkowe a_r = 4 m/s² do środka O, styczne a_s = 3 m/s² przeciwnie do prędkości i ich suma a = 5 m/s².
+:::
+
+:::dlaczego Dwie składowe
+Składowa dośrodkowa zmienia kierunek wektora prędkości. Składowa styczna zmienia szybkość. Gdy szybkość chwilowo się nie zmienia, całe przyspieszenie jest dośrodkowe.
+:::
+
+:::pytanie
+Inny pojazd ma na tym samym zakręcie szybkość 5 m/s. Ile wynosi a_r?
+Odpowiedź:
+5²/25 = 1 m/s². Dwukrotnie mniejsza szybkość daje czterokrotnie mniejsze przyspieszenie dośrodkowe.
+:::
+
+:::pytanie
+Czy w ruchu po okręgu o niezerowej szybkości przyspieszenie całkowite może być wyłącznie styczne?
+Odpowiedź:
+Nie. Niezerowa szybkość na okręgu wymaga niezerowego przyspieszenia dośrodkowego.
+:::
+
+### 3.3 Obrót bryły sztywnej wokół nieruchomej osi
+
+:::pytanie
+Dwie naklejki na sztywnej tarczy znajdują się w różnych odległościach od osi. Czy przy obrocie tarczy o pół obrotu każda z nich zakreśla taki sam kąt?
+Odpowiedź:
+Tak. Zmiana kąta jest wspólna dla bryły, ale łuki mają różne długości.
+:::
+
+Bryła sztywna zachowuje wzajemne odległości swoich punktów. W obrocie wokół nieruchomej osi używamy wspólnego kąta φ, składowej prędkości kątowej ω i przyspieszenia kątowego ε (dodatni zwrot obrotu wybieramy z góry). Przy stałym ε:
+
+ω = ω_0 + ε·t
+
+φ = φ_0 + ω_0·t + ε·t²/2
+
+ω² − ω_0² = 2ε·(φ − φ_0)
+
+Jednostka ε: rad/s². Punkty oddalone od osi o r poruszają się po okręgach; ich szybkość wynosi |ω|r, a_r = ω²r, wartość przyspieszenia stycznego to |ε|r. Punkt na osi pozostaje nieruchomy. Pole algebraiczne pod wykresem ω(t) to zmiana kąta, a nachylenie to ε.
+
+**Przykład rozwiązany**
+
+Tarcza hamuje jednostajnie z ω_0 = 5 rad/s do ω = 1 rad/s w czasie obrotu o 6 rad. Z równania bez czasu ε = (1² − 5²)/(2·6) = −2 rad/s². W czasie hamowania nie zmienia się zwrot obrotu.
+
+:::dlaczego Kąt a łuk
+Kąt jest wielkością wspólną dla punktów bryły obracającej się wokół osi. Przebyta droga i przyspieszenie liniowe zależą dodatkowo od odległości od osi.
+:::
+
+:::pytanie
+Przy ε = −2 rad/s² i r = 0,4 m oblicz składową styczną przyspieszenia względem dodatniego zwrotu obrotu.
+Odpowiedź:
+a_s = −0,8 m/s². Znak oznacza przeciwny zwrot do przyjętego dodatniego zwrotu obrotu.
+:::
+
+:::pytanie
+Czy obrót o 2π rad zawsze oznacza, że punkt tarczy przebył drogę 2π m?
+Odpowiedź:
+Nie. Droga przy jednym pełnym obrocie bez zmiany zwrotu wynosi 2πr.
+:::
+
+### 3.4 Siła dośrodkowa w ruchu jednostajnym
+
+:::pytanie
+Czy na pojazd pokonujący płaski zakręt działa dodatkowa siła o nazwie „siła dośrodkowa”, niezależna od tarcia?
+Odpowiedź:
+Nie. Siła dośrodkowa to nazwa wypadkowej radialnej rzeczywistych sił.
+:::
+
+W ruchu jednostajnym po okręgu wypadkowa wszystkich sił jest skierowana do środka i F_W = mv²/r co do wartości. W niejednostajnym ruchu po okręgu tylko składowa radialna wypadkowej spełnia F_Wr = mv²/r (oś radialna skierowana do środka). Składowa styczna F_Ws = m·a_s zmienia szybkość. Nie dorysowujemy siły dośrodkowej obok sił, które ją tworzą.
+
+**Przykład rozwiązany**
+
+Samochód na płaskiej drodze jedzie po zakręcie. Przy braku poślizgu pozioma siła tarcia statycznego jest jedyną siłą radialną. Masa auta wynosi 1000 kg, promień toru 50 m, szybkość 10 m/s. Potrzebna siła tarcia wynosi 1000·10²/50 = 2000 N. Jeżeli dostępna graniczna siła tarcia wynosi 3000 N, samochód może pokonać zakręt bez poślizgu w tych warunkach.
+
+:::dlaczego Siła a ruch
+Kierunek wypadkowej nie musi pokrywać się z kierunkiem prędkości. Na zakręcie siła skierowana do środka zmienia kierunek ruchu, nawet bez zmiany szybkości.
+:::
+
+:::pytanie
+Przy tej samej szybkości i masie promień zakrętu zmalał do 25 m. Czy dostępna siła 3000 N wystarczy?
+Odpowiedź:
+Nie. Potrzebna siła wynosi 4000 N.
+:::
+
+:::pytanie
+Co stanie się z torem ciała poruszającego się po okręgu, jeśli nagle przestanie działać siła dośrodkowa, a inne siły się równoważą?
+Odpowiedź:
+Ciało zacznie poruszać się po stycznej w chwili ustania siły, zgodnie z I zasadą dynamiki.
+:::
+
+### 3.5 Ruch po okręgu w płaszczyźnie pionowej
+
+:::pytanie
+Czy w ruchu kulki na napiętej nici w pionie nić zawsze ciągnie w stronę najwyższego punktu toru?
+Odpowiedź:
+Nie. Napięcie nici jest skierowane do punktu zawieszenia, niezależnie od położenia kulki.
+:::
+
+Gdy punkt materialny porusza się po pionowym okręgu na lekkiej, napiętej, nierozciągliwej nici o długości l, działają na niego siła grawitacji i napięcie F_n. Dla kąta θ liczonego od pionu w dół do nici, składowa siły grawitacji ku środkowi ma znak przeciwny do cos θ. Wzdłuż promienia:
+
+F_n − mg·cos θ = mv²/l
+
+Wzdłuż stycznej (dodatni zwrot odpowiada rosnącemu θ): F_Ws = −mg·sin θ. Napięcie może zmieniać kierunek ruchu, lecz nie wykonuje pracy, ponieważ jest prostopadłe do prędkości. Gdy nić pozostaje napięta i pomijamy opory, E_k + E_p jest stała; E_k = mv²/2, E_p = mgh. Wyższe położenie wiąże się z mniejszą szybkością. Nić nie może pchać ciała: ujemny wynik F_n oznacza, że założenie o napiętej nici nie jest spełnione.
+
+:::rysunek mech-3-5-bok
+Okrąg pionowy o promieniu 0,5 m i środku S. Kulka P na poziomie środka, nić SP pozioma. Na kulkę działają siła napięcia nici F_n = 1,6 N do środka i siła grawitacji F_g = 1,962 N w dół; prędkość skierowana w górę.
+:::
+
+**Przykład rozwiązany**
+
+W położeniu bocznym z rysunku F_g jest styczna do toru, więc całą składową radialną zapewnia nić: F_n = 0,2·2²/0,5 = 1,6 N. Siła grawitacji ma wartość 0,2·9,81 = 1,962 N i przy ruchu ku górze zmniejsza szybkość. Wypadkowa nie jest tu wyłącznie radialna.
+
+:::dlaczego Energia mechaniczna
+Siła prostopadła do chwilowego przemieszczenia nie wykonuje pracy. Przy braku innych niekonserwatywnych oddziaływań energia kinetyczna może zmieniać się kosztem energii potencjalnej, ale ich suma pozostaje stała.
+:::
+
+:::pytanie
+W położeniu bocznym inna kulka o masie 0,3 kg porusza się z szybkością 3 m/s po okręgu o promieniu 0,9 m. Jaka jest wartość składowej radialnej wypadkowej?
+Odpowiedź:
+0,3·3²/0,9 = 3 N.
+:::
+
+:::pytanie
+Czy kulka na nici może utrzymać ruch po okręgu, jeśli w którymś miejscu równanie wymagałoby ujemnej wartości napięcia?
+Odpowiedź:
+Nie. Nić nie może działać siłą od środka; staje się luźna i model ruchu po okręgu przestaje obowiązywać.
+:::
+
+### 3.6 Wahadło stożkowe
+
+:::pytanie
+Kulka na nici obiega punkt leżący poniżej miejsca zawieszenia po poziomym okręgu. Dlaczego nie opada, mimo że działa na nią siła grawitacji?
+Odpowiedź:
+Pionowa składowa napięcia nici równoważy siłę grawitacji.
+:::
+
+W wahadle stożkowym nić o długości l tworzy stały kąt θ z pionem. Promień poziomego okręgu r = l·sin θ, a wysokość punktu zawieszenia nad płaszczyzną okręgu wynosi l·cos θ. Dla ruchu jednostajnego po okręgu (θ > 0):
+
+F_n·cos θ = mg
+
+F_n·sin θ = mv²/r
+
+Pierwsze równanie opisuje równowagę w pionie, drugie przyspieszenie w poziomie. Dzieląc równania, uzyskujemy tan θ = v²/(rg). Wartość częstotliwości jest związana z szybkością przez v = 2πrf. Założenia: stały kąt i wysokość, brak oporów, lekka i napięta nić.
+
+:::rysunek mech-3-6-stozek
+Wahadło stożkowe w przekroju. Nić PK o długości 1 m tworzy z pionem kąt θ; kulka K krąży po poziomym okręgu o środku O i promieniu 0,6 m. Na kulkę działają siła grawitacji F_g w dół i siła napięcia F_n wzdłuż nici, rozłożona na składową pionową i poziomą skierowaną do O.
+:::
+
+**Przykład rozwiązany**
+
+Kulka w wahadle z rysunku ma masę 0,4 kg. Z równowagi pionowej F_n = mg/cos θ = 0,4·9,81/0,8 = 4,905 N. Składowa pozioma tej siły ma wartość 4,905·0,6 = 2,943 N. Siła grawitacji nie ma składowej poziomej.
+
+:::dlaczego Siły w pionie i poziomie
+Brak przyspieszenia pionowego nie oznacza równowagi w poziomie. Pozioma składowa napięcia zmienia kierunek prędkości kulki.
+:::
+
+:::pytanie
+W podobnym wahadle nić ma długość 2 m, a cos θ = 0,8. Wyznacz odległość płaszczyzny ruchu od punktu zawieszenia.
+Odpowiedź:
+2·0,8 = 1,6 m.
+:::
+
+:::pytanie
+Czy w wahadle stożkowym nić może być dokładnie pozioma przy skończonym napięciu i niezerowym ciężarze kulki?
+Odpowiedź:
+Nie. Napięcie poziome nie ma składowej pionowej potrzebnej do równoważenia siły grawitacji.
+:::
+
+## Temat 8
+
+### 4.1 Pęd układu i popęd siły
+
+:::pytanie
+Czy dwa jadące w przeciwnych kierunkach wózki mogą mieć zerowy łączny pęd, choć oba się poruszają?
+Odpowiedź:
+Tak. Pęd jest wektorem, więc przeciwne wektory o równych wartościach sumują się do zera.
+:::
+
+Pęd pojedynczego ciała p = m·v. Pęd układu to suma wektorowa pędów wszystkich jego ciał. Popęd siły J = F·Δt dla siły stałej, a dla zmiennej jest równy popędowi siły średniej. Dla siły wypadkowej J_W = Δp. W dwóch wymiarach zależność obowiązuje dla każdej składowej: Δp_x = J_Wx, Δp_y = J_Wy. Jednostka popędu 1 N·s = 1 kg·m/s.
+
+**Przykład rozwiązany**
+
+Sonda o masie 3 kg ma początkowy pęd [2; 5] kg·m/s. Silniczki przekazują jej popęd wypadkowy [−6; 0] N·s. Końcowy pęd wynosi [2 − 6; 5 + 0] = [−4; 5] kg·m/s. Końcowa prędkość ma składowe [−4/3; 5/3] m/s. Zmieniła się tylko składowa x pędu.
+
+:::rysunek mech-4-1-ped
+Układ osi p_x i p_y. Pęd przed uderzeniem p_przed = [2; 5] kg·m/s, popęd siły J_W = [−6; 0] N·s dołączony do jego końca i pęd po uderzeniu p_po = [−4; 5] kg·m/s jako suma obu wektorów.
+:::
+
+:::dlaczego Wektor pędu
+Znak składowej mówi o zwrocie wzdłuż wybranej osi. Pęd końcowy nie jest tym samym co jego zmiana; do pędu początkowego trzeba dodać popęd wypadkowy.
+:::
+
+:::pytanie
+Jeśli sonda z przykładu otrzyma zamiast tego popęd [0; −5] N·s, wzdłuż której osi będzie się poruszać po jego otrzymaniu?
+Odpowiedź:
+Pęd końcowy wyniesie [2; 0] kg·m/s. Sonda porusza się zgodnie z osią x.
+:::
+
+:::pytanie
+Czy popęd może być równy zeru, mimo że w części rozpatrywanego czasu działała niezerowa siła?
+Odpowiedź:
+Tak. Popędy z różnych przedziałów czasu mogą się wzajemnie znosić.
+:::
+
+### 4.2 Zasada zachowania pędu w jednym i dwóch wymiarach
+
+:::pytanie
+Dwie osoby na platformie bez oporów odpychają się od siebie. Czy ich wspólny pęd może zmienić się tylko przez wzajemne odepchnięcie?
+Odpowiedź:
+Nie. Wzajemne siły są wewnętrzne, a ich popędy są przeciwne.
+:::
+
+Jeżeli całkowity popęd sił zewnętrznych działających na układ jest zerowy, jego całkowity pęd jest zachowany. Dla dwóch ciał:
+
+m_1·v_1,przed + m_2·v_2,przed = m_1·v_1,po + m_2·v_2,po
+
+Zapis jest wektorowy: w dwóch wymiarach oznacza dwa równania dla składowych x i y. Zachowanie jednej składowej wymaga zerowego popędu zewnętrznego w tej składowej, niekoniecznie w pozostałych.
+
+**Przykład rozwiązany**
+
+Nieruchomy moduł rozdziela się na trzy części. Dwie otrzymują pędy [3; 4] i [−1; 2] kg·m/s. Popęd sił zewnętrznych pomijamy. Suma znanych pędów wynosi [2; 6] kg·m/s. Trzecia część musi uzyskać pęd [−2; −6] kg·m/s, ponieważ początkowy pęd całego modułu był zerowy. Wartość jej pędu to √40 kg·m/s ≈ 6,32 kg·m/s.
+
+:::rysunek mech-4-2-uklad
+Po lewej trzy wektory pędu od wspólnego początku: p_1 = [3; 4], p_2 = [−1; 2], p_3 = [−2; −6] kg·m/s. Po prawej te same wektory ustawione kolejno koniec do początku tworzą trójkąt zamknięty: suma pędów jest równa zeru.
+:::
+
+:::dlaczego Granica układu
+Jeżeli rozpatrujemy tylko jedno z oddziałujących ciał, siła od drugiego jest zewnętrzna. Gdy oba należą do układu, siły ich wzajemnego oddziaływania są wewnętrzne. Od wyboru układu zależy możliwość zastosowania zasady zachowania pędu.
+:::
+
+:::pytanie
+W innym rozdzieleniu nieruchomego modułu znane pędy to [4; −3] i [−1; −1] kg·m/s. Jakie składowe ma pęd trzeciej części?
+Odpowiedź:
+[−3; 4] kg·m/s. Suma każdej składowej wynosi zero.
+:::
+
+:::pytanie
+Czy układ dwóch ciał może zmieniać całkowity pęd w pionie, a zachowywać go w poziomie?
+Odpowiedź:
+Tak, jeżeli zewnętrzny popęd w pionie jest niezerowy, lecz w poziomie jest równy zeru.
+:::
+
+### 4.3 Praca, energia kinetyczna i energia mechaniczna
+
+:::pytanie
+Czy siła działająca prostopadle do prędkości ciała może zmienić jego energię kinetyczną?
+Odpowiedź:
+Nie, jeśli pozostaje prostopadła do chwilowego przemieszczenia. Nie wykonuje wtedy pracy.
+:::
+
+Energia kinetyczna punktu materialnego E_k = mv²/2 ma jednostkę J. Praca stałej siły W = F·s·cos β, gdzie β jest kątem między siłą i przemieszczeniem (dla ruchu prostoliniowego s oznacza wartość przemieszczenia). Praca wypadkowej sił W_W = ΔE_k. Energia potencjalna w jednorodnym polu grawitacyjnym E_p = mgh zależy od wybranego poziomu h = 0. Energia mechaniczna E_m = E_k + E_p (oraz ewentualnie inne energie potencjalne) zachowuje się, gdy nie ma pracy sił niekonserwatywnych zmieniających E_m ani innych transferów energii mechanicznej przez granicę układu. Moc średnia P = W/Δt, jednostka W (wat).
+
+**Przykład rozwiązany**
+
+Na wózek o masie 4 kg poruszający się z szybkością 2 m/s działa na poziomym odcinku stała wypadkowa siła 6 N zgodna z ruchem. Przebywa 3 m. E_k,przed = 4·2²/2 = 8 J. Praca wypadkowej wynosi 6·3 = 18 J, więc E_k,po = 8 + 18 = 26 J. Dodatnia praca zwiększa energię kinetyczną. W odrębnym doświadczeniu urządzenie wykonujące pracę 18 J w ciągu 2 s ma średnią moc 9 W.
+
+:::dlaczego Praca i znak
+Praca może być ujemna: siła przeciwna do przemieszczenia zmniejsza energię kinetyczną, jeśli inne siły nie dostarczają więcej energii. W zjawisku z tarciem część energii mechanicznej przechodzi w energię wewnętrzną.
+:::
+
+:::pytanie
+Na poziomym odcinku ciało miało energię kinetyczną 50 J. Wypadkowa wykonała pracę −14 J. Ile wynosi końcowa energia kinetyczna?
+Odpowiedź:
+50 − 14 = 36 J.
+:::
+
+:::pytanie
+W układzie bez oporów ciało zwiększyło energię potencjalną o 12 J, a nie przekazano układowi energii z zewnątrz. Jak zmieniła się jego energia kinetyczna?
+Odpowiedź:
+Zmalała o 12 J, jeśli suma energii kinetycznej i potencjalnej jest zachowana.
+:::
+
+### 4.4 Zderzenia sprężyste i niesprężyste
+
+:::pytanie
+Dwa wózki łączą się podczas zderzenia. Czy utrata części energii kinetycznej musi oznaczać utratę pędu całego układu?
+Odpowiedź:
+Nie. Przy zerowym popędzie sił zewnętrznych całkowity pęd jest zachowany także w zderzeniu niesprężystym.
+:::
+
+W zderzeniu doskonale sprężystym całkowita energia kinetyczna i pęd układu izolowanego są zachowane. W zderzeniu niesprężystym część energii kinetycznej przechodzi w inne formy energii, np. energię wewnętrzną i odkształcenia. W zderzeniu doskonale niesprężystym ciała po zderzeniu poruszają się razem. Energia kinetyczna układu jest sumą energii kinetycznych ciał, a nie kwadratem sumy ich prędkości.
+
+W jednowymiarowym zderzeniu z połączeniem ciał:
+
+v_po = (m_1·v_1 + m_2·v_2)/(m_1 + m_2)
+
+Tutaj v_1, v_2, v_po są składowymi wzdłuż tej samej osi. W przypadku ruchu w dwóch wymiarach zapis ma postać wektorową. Do obliczania E_k używa się wartości prędkości, niezależnie od jej zwrotu.
+
+:::rysunek mech-4-4-laczenie
+Przed zderzeniem: wózek A o masie 2 kg jedzie w prawo z prędkością 6 m/s, wózek B o masie 4 kg jedzie w lewo z prędkością 3 m/s. Po zderzeniu połączone wózki spoczywają.
+:::
+
+**Przykład rozwiązany**
+
+Wózki z rysunku łączą się. Pęd przed zderzeniem: 2·6 + 4·(−3) = 0 kg·m/s. Po zderzeniu łączna masa wynosi 6 kg, więc wspólna prędkość jest zerowa. Początkowa energia kinetyczna to 2·6²/2 + 4·3²/2 = 54 J, a końcowa wynosi 0 J. Energia kinetyczna przeszła w inne formy energii, ale pęd układu pozostał zerowy.
+
+:::dlaczego Dwie zasady zachowania
+Zachowanie pędu wynika z braku zewnętrznego popędu. Zachowanie energii kinetycznej wymaga dodatkowego warunku sprężystości zderzenia. Ogólna zasada zachowania energii obowiązuje także podczas zderzenia niesprężystego.
+:::
+
+:::pytanie
+Wózek o masie 3 kg jedzie z szybkością 4 m/s i łączy się z nieruchomym wózkiem o masie 1 kg. Uzupełnij równanie 4·v_po = 3·… . Oblicz wspólną prędkość.
+Odpowiedź:
+v_po = 3 m/s zgodnie z początkowym ruchem pierwszego wózka.
+:::
+
+:::pytanie
+Dwa wózki przed zderzeniem mają zerowy łączny pęd. Czy ich łączna energia kinetyczna musi także wynosić zero?
+Odpowiedź:
+Nie. Energie kinetyczne obu poruszających się wózków są dodatnie niezależnie od zwrotu ich prędkości.
+:::
+
+## Temat 9
+
+### 5.1 Ciśnienie i ciśnienie hydrostatyczne
+
+:::pytanie
+Dlaczego szeroki pasek plecaka mniej uciska ramię niż wąski przy tej samej sile nacisku?
+Odpowiedź:
+Ta sama siła rozłożona na większą powierzchnię daje mniejsze średnie ciśnienie.
+:::
+
+Ciśnienie p = F/S, gdzie F jest wartością siły nacisku prostopadłej do powierzchni S, a p oznacza ciśnienie średnie (przy równomiernym rozkładzie także ciśnienie w każdym punkcie). Jednostką jest 1 Pa = 1 N/m². W nieruchomej jednorodnej cieczy w polu grawitacyjnym ciśnienie na głębokości h wynosi:
+
+p = p_0 + ρgh
+
+p_0 oznacza ciśnienie na powierzchni cieczy, ρ gęstość cieczy w kg/m³, h pionową głębokość pod powierzchnią. Składnik p_h = ρgh to ciśnienie hydrostatyczne względem powierzchni. Nie zależy od kształtu naczynia ani całkowitej objętości cieczy. W połączonej nieruchomej cieczy o tej samej gęstości ciśnienia na tym samym poziomie są jednakowe.
+
+:::rysunek mech-5-1-naczynia
+Naczynie w kształcie litery U z ramionami o szerokości 0,1 m i 0,2 m. Powierzchnie cieczy w obu otwartych ramionach są na tym samym poziomie, pod ciśnieniem p_0. Punkty A i B leżą na jednej poziomej linii, 0,3 m pod powierzchnią.
+:::
+
+**Przykład rozwiązany**
+
+W naczyniu z wodą (ρ = 1000 kg/m³) porównujemy ciśnienia na głębokościach 0,2 m i 0,5 m. Różnica ciśnień wynosi Δp = 1000·9,81·(0,5 − 0,2) = 2943 Pa. Nie trzeba znać ciśnienia atmosferycznego, bo jest wspólne dla obu punktów.
+
+:::dlaczego Ciśnienie i głębokość
+Ciśnienie rośnie z głębokością wskutek ciężaru cieczy. W połączonej nieruchomej cieczy różnica ciśnień na tym samym poziomie wywołałaby przepływ, więc przy równowadze nie występuje.
+:::
+
+:::pytanie
+Dwa czujniki w oleju o gęstości 800 kg/m³ znajdują się 0,25 m jeden pod drugim. Jaka jest różnica ciśnień?
+Odpowiedź:
+800·9,81·0,25 = 1962 Pa.
+:::
+
+:::pytanie
+Czy przy tej samej głębokości ciśnienie hydrostatyczne w wąskim i szerokim naczyniu wypełnionym tą samą cieczą może się różnić tylko z powodu szerokości?
+Odpowiedź:
+Nie. Zależy od gęstości, przyspieszenia grawitacyjnego i głębokości.
+:::
+
+### 5.2 Prawo Pascala
+
+:::pytanie
+Czy przyrost ciśnienia wywołany naciśnięciem tłoka w zamkniętym układzie hydraulicznym dociera tylko do miejsc położonych pod tłokiem?
+Odpowiedź:
+Nie. W idealnym modelu nieruchomego płynu przyrost ciśnienia przenosi się w całej jego objętości.
+:::
+
+Prawo Pascala: zmiana ciśnienia wywierana na zamknięty płyn jest przekazywana bez zmiany do każdego jego punktu (w statycznym modelu). W idealnej prasie hydraulicznej z tłokami na tej samej wysokości i takim samym ciśnieniem zewnętrznym:
+
+F_1/S_1 = F_2/S_2
+
+Gdy płyn jest nieściśliwy, a układ nie przecieka, objętości przemieszczone przez tłoki są równe: S_1·d_1 = S_2·d_2. Wzrost siły jest okupiony mniejszym przesunięciem dużego tłoka. W rzeczywistym układzie występują opory i straty.
+
+:::rysunek mech-5-2-prasa
+Prasa hydrauliczna: mały tłok o polu 4 cm² i duży o polu 20 cm², połączone cieczą. Siła F_1 naciska mały tłok w dół, siła F_2 działa na duży tłok w górę. Mały tłok przesuwa się o 5 cm w dół, duży o 1 cm w górę.
+:::
+
+**Przykład rozwiązany**
+
+Na mały tłok z rysunku działa dodatkowa siła 12 N. Pole S_1 = 4·10⁻⁴ m². Przyrost ciśnienia Δp = 12/(4·10⁻⁴) = 30 000 Pa. Przyrost siły na większym tłoku wynosi ΔF_2 = 30 000·20·10⁻⁴ = 60 N. Jeżeli mały tłok przesunie się o 5 cm, duży przesunie się o (4/20)·5 = 1 cm.
+
+:::dlaczego Ciśnienie a siła
+Prawo Pascala dotyczy przyrostu ciśnienia, nie równości sił na tłokach o różnych polach. Jednakowe ciśnienie na większej powierzchni odpowiada większej sile.
+:::
+
+:::pytanie
+Mały tłok o polu 3 cm² przesunął się o 8 cm. Duży tłok ma pole 12 cm². Ile wynosi jego przesunięcie?
+Odpowiedź:
+3·8/12 = 2 cm.
+:::
+
+:::pytanie
+Czy idealna prasa hydrauliczna wytwarza dodatkową energię, ponieważ zwiększa siłę?
+Odpowiedź:
+Nie. Większej sile odpowiada mniejsze przesunięcie; przy braku strat praca wejściowa równa się pracy wyjściowej.
+:::
+
+### 5.3 Prawo Archimedesa i warunki pływania
+
+:::pytanie
+Dlaczego duża stalowa łódź może pływać, podczas gdy mały lity stalowy przedmiot tonie w wodzie?
+Odpowiedź:
+Łódź zawiera przestrzeń wypełnioną powietrzem, więc może wypierać dużo wody w stosunku do własnej masy. Liczy się średnia gęstość całego ciała.
+:::
+
+Ciśnienie płynu rośnie z głębokością, więc siły nacisku na zanurzone ciało dają wypadkową skierowaną w górę. Prawo Archimedesa: wartość siły wyporu F_w równa jest ciężarowi wypartego płynu:
+
+F_w = ρ_płynu·g·V_zan
+
+V_zan to objętość płynu wypartego przez zanurzoną część ciała, niekoniecznie całkowita objętość ciała. W jednorodnym płynie przy danym g siła wyporu zależy od wypartej objętości, nie od głębokości całkowicie zanurzonego ciała o stałej objętości. Jeżeli nie działają inne siły, ciało pływające w równowadze spełnia F_w = mg. Dla jednorodnego ciała lub jego średniej gęstości ρ_c = m/V mamy przy pływaniu swobodnym ρ_płynu·V_zan = ρ_c·V. Całkowicie zanurzone ciało swobodnie wznosi się przy ρ_c < ρ_płynu i opada przy ρ_c > ρ_płynu (pomijamy opór w chwili startu). Przy równości gęstości może pozostawać całkowicie zanurzone w równowadze.
+
+:::rysunek mech-5-3-zanurzenie
+Sześcian o objętości 1 dm³ całkowicie zanurzony w wodzie, bez kontaktu z dnem. Strzałki nacisku na boczne ściany są równe, nacisk na dolną ścianę jest większy niż na górną. Wypadkowa sił nacisku to siła wyporu F_w skierowana w górę.
+:::
+
+**Przykład rozwiązany**
+
+Ciało z rysunku jest przytrzymywane nieruchomo pod wodą (ρ = 1000 kg/m³) i ma masę 0,8 kg. F_w = 1000·9,81·0,001 = 9,81 N. F_g = 0,8·9,81 = 7,848 N. Do utrzymania pełnego zanurzenia potrzebna jest dodatkowa siła pionowo w dół o wartości 9,81 − 7,848 = 1,962 N. Po jej usunięciu ciało zacznie wznosić się.
+
+:::dlaczego Objętość wypartego płynu
+Zwiększenie masy całkowicie zanurzonego ciała przy tej samej objętości nie zwiększa siły wyporu. Zmienia jednak wartość siły grawitacji, a zatem wypadkową.
+:::
+
+:::pytanie
+Całkowicie zanurzone ciało wypiera 0,002 m³ wody. Jaka masa wody została wyparta?
+Odpowiedź:
+1000·0,002 = 2 kg. Wartość siły wyporu jest równa ciężarowi tej masy wody.
+:::
+
+:::pytanie
+Całkowicie zanurzone, sztywne ciało przesunięto głębiej w jednorodnej cieczy. Czy większe ciśnienie na jego powierzchni musi oznaczać większą siłę wyporu?
+Odpowiedź:
+Nie. Zwiększają się ciśnienia zarówno na dole, jak i u góry; ich różnica dla niezmienionej geometrii pozostaje taka sama.
+:::
+
+### 5.4 Barometr i ciśnienie pary
+
+:::pytanie
+Czy nad słupem cieczy w zamkniętej u góry rurce barometru zawsze panuje idealna próżnia?
+Odpowiedź:
+Nie. Może znajdować się tam para cieczy; jej ciśnienie zależy od temperatury.
+:::
+
+W barometrze słup cieczy ustala się w wyniku równowagi ciśnień. W nieruchomej połączonej cieczy ciśnienie na poziomie swobodnej powierzchni zbiornika jest takie samo po obu stronach rurki. Jeżeli nad słupem jest para nasycona i nie ma innych gazów, p_at = p_pary + ρgh, gdzie h jest pionową różnicą poziomów cieczy. W idealnym barometrze pomijamy napięcie powierzchniowe. Ciśnienie pary nasyconej czystej substancji w równowadze z jej cieczą jest ustalone dla danej temperatury. Przy parowaniu energia jest potrzebna do zmiany stanu skupienia; w warunkach stałej temperatury i bez innych dopływów energii netto parująca ciecz pobiera ciepło z otoczenia.
+
+:::rysunek mech-5-4-barometr
+Barometr cieczowy: rurka zamknięta u góry, otwarta pod powierzchnią cieczy w zbiorniku. Słup cieczy w rurce sięga 1 m ponad poziom y = 0 cieczy w zbiorniku. Nad słupem jest para pod ciśnieniem p_pary, nad zbiornikiem powietrze pod ciśnieniem p_at.
+:::
+
+**Przykład rozwiązany**
+
+W modelowym barometrze z inną cieczą o ρ = 9000 kg/m³ i o ciśnieniu pary 100 Pa powierzchnie różnią się wysokością o 1 m. Ciśnienie zewnętrzne wynosi p_at = 100 + 9000·9,81·1 = 88 390 Pa. Słup cieczy odpowiada różnicy między ciśnieniem na zewnątrz a ciśnieniem nad słupem, nie samemu ciśnieniu atmosferycznemu.
+
+:::dlaczego Ciśnienie pary i temperatura
+W zamkniętej przestrzeni nad cieczą zachodzi zarówno parowanie, jak i skraplanie. W stanie równowagi ilość pary nie zmienia się netto. Nie oznacza to ustania przemian cząsteczek. Wzrost temperatury zmienia ciśnienie pary nasyconej.
+:::
+
+:::pytanie
+Dla tej samej cieczy wysokość słupa wzrosła o 0,02 m, a temperatura pozostała niezmieniona. O ile wzrosło ciśnienie zewnętrzne?
+Odpowiedź:
+Δp_at = 9000·9,81·0,02 = 1765,8 Pa.
+:::
+
+:::pytanie
+W barometrze rurkę odchylono od pionu, bez zmiany warunków i bez odsłonięcia jej końca. Czy do równania hydrostatycznego należy wstawić długość słupa wzdłuż rurki?
+Odpowiedź:
+Nie. W równaniu występuje pionowa różnica poziomów cieczy.
+:::

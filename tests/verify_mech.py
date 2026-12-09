@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Mechanika", page.title()
     assert page.locator("#section-title").inner_text() == "Mechanika"
     assert page.locator("#sections button").count() == 2
-    assert page.locator("#progress").inner_text() == "0 / 39 oddanych", page.locator("#progress").inner_text()
+    assert page.locator("#progress").inner_text() == "0 / 54 oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 5
     if shots: page.screenshot(path=f"{shots}/mech-start.png", full_page=True)
@@ -58,16 +58,32 @@ with sync_playwright() as pw:
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/mech-{t}-{side}.png", full_page=True)
-    assert checked == 39, checked
-    assert page.locator("#progress").inner_text() == "39 / 39 oddanych"
+    assert checked == 54, checked
+    assert page.locator("#progress").inner_text() == "54 / 54 oddanych"
     # common error diagnosis
     page.evaluate("goTo(5,'cke',{scroll:false});state.tabs['5-cke']=2;update()")
     panel = page.locator('.panel[data-side="cke"]')
     panel.locator('[data-value="0"]').fill("15")
     panel.locator('[data-action="check"]').click()
     assert "siły wypadkowej FW2" in panel.locator("[data-message]").inner_text()
+    page.evaluate("goTo(4,'own',{scroll:false});state.tabs['4-own']=0;update()")
+    panel = page.locator('.panel[data-side="own"]')
+    panel.locator('[data-value="1"]').fill("4")
+    panel.locator('[data-action="check"]').click()
+    assert "Ujemny fragment prędkości" in panel.locator("[data-message]").inner_text()
+    assert panel.locator("img").first.evaluate("i=>i.complete&&i.naturalWidth>0")
+    # theory: sections and figures
+    figs = 0
+    for t in topics:
+        page.evaluate(f"goTo({t},'theory',{{scroll:false}})")
+        box = page.locator("#topic-intro")
+        assert box.locator("h4").count() >= 4
+        figs += box.locator(".intro-figure svg").count()
+        assert "_" not in box.inner_text()
+        if shots: page.screenshot(path=f"{shots}/mech-{t}-theory.png", full_page=True)
+    assert figs == 17, figs
     # navigation across sections
-    page.evaluate("goTo(8,'cke2',{scroll:false})")
+    page.evaluate("goTo(8,'own',{scroll:false})")
     assert "Termodynamika · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.locator("#sections [data-section-go='Termodynamika']").click()
     assert page.title() == "fizLOGOS · Termodynamika" and page.url.endswith("#termodynamika")
@@ -75,7 +91,7 @@ with sync_playwright() as pw:
     page.locator("#sections [data-section-go='Mechanika']").click()
     assert page.evaluate("state.topic") == 8
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.evaluate("state.topic") == 8 and page.locator("#progress").inner_text() == "39 / 39 oddanych"
+    assert page.evaluate("state.topic") == 8 and page.locator("#progress").inner_text() == "54 / 54 oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})
     mobile.goto(target); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/mech-mobile.png", full_page=True)

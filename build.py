@@ -9,11 +9,10 @@ ASSETS = ("cke-1", "cke-2", "cke-3", "cke-options", "own-1", "own-2", "own-3")
 
 
 def build(output):
+    mime = {".png": "image/png", ".svg": "image/svg+xml"}
     assets = {
-        name: "data:image/png;base64," + base64.b64encode(
-            (SOURCE / "assets" / f"{name}.png").read_bytes()
-        ).decode("ascii")
-        for name in sorted(p.stem for p in (SOURCE / "assets").glob("*.png"))
+        path.stem: f"data:{mime[path.suffix]};base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+        for path in sorted((SOURCE / "assets").iterdir()) if path.suffix in mime
     }
     replacements = {
         "__STYLE__": (SOURCE / "style.css").read_text("utf8"),

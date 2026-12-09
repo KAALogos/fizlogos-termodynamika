@@ -470,3 +470,436 @@ const extraCoaching = {
     explain:"EPC opisuje efekt grzewczy przypadający na jednostkę dostarczonej pracy. EPC_max jest niezależną granicą wyznaczoną przez temperatury zbiorników i nie musi być osiągana przez rzeczywiste urządzenie."
   }
 };
+
+// Mechanika (wskazówki do zadań CKE)
+Object.assign(extraCoaching, {
+  // czerwiec 2025 · 1.1
+  "4-cke-0": {
+    plain:"Wyznacz całkowitą drogę oraz wartość średniej prędkości wektorowej z wykresu położenia.",
+    skill:"Rozróżniam drogę od wartości przemieszczenia.",
+    hints:[
+      "Sprawdź, czy przez cały czas ciało porusza się w tym samym zwrocie.",
+      "Odczytaj położenia początkowe, końcowe i położenie, w którym ciało zawraca.",
+      "Zsumuj wartości zmian położenia przed zawróceniem i po nim. Do drugiego pola użyj wartości Δx_C podzielonej przez Δt_C."
+    ],
+    explain:"Droga zależy od całego ruchu, a przemieszczenie tylko od położeń granicznych. Średnia prędkość wektorowa nie jest średnią szybkością."
+  },
+  // czerwiec 2025 · 1.2
+  "4-cke-1": {
+    plain:"Sprawdź trzy wielkości opisujące ruch w podanej chwili.",
+    skill:"Rozpoznaję parametry ruchu jednostajnie zmiennego z równania położenia.",
+    hints:[
+      "Użyj równania obowiązującego w rozpatrywanej chwili.",
+      "Porównaj wyrazy równania z x = x_0 + v_0x·t + a_x·t²/2.",
+      "Współczynnik przy t² jest połową a_x; oblicz v_x = v_0x + a_x·t oraz x(t) w zadanej chwili i porównaj wartości z twierdzeniami."
+    ],
+    explain:"Współczynniki równania opisują warunki początkowe i przyspieszenie. Wartość wektora jest nieujemna, nawet gdy jego składowa jest ujemna."
+  },
+  // czerwiec 2025 · 1.3
+  "4-cke-2": {
+    plain:"Narysuj wykres składowej prędkości i odczytaj z niego żądane wartości.",
+    skill:"Przechodzę od wykresu położenia do wykresu prędkości.",
+    hints:[
+      "Podziel wykres położenia zgodnie z przedziałami w treści.",
+      "Prędkość wynika z nachylenia wykresu x(t); uwzględnij znak tego nachylenia.",
+      "W pierwszym przedziale użyj v_x = v_0x + a_x·t, w drugim odczytaj współczynnik przy t. Połącz odpowiednie odcinki na wykresie."
+    ],
+    explain:"Nachylenie paraboli zmienia się liniowo, a nachylenie prostej jest stałe. Poziomy odcinek wykresu v_x(t) nie musi leżeć na osi czasu."
+  },
+  // maj 2026 · 1.1
+  "4-cke2-0": {
+    plain:"Oceń, które warunki początkowe wpływają na przyspieszenie oraz czas lotu.",
+    skill:"Rozróżniam przyczynę przyspieszenia od warunków początkowych ruchu.",
+    hints:[
+      "Ustal, jakie siły działają podczas lotu.",
+      "Porównaj iloraz siły grawitacji i masy oraz rozważ dwa rzuty z tej samej wysokości.",
+      "Użyj F_g = mg i II zasady dynamiki; następnie sprawdź, czy zmiana v_0 zmienia rozwiązanie równania y(t) = 0 przy stałym h_0."
+    ],
+    explain:"W jednorodnym polu bez oporów przyspieszenie wynika z grawitacji. Czas dotarcia do podłoża zależy od przebiegu ruchu i jego warunków początkowych."
+  },
+  // maj 2026 · 1.2
+  "4-cke2-1": {
+    plain:"Wyznacz szybkość, z którą rozpoczęto rzut, korzystając z wykresu wysokości.",
+    skill:"Łączę charakterystyczny punkt rzutu pionowego z równaniem prędkości.",
+    hints:[
+      "Znajdź punkt, w którym ciało przestaje się wznosić.",
+      "Ustal prędkość w tym punkcie oraz czas od początku lotu.",
+      "Przy osi w górę podstaw odczytany czas do v_y = v_0 − g·t, używając warunku v_y = 0, i wyznacz v_0."
+    ],
+    explain:"Przyspieszenie jest stałe i skierowane w dół, więc pionowa składowa prędkości maleje liniowo. Wierzchołek wykresu wysokości odpowiada chwilowemu zatrzymaniu."
+  },
+  // maj 2026 · 1.3
+  "4-cke2-2": {
+    plain:"Wyznacz wysokość startu nad podłożem, wykorzystując oba etapy lotu.",
+    skill:"Odtwarzam wysokość początkową z czasu wznoszenia i opadania.",
+    hints:[
+      "Oddziel wysokość maksymalną od przyrostu wysokości podczas wznoszenia.",
+      "Odczytaj czas wznoszenia i oblicz czas od wierzchołka do podłoża.",
+      "Użyj g·(Δt)²/2 dla obu odcinków liczonych od stanu chwilowego spoczynku przy wierzchołku, a następnie porównaj otrzymane wysokości."
+    ],
+    explain:"Spadek od wierzchołka ma zerową prędkość początkową. Wznoszenie rozpatrywane od wierzchołka wstecz ma taki sam związek zmiany wysokości z czasem."
+  },
+  // maj 2025 · 1.1
+  "4-cke3-0": {
+    plain:"Oceń zależności szybkości, przyspieszenia i czasu lotu od podanych warunków rzutu poziomego.",
+    skill:"Analizuję niezależne składowe rzutu poziomego.",
+    hints:[
+      "Rozdziel ruch na składowe x oraz y.",
+      "Zapisz oddzielnie prędkości i przyspieszenia obu składowych.",
+      "Porównaj √(v_0x² + v_y²) z zależnością proporcjonalną do t oraz równanie y(t) z warunkiem uderzenia w podłoże."
+    ],
+    explain:"Wypadkowa szybkość jest długością wektora złożonego z dwóch składowych. Ruch pionowy opisuje równanie niezawierające poziomej składowej prędkości."
+  },
+  // maj 2025 · 1.2
+  "4-cke3-1": {
+    plain:"Wyznacz początkową szybkość kulki rzuconej pionowo, tak aby obie kulki spotkały się w przestrzeni.",
+    skill:"Wyznaczam wspólną chwilę i położenie dla dwóch rzutów.",
+    hints:[
+      "Zderzenie wymaga zgodności położeń w tej samej chwili.",
+      "Znajdź czas, gdy K_A dotrze do pionowej prostej, po której porusza się K_B.",
+      "Zapisz y_A(t) = y_B(t) dla obliczonego czasu i wyznacz niewiadomą v_0B. Obie kulki mają to samo a_y."
+    ],
+    explain:"Położenie poziome K_A pozwala wyznaczyć chwilę spotkania. Równość współrzędnych pionowych w tej chwili łączy warunki początkowe obu ruchów."
+  },
+  // czerwiec 2026 · 1.1
+  "4-cke4-0": {
+    plain:"Oceń porównanie czasów lotu i stwierdzenie o składowej poziomej przyspieszenia.",
+    skill:"Porównuję rzuty poziome z różnych wysokości.",
+    hints:[
+      "Oddziel ruch pionowy od poziomego.",
+      "Ustal warunek osiągnięcia podłoża dla każdej kulki i kierunek siły grawitacji.",
+      "Porównaj zależność t = √(2h/g) dla obu wysokości i ustal składową grawitacji wzdłuż poziomej osi."
+    ],
+    explain:"W rzucie poziomym ruch pionowy zaczyna się bez prędkości pionowej. Przy braku oporów przyspieszenie pochodzi od grawitacji."
+  },
+  // czerwiec 2026 · 1.2
+  "4-cke4-1": {
+    plain:"Wyznacz początkową szybkość drugiej kulki, wiedząc, że obie trafiają w ten sam punkt.",
+    skill:"Łączę zasięgi i czasy lotu dwóch rzutów poziomych.",
+    hints:[
+      "Rozpatrz każdy lot oddzielnie, a następnie wykorzystaj wspólne miejsce upadku.",
+      "Oblicz czasy lotu z wysokości obu słupów i zasięg K_A.",
+      "Zapisz x_A + x_B = d, następnie użyj v_0B = x_B/t_B. Nie podstawiaj czasu lotu K_A za t_B."
+    ],
+    explain:"Odległość między słupami jest sumą poziomych odległości do wspólnego punktu P. Loty mogą mieć różne czasy, mimo tego samego miejsca zakończenia."
+  },
+  // styczeń 2026 · 1.1
+  "5-cke-0": {
+    plain:"Wyznacz wartość przyspieszenia z pierwszego odcinka wykresu pędu.",
+    skill:"Łączę zmianę pędu ze zmianą prędkości.",
+    hints:[
+      "Odczytaj wielkości na końcach wskazanego odcinka.",
+      "Zależność p_x = mv_x pozwala przeliczyć zmianę pędu na zmianę prędkości.",
+      "Podziel różnicę pędów przez masę i czas trwania pierwszego etapu; porównaj wartość z odpowiedziami."
+    ],
+    explain:"Dla stałej masy zmiana pędu jest proporcjonalna do zmiany prędkości. Nachylenie wykresu p_x(t) określa składową siły wypadkowej."
+  },
+  // styczeń 2026 · 1.2
+  "5-cke-1": {
+    plain:"Porównaj zwrot drugiej siły wypadkowej ze zwrotem ruchu i wartości obu wypadkowych.",
+    skill:"Interpretuję znak i stromość wykresu pędu.",
+    hints:[
+      "Rozróżnij wysokość wykresu od jego nachylenia.",
+      "Znak p_x określa zwrot ruchu, znak nachylenia – zwrot siły.",
+      "Dla obu przedziałów wyznacz Δp_x/Δt i porównaj wartości bezwzględne; zwrot F_W2 porównaj ze znakiem p_x."
+    ],
+    explain:"Wykres pędu może maleć, choć ciało nadal porusza się w dodatnim zwrocie osi. Wartość siły zależy od tempa zmiany pędu, a nie od wartości pędu."
+  },
+  // styczeń 2026 · 1.3
+  "5-cke-2": {
+    plain:"Wyznacz wartość jednej z sił tworzących drugą wypadkową.",
+    skill:"Wyznaczam składową siły z bilansu sił w jednym wymiarze.",
+    hints:[
+      "Ustal najpierw drugą wypadkową ze zmiany pędu.",
+      "Uwzględnij, że F_3 i F_4 mają przeciwne zwroty.",
+      "Zapisz F_W2,x = Δp_x/Δt oraz F_W2,x = F_3 − F_4 i rozwiąż równanie względem dodatniej wartości F_4."
+    ],
+    explain:"Siły dodaje się wektorowo. Ujemna składowa wypadkowej nie oznacza ujemnej wartości siły."
+  },
+  // styczeń 2026 · 1.4
+  "5-cke-3": {
+    plain:"Oblicz drogę w całym przedziale czasu z wykresu pędu.",
+    skill:"Przeliczam wykres pędu na wykres prędkości i wykorzystuję pola.",
+    hints:[
+      "Sprawdź znak pędu w całym czasie ruchu.",
+      "Podziel p_x przez masę na każdym odcinku; powstaną odcinki wykresu v_x(t).",
+      "Policz pola obu trapezów pod wykresem v_x(t), uwzględniając znak prędkości przy ustalaniu drogi."
+    ],
+    explain:"Przy stałej masie pęd i prędkość mają ten sam zwrot. Pole pod wykresem szybkości ma jednostkę metra i określa drogę."
+  },
+  // czerwiec 2025 · 2.1
+  "5-cke2-0": {
+    plain:"Uzupełnij diagram o reakcję wagi i tarcie, zachowując skalę i kierunki.",
+    skill:"Konstruuję wektory sił równoważących siłę grawitacji na równi.",
+    hints:[
+      "Ustal kierunek reakcji powierzchni oraz kierunek możliwego zsuwania.",
+      "Rozłóż narysowany wektor grawitacji wzdłuż i prostopadle do powierzchni wagi.",
+      "Narysuj od S wektory przeciwne do odpowiednich składowych grawitacji; odczytaj ich długości w kratkach."
+    ],
+    explain:"Klocek spoczywa, więc wypadkowa sił jest zerowa. Reakcja równoważy składową prostopadłą, a tarcie – równoległą."
+  },
+  // czerwiec 2025 · 2.2
+  "5-cke2-1": {
+    plain:"Porównaj wskazania wagi i wybierz uzasadnienie odnoszące się do nacisku.",
+    skill:"Odróżniam siłę nacisku od siły grawitacji.",
+    hints:[
+      "Przeczytaj definicję wskazania wagi podaną w zadaniu.",
+      "Rozważ składową grawitacji prostopadłą do wagi w obu ustawieniach.",
+      "Porównaj mg z mg·cos α przy niezerowym kącie, a następnie podziel obie wartości nacisku przez g."
+    ],
+    explain:"Masa klocka się nie zmienia, ale wskazanie wagi zależy od siły nacisku. Nacisk i reakcja wagi mają równe wartości na mocy III zasady dynamiki."
+  },
+  // czerwiec 2025 · 2.3
+  "5-cke2-2": {
+    plain:"Oceń zależność tarcia statycznego od kąta podczas utrzymywania spoczynku.",
+    skill:"Wyznaczam tarcie statyczne wymagane do równowagi.",
+    hints:[
+      "Ustal, czy klocek pozostaje nieruchomy względem równi.",
+      "Rozpatrz składowe sił równoległe do nachylonej powierzchni.",
+      "Zapisz warunek F_Wx = 0 i porównaj sin α dla rosnącego kąta w zakresie fizycznym, w którym klocek nie zsuwa się."
+    ],
+    explain:"Tarcie statyczne dostosowuje wartość do warunku równowagi aż do granicy poślizgu. Nie jest stale równe maksymalnej wartości μ_s·F_r."
+  },
+  // grudzień 2024 · 1.1
+  "6-cke-0": {
+    plain:"Narysuj dwie składowe przyspieszenia i ich sumę wektorową.",
+    skill:"Rozkładam przyspieszenie w ruchu po okręgu na składowe.",
+    hints:[
+      "Rozróżnij zmianę szybkości i zmianę kierunku prędkości.",
+      "Ustal zwrot składowej wzdłuż stycznej oraz składowej wzdłuż promienia.",
+      "Przyłóż oba wektory w P, a następnie zbuduj na nich równoległobok i narysuj przekątną od P."
+    ],
+    explain:"Przyspieszenie styczne opisuje zmianę szybkości, a radialne – zmianę kierunku. Wektor całkowity jest ich sumą."
+  },
+  // grudzień 2024 · 1.2
+  "6-cke-1": {
+    plain:"Sprawdź, które parametry są wspólne dla punktów platformy, a które zależą od położenia.",
+    skill:"Porównuję wielkości kątowe i liniowe punktów obracającej się bryły.",
+    hints:[
+      "Wyobraź sobie dwa punkty na tym samym promieniu w różnych odległościach od środka.",
+      "Rozważ, jakie kąty zakreślają w tym samym czasie.",
+      "Porównaj ε, v = ωr i a_r = ω²r dla tych punktów w jednej chwili."
+    ],
+    explain:"W obrocie wokół nieruchomej osi parametry kątowe opisują całą bryłę. Parametry liniowe zawierają dodatkowo odległość od osi."
+  },
+  // grudzień 2024 · 1.3
+  "6-cke-2": {
+    plain:"Oblicz łączną liczbę obrotów w dwóch etapach ruchu.",
+    skill:"Łączę ruch obrotowy jednostajnie przyspieszony z jednostajnym.",
+    hints:[
+      "Oddziel etap rozpędzania od etapu ze stałą prędkością kątową.",
+      "Kąt pierwszego etapu wynosi jeden pełny obrót; skorzystaj z ω_0 = 0 i stałego ε.",
+      "Wyznacz ω z Δφ = (ω/2)·t_1, a następnie T = 2π/ω. Dodaj do jednego obrotu liczbę obrotów w pozostałym czasie."
+    ],
+    explain:"W pierwszym etapie średnia prędkość kątowa jest mniejsza od końcowej. W drugim stała prędkość kątowa pozwala liczyć obroty przez iloraz czasu i okresu."
+  },
+  // maj 2026 · 2.1
+  "6-cke2-0": {
+    plain:"Skonstruuj środek okręgu i zmierz promień w jednostkach kratki.",
+    skill:"Wykorzystuję geometrię stycznej do okręgu.",
+    hints:[
+      "Prędkość w punkcie toru jest styczna.",
+      "Poprowadź prostą prostopadłą do każdego wektora prędkości przez jego początek.",
+      "Wyznacz przecięcie prostych i zmierz odległość od niego do początku jednego wektora; sprawdź drugim pomiarem."
+    ],
+    explain:"Promień jest prostopadły do stycznej w punkcie styczności. Środek należy do obu prostych zawierających promienie."
+  },
+  // maj 2026 · 2.2
+  "6-cke2-1": {
+    plain:"Wybierz diagram pokazujący rzeczywiste siły i właściwą relację ich wartości w najniższym położeniu.",
+    skill:"Stosuję II zasadę dynamiki w kierunku radialnym.",
+    hints:[
+      "Ustal położenie środka okręgu względem kulki.",
+      "Zaznacz kierunki napięcia nici i grawitacji, niezależnie od kierunku prędkości.",
+      "Zapisz F_Wr = mv²/l dla osi skierowanej ku środkowi i wybierz diagram zgodny ze znakiem tej wypadkowej."
+    ],
+    explain:"W najniższym punkcie grawitacja i napięcie leżą na tej samej prostej i mają przeciwne zwroty. Radialna wypadkowa musi odpowiadać niezerowemu przyspieszeniu dośrodkowemu."
+  },
+  // maj 2026 · 2.3
+  "6-cke2-2": {
+    plain:"Wyznacz stosunek skrajnych wartości napięcia, korzystając ze stosunku szybkości i bilansu energii.",
+    skill:"Łączę energię mechaniczną z równaniem sił w pionowym ruchu po okręgu.",
+    hints:[
+      "Ustal położenia odpowiadające skrajnym szybkościom i napięciom.",
+      "Rozpisz równanie radialne na dole i na górze; różnica wysokości to średnica.",
+      "Zapisz v_max² − v_min² = 4gl oraz v_max² = 3v_min². Podstaw wyrażone przez g i l kwadraty szybkości do obu równań napięcia i utwórz iloraz."
+    ],
+    explain:"Energia mechaniczna wyznacza zależność szybkości od wysokości, a II zasada dynamiki – radialną wypadkową. Grawitacja ma inne składowe radialne na górze i na dole."
+  },
+  // czerwiec 2026 · 2.1
+  "6-cke3-0": {
+    plain:"Wyznacz graniczną wartość przyspieszenia podczas podnoszenia kulki.",
+    skill:"Analizuję graniczne napięcie linki w ruchu prostoliniowym.",
+    hints:[
+      "Wybierz oś skierowaną w górę i narysuj siły.",
+      "Napięcie i siła grawitacji mają przeciwne zwroty.",
+      "Do równania F_n − mg = ma podstaw dopuszczalne napięcie i wyznacz a_max."
+    ],
+    explain:"Napięcie nie jest wypadkową, gdy działa także grawitacja. Warunek zerwania dotyczy napięcia, a nie wartości wypadkowej."
+  },
+  // czerwiec 2026 · 2.2
+  "6-cke3-1": {
+    plain:"Wyprowadź wzór na największą dopuszczalną częstotliwość wahadła stożkowego.",
+    skill:"Łączę geometrię wahadła z radialną składową siły i częstotliwością.",
+    hints:[
+      "Rozrysuj siły w przekroju pionowym i zaznacz promień poziomego okręgu.",
+      "Zapisz F_n·sin θ = mω²r oraz r = l·sin θ dla niezerowego kąta.",
+      "Podstaw r do równania radialnego, skróć niezerowy sin θ, użyj ω = 2πf i granicznego napięcia. Wyizoluj f."
+    ],
+    explain:"Pozioma składowa napięcia odpowiada za przyspieszenie dośrodkowe, pionowa równoważy grawitację. Geometria wiąże promień z długością linki."
+  },
+  // Informator 1 · 1.1
+  "7-cke-0": {
+    plain:"Wybierz diagram zgodny z kierunkiem i zwrotem siły zmieniającej ruch.",
+    skill:"Konstruuję wektor zmiany pędu na podstawie dwóch prędkości.",
+    hints:[
+      "Porównaj ruch przed i po krótkim działaniu siły.",
+      "Przenieś oba wektory prędkości do wspólnego początku, zachowując ich zwroty i skalę.",
+      "Skonstruuj v_l − v_k jako wektor od końca v_k do końca v_l; porównaj jego zwrot z diagramami."
+    ],
+    explain:"Siła wypadkowa ma kierunek i zwrot zmiany pędu. Nie musi być skierowana wzdłuż toru przed działaniem siły ani po nim."
+  },
+  // Informator 1 · 1.2
+  "7-cke-1": {
+    plain:"Oblicz wartość siły na podstawie przesunięć ciała i krótkiego czasu oddziaływania.",
+    skill:"Wyznaczam wartość siły z dwuwymiarowej zmiany pędu.",
+    hints:[
+      "Odczytaj składowe przesunięć na prostych k i l.",
+      "Przelicz je na prędkości, używając czasu między położeniami; oblicz różnice odpowiadających składowych.",
+      "Oblicz √(Δv_x² + Δv_y²), pomnóż przez masę i podziel przez czas działania siły Δτ, nie czas między zdjęciami."
+    ],
+    explain:"Pęd zmienia się wektorowo, a siła jest związana ze zmianą pędu w czasie. Oba czasy w treści mają różne znaczenie."
+  },
+  // Informator 2 · 2.1
+  "7-cke2-0": {
+    plain:"Wyznacz czas od podanej wysokości do pierwszego kontaktu z podłożem.",
+    skill:"Wyznaczam czas ruchu przy niezerowej prędkości początkowej.",
+    hints:[
+      "Ustal zwrot prędkości początkowej i przyspieszenia.",
+      "Wybierz oś skierowaną w dół od punktu startu i zapisz równanie położenia.",
+      "Użyj h = v_0·t + g·t²/2; rozwiąż równanie kwadratowe i wybierz fizycznie dopuszczalny czas."
+    ],
+    explain:"Prędkość początkowa i grawitacja zwiększają przemieszczenie w tym samym zwrocie. Ujemne rozwiązanie równania nie opisuje badanego przedziału lotu."
+  },
+  // Informator 2 · 2.2
+  "7-cke2-1": {
+    plain:"Wykaż podaną w poleceniu wartość szybkości przed uderzeniem za pomocą obliczeń.",
+    skill:"Korzystam z zachowania energii mechanicznej przed zderzeniem.",
+    hints:[
+      "Wybierz poziom zerowej energii potencjalnej.",
+      "Uwzględnij energię kinetyczną oraz potencjalną na początku i końcu swobodnego ruchu.",
+      "Zapisz mv_0²/2 + mgh = mv_1²/2 i przekształć do v_1. Użyj danych, a wynik porównaj z poleceniem."
+    ],
+    explain:"Przed kontaktem z podłożem grawitacja zamienia energię potencjalną w kinetyczną. Energia kinetyczna na początku lotu nie jest zerowa."
+  },
+  // Informator 2 · 2.3
+  "7-cke2-2": {
+    plain:"Wyznacz wartość siły reakcji podłoża, uwzględniając utratę energii i zmianę zwrotu ruchu.",
+    skill:"Łączę bilans energii podczas zderzenia z popędem sił.",
+    hints:[
+      "Ustal, jaka część energii mechanicznej pozostaje po odbiciu.",
+      "Przy tym samym poziomie odniesienia tuż przed i po zderzeniu oblicz v_2 z E_k,po/E_k,przed. Zapisz składowe prędkości ze znakami.",
+      "Dla osi w górę użyj F_R − mg = m(v_2 + v_1)/Δt. Wyizoluj F_R i dopiero na końcu zaokrąglij."
+    ],
+    explain:"Kulka zmienia zwrot, więc zmiana pędu nie jest różnicą samych szybkości. Reakcja podłoża i grawitacja razem dają popęd wypadkowy."
+  },
+  // styczeń 2026 · 2.1
+  "7-cke3-0": {
+    plain:"Narysuj parę sił wzajemnego oddziaływania w czasie kontaktu kul.",
+    skill:"Rozpoznaję pary sił z III zasady dynamiki.",
+    hints:[
+      "Zaznacz dwa różne ciała jako miejsca przyłożenia sił.",
+      "Ustal prostą łączącą środki kul i zwrot odpychania każdej z nich.",
+      "Narysuj po jednym wektorze na każdej kuli, wzdłuż tej prostej, o tej samej długości i przeciwnych zwrotach."
+    ],
+    explain:"III zasada dynamiki wiąże siły działające na różne ciała. Ich wartości są jednakowe niezależnie od mas kul."
+  },
+  // styczeń 2026 · 2.2
+  "7-cke3-1": {
+    plain:"Wyznacz iloraz mas kul z warunków zderzenia doskonale sprężystego.",
+    skill:"Rozwiązuję układ równań zachowania pędu i energii kinetycznej.",
+    hints:[
+      "Ustal dodatni zwrot osi i prędkości każdej kuli przed i po zderzeniu.",
+      "Zapisz dwa bilanse z uwzględnieniem przeciwnych zwrotów po zderzeniu.",
+      "Z bilansu pędu wyznacz v_1/v_2 = (m_2 − m_1)/m_1; z bilansu energii otrzymasz jego kwadrat jako (m_1 + m_2)/m_1. Porównaj te równania i odrzuć niefizyczne masy."
+    ],
+    explain:"Pęd jest wielkością wektorową, a energia kinetyczna skalarną. W sprężystym zderzeniu izolowanych ciał oba bilanse muszą być spełnione jednocześnie."
+  },
+  // Informator 3 · 3.1
+  "7-cke4-0": {
+    plain:"Wykaż podaną masę drugiego ciała z pomiarów diagramu.",
+    skill:"Stosuję zasadę zachowania pędu do składowych ruchu na płaszczyźnie.",
+    hints:[
+      "Wybierz jednakowe odstępy czasu przed i po zderzeniu.",
+      "Odczytaj składowe przesunięć obu ciał po zderzeniu; podziel je przez ten sam odstęp czasu.",
+      "Użyj bilansu pędu w kierunku prostopadłym do początkowego ruchu A i wyznacz m_B. Możesz sprawdzić wynik z bilansu wzdłuż ruchu początkowego."
+    ],
+    explain:"Początkowy pęd poprzeczny całego układu jest zerowy. W bilansie można używać wspólnych jednostek umownych prędkości, bo ich przelicznik się skraca."
+  },
+  // Informator 3 · 3.2
+  "7-cke4-1": {
+    plain:"Porównaj energię kinetyczną układu po zderzeniu i przed nim, a następnie uzasadnij klasyfikację.",
+    skill:"Rozpoznaję sprężystość zderzenia z bilansu energii kinetycznej.",
+    hints:[
+      "Ustal, które ciała poruszały się przed zderzeniem i które po nim.",
+      "Oblicz kwadraty szybkości jako sumy kwadratów składowych wyznaczonych z diagramu.",
+      "Zsumuj m·v²/2 osobno przed i po zderzeniu; podziel energię po przez energię przed i porównaj z jednością."
+    ],
+    explain:"W zderzeniu doskonale sprężystym całkowita energia kinetyczna układu jest zachowana. Wspólny przelicznik jednostek prędkości skraca się w ilorazie energii."
+  },
+  // grudzień 2024 · 2.1
+  "8-cke-0": {
+    plain:"Uzupełnij oba diagramy sił, zachowując skalę podanej siły wyporu.",
+    skill:"Łączę warunek równowagi z zależnością siły wyporu od zanurzonej objętości.",
+    hints:[
+      "Sprawdź, jakie siły działają na każde nieruchome ciało.",
+      "Porównaj zanurzone objętości obu ciał, pamiętając o równych wymiarach.",
+      "Ustal F_g1 z równowagi C_1, wyznacz F_w2 z proporcji zanurzonych objętości i użyj równowagi C_2. Narysuj odpowiednie wektory."
+    ],
+    explain:"Równowaga wymaga zerowej wypadkowej dla każdego ciała oddzielnie. Prawo Archimedesa wiąże siłę wyporu z wypartą objętością cieczy."
+  },
+  // grudzień 2024 · 2.2
+  "8-cke-1": {
+    plain:"Wyznacz gęstość cieczy X z warunku pływania tego samego ciała w obu cieczach.",
+    skill:"Porównuję siły wyporu dla różnych cieczy przy tej samej masie ciała.",
+    hints:[
+      "Zauważ, co pozostaje niezmienne po przeniesieniu ciała.",
+      "Zapisz warunek równowagi w obu cieczach, używając odpowiednich ułamków objętości.",
+      "Przyrównaj ρ_w·g·V_zan,w oraz ρ_X·g·V_zan,X; skróć wspólne czynniki i wyznacz ρ_X."
+    ],
+    explain:"Siła grawitacji działająca na ciało nie zmienia się po przeniesieniu. Mniejsza wyparta objętość przy tej samej sile wymaga większej gęstości płynu."
+  },
+  // Informator 24 · 24.1
+  "8-cke2-0": {
+    plain:"Wybierz kierunek przekazywania ciepła podczas parowania oraz zachowanie ciśnienia pary nad cieczą w rurce.",
+    skill:"Rozróżniam przemianę fazową od równowagi pary nasyconej.",
+    hints:[
+      "Oddziel otwartą powierzchnię cieczy od zamkniętej przestrzeni w rurce.",
+      "Rozważ energię potrzebną do przejścia cząsteczek do fazy gazowej i warunki panujące nad słupem.",
+      "Użyj informacji o stałej temperaturze i maksymalnym ciśnieniu pary. Oceń kierunek transferu ciepła potrzebnego do parowania."
+    ],
+    explain:"Parowanie i skraplanie są procesami wymiany energii. W zamkniętej przestrzeni para nasycona może pozostawać w równowadze dynamicznej z cieczą."
+  },
+  // Informator 24 · 24.2
+  "8-cke2-1": {
+    plain:"Sprawdź, czy uwzględnienie ciśnienia pary zmienia wysokość słupa po wymaganym zaokrągleniu.",
+    skill:"Oceniam wpływ małego składnika na dokładność wyniku.",
+    hints:[
+      "Sprowadź oba ciśnienia do tych samych jednostek.",
+      "Zapisz wysokość z poprawką p_pary oraz bez niej; porównaj względną zmianę.",
+      "Oblicz h = (p_at − p_pary)/(ρg) i h_0 = p_at/(ρg) z danych kolejnego podzadania, a następnie zaokrąglij obie do czterech cyfr znaczących."
+    ],
+    explain:"Mały stosunek ciśnień oznacza małą względną zmianę wysokości. O tym, czy zmienia zaokrąglony wynik, rozstrzyga porównanie obu wartości przy zadanej dokładności."
+  },
+  // Informator 24 · 24.3
+  "8-cke2-2": {
+    plain:"Oblicz wysokość słupa rtęci i zaokrąglij wynik zgodnie z poleceniem.",
+    skill:"Stosuję równanie hydrostatyczne barometru i przeliczam jednostki.",
+    hints:[
+      "Wybierz wspólny poziom w połączonej rtęci.",
+      "Zapisz równowagę ciśnień, uwzględniając ciśnienie nad słupem, i przelicz hPa na Pa.",
+      "Wyznacz h = (p_at − p_pary)/(ρg) albo zastosuj uzasadnione wcześniej pominięcie p_pary. Przelicz metry na milimetry i zaokrąglij."
+    ],
+    explain:"Ciśnienie w połączonej cieczy na tym samym poziomie jest równe w stanie równowagi. Wysokość słupa zależy od różnicy ciśnień po obu stronach."
+  }
+});

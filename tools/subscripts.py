@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢᵣᵤᵥ", "0123456789aeoxhklmnpstiruv"))
+SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉ₐₑₒₓₕₖₗₘₙₚₛₜᵢᵣᵤᵥᵧ", "0123456789aeoxhklmnpstiruvy"))
 CAPS = dict(zip("ᴬᴮᴀᴅᶜᴰˣ", "ABADCDX"))
 WORD = "A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ"
 FIXED = [("v₀A", "v_{0A}"), ("v₀B", "v_{0B}"), ("Wg,cykl", "W_{g,cykl}"), ("ΔUcykl", "ΔU_cykl")]
