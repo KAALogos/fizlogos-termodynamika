@@ -12,20 +12,20 @@ Ciepło to energia przekazywana między układami wskutek różnicy temperatur. 
 
 W układzie izolowanym od otoczenia, w którym nie wykonuje się pracy i nie zachodzą inne transfery energii, energia oddana przez jedno ciało jest równa energii pobranej przez drugie.
 
-Q₁ + Q₂ = 0
+Q_1 + Q_2 = 0
 
-Przyjmujemy Q > 0 dla ciała pobierającego ciepło i Q < 0 dla ciała oddającego ciepło. Gdy używamy dodatnich wartości bezwzględnych, zapisujemy Qodd = Qpob.
+Przyjmujemy Q > 0 dla ciała pobierającego ciepło i Q < 0 dla ciała oddającego ciepło. Gdy używamy dodatnich wartości bezwzględnych, zapisujemy Q_odd = Q_pob.
 
 :::rysunek t2-ciala
-Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q₁ < 0, Q₂ > 0.
+Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q_1 < 0, Q_2 > 0.
 :::
 
 **Przykład rozwiązany**
 
 Gorący metal przekazuje chłodniejszej cieczy 750 J ciepła. Układ jest izolowany od otoczenia.
 
-1. Metal oddaje energię, więc Qmetal = −750 J.
-2. Ciecz pobiera energię, więc Qciecz = +750 J.
+1. Metal oddaje energię, więc Q_metal = −750 J.
+2. Ciecz pobiera energię, więc Q_ciecz = +750 J.
 3. Bilans: −750 J + 750 J = 0 J.
 
 :::dlaczego Bilans układu
@@ -35,7 +35,7 @@ Ciepło oddane przez jedno ciało nie znika. Jeżeli układ jest izolowany i nie
 :::pytanie
 W izolowanym układzie jedno ciało oddało 470 J, a drugie i trzecie pobrały odpowiednio 150 J oraz nieznaną ilość ciepła. Oblicz ciepło pobrane przez trzecie ciało.
 Odpowiedź:
-−470 J + 150 J + Q₃ = 0, więc Q₃ = +320 J.
+−470 J + 150 J + Q_3 = 0, więc Q_3 = +320 J.
 :::
 
 ### 1.2 Ciepło właściwe
@@ -52,7 +52,7 @@ Jeżeli c można uznać za stałe w rozpatrywanym przedziale temperatur:
 
 Q = m·c·ΔT
 
-ΔT = T₂ − T₁
+ΔT = T_2 − T_1
 
 **Przykład rozwiązany**
 
@@ -90,9 +90,9 @@ Odpowiedź:
 Nie. Dla tej samej substancji bez strat ciepła jest tak tylko wtedy, gdy mieszamy równe masy o takim samym cieple właściwym.
 :::
 
-Jeżeli dwa ciała osiągają wspólną temperaturę Tₖ, a nie zmieniają stanu skupienia, ich ciepło można opisać zależnością Q = m·c·ΔT. W układzie izolowanym, pomijając pojemność cieplną naczynia:
+Jeżeli dwa ciała osiągają wspólną temperaturę T_k, a nie zmieniają stanu skupienia, ich ciepło można opisać zależnością Q = m·c·ΔT. W układzie izolowanym, pomijając pojemność cieplną naczynia:
 
-m₁·c₁·(Tₖ − T₁) + m₂·c₂·(Tₖ − T₂) = 0
+m_1·c_1·(T_k − T_1) + m_2·c_2·(T_k − T_2) = 0
 
 **Przykład rozwiązany**
 
@@ -100,18 +100,18 @@ Zmieszano 0,4 kg wody o temperaturze 55°C i 0,6 kg wody o temperaturze 25°C. P
 
 1. Woda cieplejsza oddaje ciepło, a chłodniejsza je pobiera.
 2. Obie porcje mają to samo c, które skraca się w równaniu bilansu.
-3. 0,4·(55 − tₖ) = 0,6·(tₖ − 25).
-4. 22 − 0,4·tₖ = 0,6·tₖ − 15.
-5. tₖ = 37°C. Wynik leży między temperaturami początkowymi i jest bliższy temperaturze większej porcji wody.
+3. 0,4·(55 − t_k) = 0,6·(t_k − 25).
+4. 22 − 0,4·t_k = 0,6·t_k − 15.
+5. t_k = 37°C. Wynik leży między temperaturami początkowymi i jest bliższy temperaturze większej porcji wody.
 
 **Przykład częściowo rozwiązany**
 
 W tych samych warunkach zmieszano 0,3 kg wody o temperaturze 70°C i 0,9 kg wody o temperaturze 18°C.
 
 :::pytanie
-Uzupełnij równanie 0,3·(70 − tₖ) = 0,9·(tₖ − …) i wyznacz temperaturę końcową.
+Uzupełnij równanie 0,3·(70 − t_k) = 0,9·(t_k − …) i wyznacz temperaturę końcową.
 Odpowiedź:
-0,3·(70 − tₖ) = 0,9·(tₖ − 18). Stąd 1,2·tₖ = 37,2 i tₖ = 31°C.
+0,3·(70 − t_k) = 0,9·(t_k − 18). Stąd 1,2·t_k = 37,2 i t_k = 31°C.
 :::
 
 **Analiza błędu**
@@ -230,24 +230,24 @@ Odpowiedź:
 Nie. Część energii może ogrzewać naczynie lub trafiać do otoczenia.
 :::
 
-W bilansie ogrzewania należy rozróżnić energię dostarczoną przez grzałkę E, energię otrzymaną przez próbkę Qpob oraz energię przekazaną pozostałym elementom układu i otoczeniu Estrat. Gdy nie ma innych istotnych składników bilansu:
+W bilansie ogrzewania należy rozróżnić energię dostarczoną przez grzałkę E, energię otrzymaną przez próbkę Q_pob oraz energię przekazaną pozostałym elementom układu i otoczeniu E_strat. Gdy nie ma innych istotnych składników bilansu:
 
-E = Qpob + Estrat
+E = Q_pob + E_strat
 
 Wszystkie trzy wielkości w tym zapisie oznaczają nieujemne wartości energii. Jeżeli każdemu strumieniowi energii odpowiada stała moc, ten sam bilans można opisać mocami:
 
-P = Ppróbki + Pstrat
+P = P_próbki + P_strat
 
 :::rysunek t2-grzalka
-Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Qpob i energię przekazaną naczyniu i otoczeniu Estrat.
+Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Q_pob i energię przekazaną naczyniu i otoczeniu E_strat.
 :::
 
 **Przykład rozwiązany**
 
 W pomiarze zużycia energii grzałka pobrała 72 kJ. Na ogrzewanie próbki przypadło 61 kJ. Wyznacz energię przekazaną pozostałym elementom i otoczeniu oraz jej udział w energii dostarczonej.
 
-1. E = Qpob + Estrat.
-2. Estrat = 72 kJ − 61 kJ = 11 kJ.
+1. E = Q_pob + E_strat.
+2. E_strat = 72 kJ − 61 kJ = 11 kJ.
 3. Udział strat = 11/72 ≈ 0,153, czyli około 15,3%.
 
 :::dlaczego Strata energii
@@ -346,8 +346,8 @@ W przemianie gazowej jeden lub więcej parametrów stanu ulega zmianie. Szczegó
 Gaz znajduje się w cylindrze z ruchomym tłokiem. Stałe obciążenie i stałe ciśnienie atmosferyczne zapewniają niezmienne ciśnienie gazu podczas powolnego ogrzewania. Gaz ma początkowo temperaturę 275 K i objętość 2,8 dm³. Oblicz temperaturę, przy której objętość wyniesie 3,92 dm³.
 
 1. Ciśnienie jest stałe: jest to przemiana izobaryczna.
-2. Z równania stanu V₁/T₁ = V₂/T₂.
-3. T₂ = T₁·V₂/V₁ = 275·3,92/2,8 K = 385 K.
+2. Z równania stanu V_1/T_1 = V_2/T_2.
+3. T_2 = T_1·V_2/V_1 = 275·3,92/2,8 K = 385 K.
 
 :::dlaczego Stałe ciśnienie
 Ruchomy tłok sam w sobie nie gwarantuje stałego ciśnienia. Potrzebne jest stałe ciśnienie zewnętrzne oraz powolna przemiana, w której ciśnienie gazu jest w przybliżeniu równe ciśnieniu zewnętrznemu.
@@ -358,9 +358,9 @@ Ruchomy tłok sam w sobie nie gwarantuje stałego ciśnienia. Potrzebne jest sta
 W sztywnym naczyniu ciśnienie gazu wzrosło ze 112 kPa do 126 kPa. Początkowa temperatura wynosiła 288 K.
 
 :::pytanie
-Uzupełnij T₂ = 288·(…/…) K. Oblicz temperaturę końcową.
+Uzupełnij T_2 = 288·(…/…) K. Oblicz temperaturę końcową.
 Odpowiedź:
-T₂ = 288·126/112 K = 324 K. Stała objętość pozwala wykorzystać proporcjonalność p do T.
+T_2 = 288·126/112 K = 324 K. Stała objętość pozwala wykorzystać proporcjonalność p do T.
 :::
 
 :::pytanie
@@ -383,11 +383,11 @@ Rozpatrujemy ustaloną ilość gazu doskonałego w cylindrze z ruchomym tłokiem
 Dwa cylindry z gazem. W cylindrze A tłok przesuwa się w dół, energia przez pracę dopływa do gazu. W cylindrze B tłok przesuwa się w górę, energia odpływa od gazu.
 :::
 
-Wg oznacza pracę wykonaną przez gaz, a W – pracę wykonaną nad gazem. Są to wielkości ze znakiem.
+W_g oznacza pracę wykonaną przez gaz, a W – pracę wykonaną nad gazem. Są to wielkości ze znakiem.
 
-W = −Wg
+W = −W_g
 
-| Przemiana przy dodatnim ciśnieniu | Wg | W |
+| Przemiana przy dodatnim ciśnieniu | W_g | W |
 |---|---:|---:|
 | Rozprężanie | + | − |
 | Sprężanie | − | + |
@@ -402,13 +402,13 @@ Znak pracy określa kierunek przekazywania energii przez pracę. Nie określa je
 Gaz podniósł ciężarek, zwiększając jego energię potencjalną o 18 J. Pomijamy tarcie i inne zmiany energii mechanicznej; tłok i ciężarek zaczynają i kończą ruch w spoczynku, a jedynym obciążeniem jest ciężarek (idealizowany tłok o pomijalnej masie, nad nim próżnia).
 
 1. Gaz przekazał ciężarkowi 18 J energii przez pracę.
-2. Wg = +18 J.
+2. W_g = +18 J.
 3. W = −18 J.
 
 :::pytanie
-Ciężarek podczas powolnego opadania przekazuje gazowi 27 J energii przez pracę. Podaj W i Wg. Dlaczego znaki są przeciwne?
+Ciężarek podczas powolnego opadania przekazuje gazowi 27 J energii przez pracę. Podaj W i W_g. Dlaczego znaki są przeciwne?
 Odpowiedź:
-W = +27 J, Wg = −27 J. Obie wielkości opisują ten sam transfer energii, ale z przeciwnych perspektyw.
+W = +27 J, W_g = −27 J. Obie wielkości opisują ten sam transfer energii, ale z przeciwnych perspektyw.
 :::
 
 ### 2.4 Praca przy stałym ciśnieniu
@@ -425,9 +425,9 @@ Ciśnienie p określa siłę nacisku przypadającą na jednostkę powierzchni. J
 Cylinder z tłokiem o powierzchni S przesuniętym o h. Dodatkowa objętość ΔV = S·h, siła gazu F = p·S skierowana w górę.
 :::
 
-Wg = F·h = p·S·h = p·ΔV
+W_g = F·h = p·S·h = p·ΔV
 
-ΔV = V₂ − V₁
+ΔV = V_2 − V_1
 
 W = −p·ΔV
 
@@ -439,21 +439,21 @@ Pa·m³ = (N/m²)·m³ = N·m = J. W obliczeniach można używać paskali i metr
 
 **Przykład rozwiązany**
 
-Gaz podnosi tłok o powierzchni 0,003 m² przy stałym ciśnieniu 130 kPa. Tłok przesuwa się o 0,07 m. Oblicz Wg i W.
+Gaz podnosi tłok o powierzchni 0,003 m² przy stałym ciśnieniu 130 kPa. Tłok przesuwa się o 0,07 m. Oblicz W_g i W.
 
 1. p = 130 000 Pa.
 2. F = p·S = 130 000·0,003 N = 390 N.
-3. Wg = F·h = 390·0,07 J = 27,3 J.
+3. W_g = F·h = 390·0,07 J = 27,3 J.
 4. W = −27,3 J, ponieważ energia jest przekazywana otoczeniu przez gaz.
 
 **Przykład częściowo rozwiązany**
 
-Tłok o powierzchni 0,005 m² jest wciskany o 0,06 m przy stałym ciśnieniu 110 kPa. Siła nacisku ma wartość 550 N. Wyznacz wartość bezwzględną pracy, a następnie W i Wg.
+Tłok o powierzchni 0,005 m² jest wciskany o 0,06 m przy stałym ciśnieniu 110 kPa. Siła nacisku ma wartość 550 N. Wyznacz wartość bezwzględną pracy, a następnie W i W_g.
 
 :::pytanie
-Uzupełnij: |W| = 550 N·…; W = …; Wg = … .
+Uzupełnij: |W| = 550 N·…; W = …; W_g = … .
 Odpowiedź:
-|W| = 550·0,06 J = 33 J. W = +33 J, Wg = −33 J. Energia przez pracę trafia do gazu.
+|W| = 550·0,06 J = 33 J. W = +33 J, W_g = −33 J. Energia przez pracę trafia do gazu.
 :::
 
 :::pytanie
@@ -484,7 +484,7 @@ W powyższej przemianie pole pod krzywą odpowiada energii około 208 J. Wyznacz
 
 1. Strzałka wskazuje ruch od większej do mniejszej objętości.
 2. Otoczenie wykonuje pracę nad gazem.
-3. W ≈ +208 J, a Wg ≈ −208 J.
+3. W ≈ +208 J, a W_g ≈ −208 J.
 
 :::dlaczego Pole i znak pracy
 Geometryczne pole figury jest nieujemne. Znak pracy nie jest znakiem pola, lecz wynika z kierunku przemiany. W przypadku krzywej, na której kierunek zmiany objętości się odwraca, trzeba rozpatrywać poszczególne fragmenty oddzielnie.
@@ -495,9 +495,9 @@ Geometryczne pole figury jest nieujemne. Znak pracy nie jest znakiem pola, lecz 
 W innej powolnej przemianie gaz zwiększa objętość. Pole pod krzywą odpowiada 73 J.
 
 :::pytanie
-Wartość bezwzględna pracy jest równa 73 J. Uzupełnij Wg i W.
+Wartość bezwzględna pracy jest równa 73 J. Uzupełnij W_g i W.
 Odpowiedź:
-Wg = +73 J, W = −73 J.
+W_g = +73 J, W = −73 J.
 :::
 
 :::pytanie
@@ -518,7 +518,7 @@ Zmiana energii wewnętrznej zamkniętego układu jest sumą ciepła przekazanego
 
 ΔU = Q + W
 
-ΔU = U₂ − U₁ – zmiana energii wewnętrznej gazu; Q – ciepło netto przekazane gazowi; W – praca netto wykonana nad gazem. Rozpatrujemy tylko pracę objętościową.
+ΔU = U_2 − U_1 – zmiana energii wewnętrznej gazu; Q – ciepło netto przekazane gazowi; W – praca netto wykonana nad gazem. Rozpatrujemy tylko pracę objętościową.
 
 | Znak | Q | W | ΔU |
 |---|---|---|---|
@@ -568,7 +568,7 @@ B. W rozwiązaniu A pracę wykonaną przez gaz potraktowano jako dodatnią prac�
 :::
 
 :::dlaczego Równoważne konwencje zapisu
-Ponieważ W = −Wg, pierwszą zasadę można również zapisać jako ΔU = Q − Wg. Znak w równaniu zależy od definicji pracy. Nie wolno podstawiać wartości Wg w miejsce W bez zmiany znaku.
+Ponieważ W = −W_g, pierwszą zasadę można również zapisać jako ΔU = Q − W_g. Znak w równaniu zależy od definicji pracy. Nie wolno podstawiać wartości W_g w miejsce W bez zmiany znaku.
 :::
 
 :::pytanie
@@ -585,31 +585,31 @@ Odpowiedź:
 Nie. Siły działają na ścianki, ale granica układu się nie przesuwa.
 :::
 
-Ciepło molowe przy stałej objętości Cᵥ określa, ile ciepła należy dostarczyć jednemu molowi gazu, aby zwiększyć jego temperaturę o 1 K przy stałej objętości. Jednostką jest J/(mol·K).
+Ciepło molowe przy stałej objętości C_v określa, ile ciepła należy dostarczyć jednemu molowi gazu, aby zwiększyć jego temperaturę o 1 K przy stałej objętości. Jednostką jest J/(mol·K).
 
-Dla gazu doskonałego o stałym Cᵥ:
+Dla gazu doskonałego o stałym C_v:
 
-ΔU = n·Cᵥ·ΔT
+ΔU = n·C_v·ΔT
 
 W przemianie izochorycznej W = 0, dlatego z pierwszej zasady termodynamiki ΔU = Q + W wynika:
 
-Qᵥ = n·Cᵥ·ΔT
+Q_v = n·C_v·ΔT
 
 **Przykład rozwiązany**
 
-Do 0,7 mola gazu w sztywnym naczyniu dostarczono 294 J ciepła. Cᵥ = 21 J/(mol·K). Oblicz przyrost temperatury.
+Do 0,7 mola gazu w sztywnym naczyniu dostarczono 294 J ciepła. C_v = 21 J/(mol·K). Oblicz przyrost temperatury.
 
-1. Objętość jest stała, więc Qᵥ = n·Cᵥ·ΔT.
-2. ΔT = Qᵥ/(n·Cᵥ).
+1. Objętość jest stała, więc Q_v = n·C_v·ΔT.
+2. ΔT = Q_v/(n·C_v).
 3. ΔT = 294/(0,7·21) K = 20 K.
 
 :::dlaczego Energia wewnętrzna i ciepło
-Wzór ΔU = n·Cᵥ·ΔT stosujemy do zmiany energii wewnętrznej gazu doskonałego o stałym Cᵥ również wtedy, gdy jego objętość się zmienia. Zapis Q = n·Cᵥ·ΔT dotyczy tutaj przemiany izochorycznej. Nie należy utożsamiać tych dwóch wielkości we wszystkich przemianach.
+Wzór ΔU = n·C_v·ΔT stosujemy do zmiany energii wewnętrznej gazu doskonałego o stałym C_v również wtedy, gdy jego objętość się zmienia. Zapis Q = n·C_v·ΔT dotyczy tutaj przemiany izochorycznej. Nie należy utożsamiać tych dwóch wielkości we wszystkich przemianach.
 :::
 
 **Przykład częściowo rozwiązany**
 
-0,9 mola gazu o Cᵥ = 24 J/(mol·K) w sztywnym zbiorniku otrzymuje 367,2 J ciepła.
+0,9 mola gazu o C_v = 24 J/(mol·K) w sztywnym zbiorniku otrzymuje 367,2 J ciepła.
 
 :::pytanie
 Uzupełnij ΔT = …/(0,9·24) K. Oblicz przyrost temperatury.
@@ -618,9 +618,9 @@ Odpowiedź:
 :::
 
 :::pytanie
-Wartość Cᵥ wynosi 21 J/(mol·K). Czy jest to energia potrzebna do ogrzania 1 kg gazu o 1 K?
+Wartość C_v wynosi 21 J/(mol·K). Czy jest to energia potrzebna do ogrzania 1 kg gazu o 1 K?
 Odpowiedź:
-Nie. Cᵥ odnosi się do jednego mola gazu, a nie do jednego kilograma.
+Nie. C_v odnosi się do jednego mola gazu, a nie do jednego kilograma.
 :::
 
 ### 2.8 Energia wewnętrzna jako funkcja stanu
@@ -633,11 +633,11 @@ Dla ustalonej ilości gazu doskonałego nie. Jeśli temperatura końcowa jest r�
 
 Energia wewnętrzna U jest funkcją stanu: jej wartość zależy od aktualnego stanu układu, a nie od historii przemian. W przypadku ustalonej ilości gazu doskonałego zależy ona tylko od temperatury.
 
-Jeżeli molowe ciepło przy stałej objętości Cᵥ można uznać za stałe, to niezależnie od rodzaju przemiany gazu doskonałego:
+Jeżeli molowe ciepło przy stałej objętości C_v można uznać za stałe, to niezależnie od rodzaju przemiany gazu doskonałego:
 
-ΔU = n·Cᵥ·ΔT
+ΔU = n·C_v·ΔT
 
-n – liczba moli gazu, Cᵥ – molowe ciepło przy stałej objętości, ΔT – zmiana temperatury w kelwinach.
+n – liczba moli gazu, C_v – molowe ciepło przy stałej objętości, ΔT – zmiana temperatury w kelwinach.
 
 :::rysunek t3-temperatura
 Wykres T(t): temperatura rośnie od 295 K w chwili 0 s do 325 K w chwili 35 s, potem spada do 295 K w chwili 90 s.
@@ -645,7 +645,7 @@ Wykres T(t): temperatura rośnie od 295 K w chwili 0 s do 325 K w chwili 35 s, p
 
 **Przykład rozwiązany**
 
-W powyższym doświadczeniu cylinder zawiera 0,4 mola gazu doskonałego o Cᵥ = 21 J/(mol·K). Tłok może się poruszać. Oblicz zmianę energii wewnętrznej od chwili 0 s do 35 s oraz od chwili 0 s do 90 s.
+W powyższym doświadczeniu cylinder zawiera 0,4 mola gazu doskonałego o C_v = 21 J/(mol·K). Tłok może się poruszać. Oblicz zmianę energii wewnętrznej od chwili 0 s do 35 s oraz od chwili 0 s do 90 s.
 
 1. W pierwszym przedziale ΔT = 325 K − 295 K = 30 K.
 2. ΔU = 0,4·21·30 J = +252 J.
@@ -657,7 +657,7 @@ U opisuje stan układu. Q i W opisują przekazywanie energii w czasie przemiany;
 :::
 
 :::pytanie
-Po wykonaniu pewnej przemiany gaz o n = 0,2 mola i Cᵥ = 21 J/(mol·K) ma temperaturę o 17 K niższą niż początkowo. Uzupełnij: ΔU = 0,2·21·(…) J = … .
+Po wykonaniu pewnej przemiany gaz o n = 0,2 mola i C_v = 21 J/(mol·K) ma temperaturę o 17 K niższą niż początkowo. Uzupełnij: ΔU = 0,2·21·(…) J = … .
 Odpowiedź:
 ΔU = 0,2·21·(−17) J = −71,4 J.
 :::
@@ -682,19 +682,19 @@ Q = 0
 
 Z pierwszej zasady termodynamiki wynika:
 
-ΔU = W = −Wg
+ΔU = W = −W_g
 
 Jeśli gaz doskonały podczas rozprężania wykonuje pracę nad otoczeniem, jego energia wewnętrzna maleje, a temperatura spada. Podczas sprężania, w którym otoczenie wykonuje pracę nad gazem, energia wewnętrzna i temperatura rosną.
 
 :::rysunek t2-adiabata
-Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T₂ > T₁, ΔU = W > 0.
+Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T_2 > T_1, ΔU = W > 0.
 :::
 
 Dla odwracalnej przemiany adiabatycznej gazu doskonałego o stałych ciepłach molowych zachodzi zależność:
 
 p·Vᵏ = const
 
-Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = Cₚ/Cᵥ > 1). W zadaniach zależność p·Vᵏ = const może być podana jako informacja. Nie jest ona definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
+Wykładnik k jest dodatnią wielkością bezwymiarową (dla takiego gazu k = C_p/C_v > 1). W zadaniach zależność p·Vᵏ = const może być podana jako informacja. Nie jest ona definicją każdej przemiany adiabatycznej: o adiabatyczności decyduje brak wymiany ciepła.
 
 :::dlaczego Adiabata i izoterma
 W adiabatycznym rozprężaniu, podczas którego gaz wykonuje pracę, energia wewnętrzna gazu maleje. W izotermicznym rozprężaniu gazu doskonałego pozostaje stała, ponieważ gaz pobiera ciepło. Dla tego samego stanu początkowego odwracalna adiabata opada na wykresie p(V) szybciej niż izoterma.
@@ -706,20 +706,20 @@ Wykres p(V): ze wspólnego punktu K wychodzą izoterma p·V = const (wyżej) i a
 
 **Przykład rozwiązany**
 
-W izolowanym cylindrze 0,5 mola gazu doskonałego o Cᵥ = 20 J/(mol·K) ogrzało się podczas sprężania o 24 K. Oblicz energię przekazaną gazowi przez pracę.
+W izolowanym cylindrze 0,5 mola gazu doskonałego o C_v = 20 J/(mol·K) ogrzało się podczas sprężania o 24 K. Oblicz energię przekazaną gazowi przez pracę.
 
-1. ΔU = n·Cᵥ·ΔT = 0,5·20·24 J = +240 J.
+1. ΔU = n·C_v·ΔT = 0,5·20·24 J = +240 J.
 2. Q = 0, więc W = ΔU = +240 J.
 3. Praca wykonana nad gazem wynosi 240 J.
 
 **Przykład częściowo rozwiązany**
 
-W odwracalnej przemianie adiabatycznej pewnego gazu k = 1,4, a w stanie początkowym p₁ = 180 kPa. Objętość końcowa jest dwa razy większa od początkowej.
+W odwracalnej przemianie adiabatycznej pewnego gazu k = 1,4, a w stanie początkowym p_1 = 180 kPa. Objętość końcowa jest dwa razy większa od początkowej.
 
 :::pytanie
-Uzupełnij p₂ = 180·(…)ᵏ kPa i oblicz ciśnienie końcowe.
+Uzupełnij p_2 = 180·(…)ᵏ kPa i oblicz ciśnienie końcowe.
 Odpowiedź:
-p₂ = 180·(1/2)^(1,4) kPa ≈ 68,2 kPa (wykładnik 1,4).
+p_2 = 180·(1/2)^(1,4) kPa ≈ 68,2 kPa (wykładnik 1,4).
 :::
 
 **Analiza błędu**
@@ -755,16 +755,16 @@ p = (n·R/V)·T
 Przy stałej objętości wykres jest prostą, której przedłużenie przechodzi przez początek układu współrzędnych. Współczynnik kierunkowy tej prostej wynosi n·R/V. Zatem przy tej samej ilości gazu większej objętości odpowiada mniejsze nachylenie izochory. Ogólna zależność pozwalająca wyznaczać objętość to V = n·R·T/p.
 
 :::rysunek t1-izochory
-Wykres p(T) z dwiema prostymi przez początek układu: V₁ przez (200 K; 100 kPa), V₂ przez (200 K; 60 kPa). Prosta V₁ jest bardziej stroma.
+Wykres p(T) z dwiema prostymi przez początek układu: V_1 przez (200 K; 100 kPa), V_2 przez (200 K; 60 kPa). Prosta V_1 jest bardziej stroma.
 :::
 
 **Przykład rozwiązany**
 
 Dla dwóch sztywnych zbiorników z taką samą liczbą moli gazu otrzymano powyższe proste. Który zbiornik ma większą objętość?
 
-1. Nachylenie izochory V₁ jest większe od nachylenia izochory V₂.
+1. Nachylenie izochory V_1 jest większe od nachylenia izochory V_2.
 2. Współczynnik kierunkowy n·R/V jest odwrotnie proporcjonalny do V przy ustalonym n.
-3. V₂ > V₁. Zbiornik oznaczony V₂ ma większą objętość.
+3. V_2 > V_1. Zbiornik oznaczony V_2 ma większą objętość.
 
 :::dlaczego Znaczenie nachylenia
 Nachylenie prostej izochory ma jednostkę Pa/K. Nie jest ono ani objętością, ani szybkością ogrzewania. Dotyczy zależności między ciśnieniem a temperaturą, a nie zależności od czasu.
@@ -794,33 +794,33 @@ Odpowiedź:
 Nie. Część energii gaz przekazuje otoczeniu, przesuwając tłok.
 :::
 
-Ciepło molowe przy stałym ciśnieniu Cₚ określa ilość ciepła potrzebną do ogrzania jednego mola gazu o 1 K przy stałym ciśnieniu.
+Ciepło molowe przy stałym ciśnieniu C_p określa ilość ciepła potrzebną do ogrzania jednego mola gazu o 1 K przy stałym ciśnieniu.
 
-Qₚ = n·Cₚ·ΔT
+Q_p = n·C_p·ΔT
 
 Dla gazu doskonałego obowiązuje zależność Mayera:
 
-Cₚ = Cᵥ + R
+C_p = C_v + R
 
 :::rysunek t1-cp
-Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę Wg. Obok podział Q na ΔU i Wg.
+Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę W_g. Obok podział Q na ΔU i W_g.
 :::
 
 :::dlaczego Zależność Mayera
-Przy stałym ciśnieniu p·ΔV = n·R·ΔT. Pierwsza zasada w konwencji ΔU = Q + W, gdzie W = −Wg, daje Q = ΔU + Wg. Dla gazu doskonałego ΔU = n·Cᵥ·ΔT i Wg = n·R·ΔT. Stąd Qₚ = n·(Cᵥ + R)·ΔT. Przy stałym ciśnieniu część ciepła podczas ogrzewania pokrywa pracę gazu, dlatego Cₚ jest większe od Cᵥ.
+Przy stałym ciśnieniu p·ΔV = n·R·ΔT. Pierwsza zasada w konwencji ΔU = Q + W, gdzie W = −W_g, daje Q = ΔU + W_g. Dla gazu doskonałego ΔU = n·C_v·ΔT i W_g = n·R·ΔT. Stąd Q_p = n·(C_v + R)·ΔT. Przy stałym ciśnieniu część ciepła podczas ogrzewania pokrywa pracę gazu, dlatego C_p jest większe od C_v.
 :::
 
 **Przykład rozwiązany**
 
-W doświadczeniu zmierzono Cₚ gazu doskonałego: 30,5 J/(mol·K). Oblicz Cᵥ.
+W doświadczeniu zmierzono C_p gazu doskonałego: 30,5 J/(mol·K). Oblicz C_v.
 
-1. Cₚ = Cᵥ + R.
-2. Cᵥ = Cₚ − R.
-3. Cᵥ = (30,5 − 8,31) J/(mol·K) = 22,19 J/(mol·K).
+1. C_p = C_v + R.
+2. C_v = C_p − R.
+3. C_v = (30,5 − 8,31) J/(mol·K) = 22,19 J/(mol·K).
 
 **Przykład częściowo rozwiązany**
 
-Przy stałym ciśnieniu 0,55 mola gazu o Cₚ = 29 J/(mol·K) pobiera 478,5 J ciepła.
+Przy stałym ciśnieniu 0,55 mola gazu o C_p = 29 J/(mol·K) pobiera 478,5 J ciepła.
 
 :::pytanie
 Oblicz przyrost temperatury. Uzupełnij ΔT = …/(0,55·29) K.
@@ -830,12 +830,12 @@ Odpowiedź:
 
 **Analiza błędu**
 
-Dla tego samego gazu podano Cₚ = 25 J/(mol·K) i Cᵥ = 33,31 J/(mol·K).
+Dla tego samego gazu podano C_p = 25 J/(mol·K) i C_v = 33,31 J/(mol·K).
 
 :::pytanie
 Czy wartości są zgodne z zależnością Mayera? Wskaż błąd.
 Odpowiedź:
-Nie. Cₚ powinno być większe od Cᵥ o R, a nie mniejsze. Przy Cₚ = 25 J/(mol·K) wartość Cᵥ wynosi około 16,69 J/(mol·K).
+Nie. C_p powinno być większe od C_v o R, a nie mniejsze. Przy C_p = 25 J/(mol·K) wartość C_v wynosi około 16,69 J/(mol·K).
 :::
 
 ### 3.3 Bilans energii i znaki wielkości
@@ -850,9 +850,9 @@ Dla ustalonej ilości gazu doskonałego rozpatrujemy wymianę ciepła i pracę o
 
 ΔU = Q + W
 
-W = −Wg
+W = −W_g
 
-| Znak | Q | W | Wg |
+| Znak | Q | W | W_g |
 |---|---|---|---|
 | + | Gaz pobiera ciepło netto | Energia przez pracę dopływa do gazu | Energia przez pracę odpływa od gazu |
 | − | Gaz oddaje ciepło netto | Energia przez pracę odpływa od gazu | Energia przez pracę dopływa do gazu |
@@ -870,7 +870,7 @@ Podczas powolnego sprężania gazu w izolowanym cieplnie cylindrze otoczenie wyk
 
 **Przykład częściowo rozwiązany**
 
-W innym doświadczeniu gaz ma Q = 0 i Wg = +42 J.
+W innym doświadczeniu gaz ma Q = 0 i W_g = +42 J.
 
 :::pytanie
 Uzupełnij W oraz ΔU. Ustal kierunek zmiany temperatury.
@@ -892,7 +892,7 @@ Odpowiedź:
 Nie. W cyklu zmiana energii wewnętrznej jest zerowa, lecz gaz może wykonać niezerową pracę netto kosztem ciepła pobranego netto.
 :::
 
-Cykl termodynamiczny jest ciągiem przemian, po których układ powraca do stanu początkowego. Na wykresie p(V) tworzy zamkniętą krzywą. W prostym cyklu przebiegającym zgodnie z ruchem wskazówek zegara gaz wykonuje dodatnią pracę netto Wg. W cyklu przebiegającym w przeciwnym kierunku dodatnia jest praca netto W.
+Cykl termodynamiczny jest ciągiem przemian, po których układ powraca do stanu początkowego. Na wykresie p(V) tworzy zamkniętą krzywą. W prostym cyklu przebiegającym zgodnie z ruchem wskazówek zegara gaz wykonuje dodatnią pracę netto W_g. W cyklu przebiegającym w przeciwnym kierunku dodatnia jest praca netto W.
 
 :::rysunek t3-cykl
 Wykres p(V): prostokątny cykl K (2; 160) → M (3,5; 160) → N (3,5; 100) → P (2; 100) → K, zgodnie z ruchem wskazówek zegara.
@@ -903,7 +903,7 @@ Wykres p(V): prostokątny cykl K (2; 160) → M (3,5; 160) → N (3,5; 100) → 
 W przedstawionym cyklu pole wnętrza pętli odpowiada 90 J. Podczas rozprężania ciśnienie jest większe niż podczas sprężania.
 
 1. W cyklu gaz wykonuje większą pracę podczas rozprężania niż wartość pracy wykonanej nad nim podczas sprężania.
-2. Wg netto = +90 J, a W netto = −90 J.
+2. W_g netto = +90 J, a W netto = −90 J.
 3. Gaz wraca do stanu początkowego, więc ΔU = 0.
 4. Z pierwszej zasady 0 = Q − 90 J, stąd Q = +90 J.
 
@@ -920,9 +920,9 @@ W = +112 J. Q = −112 J. Gaz oddaje ciepło netto.
 :::
 
 :::pytanie
-W pewnym cyklu gaz oddaje netto 86 J ciepła. Oblicz Wg i W. Uzasadnij, dlaczego nie wolno w bilansie przyjąć Q = 0 tylko dlatego, że stan końcowy jest równy początkowemu.
+W pewnym cyklu gaz oddaje netto 86 J ciepła. Oblicz W_g i W. Uzasadnij, dlaczego nie wolno w bilansie przyjąć Q = 0 tylko dlatego, że stan końcowy jest równy początkowemu.
 Odpowiedź:
-ΔU = 0, więc W = −Q = +86 J, a Wg = −86 J. Powrót do stanu początkowego dotyczy energii wewnętrznej, a nie sumy ciepła przekazanego podczas cyklu.
+ΔU = 0, więc W = −Q = +86 J, a W_g = −86 J. Powrót do stanu początkowego dotyczy energii wewnętrznej, a nie sumy ciepła przekazanego podczas cyklu.
 :::
 
 ## Temat 4
@@ -939,24 +939,24 @@ Silnik cieplny to urządzenie, które dzięki wymianie ciepła wykonuje pracę. 
 
 Grzejnik i chłodnica oznaczają tutaj źródło i odbiornik ciepła, a niekoniecznie określone elementy konstrukcyjne urządzenia.
 
-Przyjmujemy, że Qpob i Qodd to dodatnie wartości ilości ciepła pobranego i oddanego podczas całego cyklu. Ciepło netto to Q = Qpob − Qodd. Wg oznacza pracę gazu, W = −Wg – pracę nad gazem.
+Przyjmujemy, że Q_pob i Q_odd to dodatnie wartości ilości ciepła pobranego i oddanego podczas całego cyklu. Ciepło netto to Q = Q_pob − Q_odd. W_g oznacza pracę gazu, W = −W_g – pracę nad gazem.
 
-ΔUcykl = 0
+ΔU_cykl = 0
 
-Wg,cykl = Qpob − Qodd
+W_{g,cykl} = Q_pob − Q_odd
 
-W silniku cieplnym Wg,cykl > 0. Dla prostego cyklu na wykresie p(V) praca użyteczna jest równa polu wnętrza pętli przebieganej zgodnie z ruchem wskazówek zegara.
+W silniku cieplnym W_{g,cykl} > 0. Dla prostego cyklu na wykresie p(V) praca użyteczna jest równa polu wnętrza pętli przebieganej zgodnie z ruchem wskazówek zegara.
 
 :::rysunek t4-silnik
-Schemat silnika cieplnego: ciepło Qpob płynie z grzejnika do czynnika roboczego, ciepło Qodd z czynnika do chłodnicy, a praca Wg,cykl na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara.
+Schemat silnika cieplnego: ciepło Q_pob płynie z grzejnika do czynnika roboczego, ciepło Q_odd z czynnika do chłodnicy, a praca W_{g,cykl} na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara.
 :::
 
 **Przykład rozwiązany**
 
 Silnik wykonuje 12 jednakowych cykli. W każdym pobiera 450 J ciepła i wykonuje 120 J pracy użytecznej. Oblicz całkowite ciepło oddane chłodnicy.
 
-1. W jednym cyklu Qodd = Qpob − Wg,cykl = 450 J − 120 J = 330 J.
-2. W 12 cyklach Qodd,całk = 12·330 J = 3960 J.
+1. W jednym cyklu Q_odd = Q_pob − W_{g,cykl} = 450 J − 120 J = 330 J.
+2. W 12 cyklach Q_odd,całk = 12·330 J = 3960 J.
 
 :::dlaczego Powtarzalność cyklu
 Energia wewnętrzna czynnika może zmieniać się w poszczególnych przemianach, ale jej zmiana w pełnym cyklu jest zerowa. Dlatego nie trzeba dostarczać dodatkowej energii na przywrócenie początkowej wartości U poza bilansem tego cyklu.
@@ -988,14 +988,14 @@ Nie. Większą sprawność ma silnik, który potrzebuje mniej ciepła do wykonan
 
 Sprawność η określa, jaka część energii pobranej przez silnik w postaci ciepła zostaje przekazana w postaci użytecznej pracy.
 
-η = Wg,cykl/Qpob
+η = W_{g,cykl}/Q_pob
 
-η = (Qpob − Qodd)/Qpob = 1 − Qodd/Qpob
+η = (Q_pob − Q_odd)/Q_pob = 1 − Q_odd/Q_pob
 
-Sprawność jest wielkością bezwymiarową. Można ją podać jako ułamek lub procent. W oznaczeniach, w których W to praca użyteczna silnika, spotyka się zapis η = W/Qpob. W naszej konwencji W oznacza pracę nad gazem, dlatego w liczniku używamy Wg,cykl = |Wcykl| dla silnika.
+Sprawność jest wielkością bezwymiarową. Można ją podać jako ułamek lub procent. W oznaczeniach, w których W to praca użyteczna silnika, spotyka się zapis η = W/Q_pob. W naszej konwencji W oznacza pracę nad gazem, dlatego w liczniku używamy W_{g,cykl} = |W_cykl| dla silnika.
 
 :::rysunek t4-sprawnosc
-Dwa paski oznaczające ciepło pobrane Qpob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane.
+Dwa paski oznaczające ciepło pobrane Q_pob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane.
 :::
 
 **Przykład rozwiązany**
@@ -1003,8 +1003,8 @@ Dwa paski oznaczające ciepło pobrane Qpob = 100%. Silnik 1: 20% praca użytecz
 Silnik o sprawności 35% ma wykonać pracę użyteczną 7 kJ. Oblicz, ile ciepła musi pobrać i ile odda chłodnicy.
 
 1. η = 0,35.
-2. Qpob = Wg,cykl/η = 7/0,35 kJ = 20 kJ.
-3. Qodd = Qpob − Wg,cykl = 20 kJ − 7 kJ = 13 kJ.
+2. Q_pob = W_{g,cykl}/η = 7/0,35 kJ = 20 kJ.
+3. Q_odd = Q_pob − W_{g,cykl} = 20 kJ − 7 kJ = 13 kJ.
 
 :::dlaczego Wybór mianownika
 Sprawność odnosi pracę użyteczną do całej energii pobranej z grzejnika, nie do energii odprowadzonej do chłodnicy. Ciepło oddane nie jest energią dostarczoną do silnika.
@@ -1015,9 +1015,9 @@ Sprawność odnosi pracę użyteczną do całej energii pobranej z grzejnika, ni
 Silnik o sprawności 24% pobiera w ciągu minuty 50 kJ ciepła.
 
 :::pytanie
-Uzupełnij Wg = …·50 kJ i oblicz średnią moc użyteczną silnika.
+Uzupełnij W_g = …·50 kJ i oblicz średnią moc użyteczną silnika.
 Odpowiedź:
-Wg = 0,24·50 kJ = 12 kJ. P = 12 000 J/60 s = 200 W.
+W_g = 0,24·50 kJ = 12 kJ. P = 12 000 J/60 s = 200 W.
 :::
 
 **Analiza błędu**
@@ -1031,7 +1031,7 @@ Nie. Praca użyteczna nie może przekraczać energii pobranej w postaci ciepła.
 :::pytanie
 Jeśli dwa silniki mają tę samą sprawność, a pierwszy pobiera dwa razy więcej ciepła w jednostce czasu, jak mają się ich moce użyteczne?
 Odpowiedź:
-Pierwszy ma dwukrotnie większą moc użyteczną, ponieważ P = η·Qpob/Δt.
+Pierwszy ma dwukrotnie większą moc użyteczną, ponieważ P = η·Q_pob/Δt.
 :::
 
 ### 4.3 Ciepło w poszczególnych przemianach cyklu
@@ -1042,37 +1042,37 @@ Odpowiedź:
 Nie. Zerowe jest ciepło netto. Ciepło pobrane to suma dodatnich ilości ciepła przekazanego do gazu.
 :::
 
-W każdej przemianie obowiązuje bilans Q = ΔU + Wg. W cyklu należy rozpatrzyć poszczególne przemiany i ustalić kierunek przekazywania ciepła. Jeśli kierunek wymiany ciepła zmienia się w obrębie odcinka, trzeba rozdzielić go na odpowiednie części.
+W każdej przemianie obowiązuje bilans Q = ΔU + W_g. W cyklu należy rozpatrzyć poszczególne przemiany i ustalić kierunek przekazywania ciepła. Jeśli kierunek wymiany ciepła zmienia się w obrębie odcinka, trzeba rozdzielić go na odpowiednie części.
 
 | Przemiana gazu doskonałego | Ciepło Q | Kiedy gaz pobiera ciepło |
 |---|---|---|
-| Izochoryczna | n·Cᵥ·ΔT | Gdy temperatura rośnie |
-| Izobaryczna | n·Cₚ·ΔT | Gdy temperatura rośnie |
-| Izotermiczna | Wg | Gdy gaz wykonuje pracę podczas rozprężania |
+| Izochoryczna | n·C_v·ΔT | Gdy temperatura rośnie |
+| Izobaryczna | n·C_p·ΔT | Gdy temperatura rośnie |
+| Izotermiczna | W_g | Gdy gaz wykonuje pracę podczas rozprężania |
 | Adiabatyczna | 0 | Nie pobiera ani nie oddaje ciepła |
-| Inna | ΔU + Wg | Gdy suma jest dodatnia |
+| Inna | ΔU + W_g | Gdy suma jest dodatnia |
 
-Dla gazu doskonałego Cₚ = Cᵥ + R. Wartości Cᵥ i Cₚ traktujemy jako stałe w rozpatrywanym zakresie temperatur. Sumując ciepło w cyklu, odróżniamy trzy wielkości: Qpob (suma dodatnich składników), Qodd (suma wartości bezwzględnych ujemnych składników) i Qnetto = Qpob − Qodd.
+Dla gazu doskonałego C_p = C_v + R. Wartości C_v i C_p traktujemy jako stałe w rozpatrywanym zakresie temperatur. Sumując ciepło w cyklu, odróżniamy trzy wielkości: Q_pob (suma dodatnich składników), Q_odd (suma wartości bezwzględnych ujemnych składników) i Q_netto = Q_pob − Q_odd.
 
 :::rysunek t4-ciepla
-Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Qpob = Q(I) + Q(III), Qodd = |Q(II)|, Qnetto = Qpob − Qodd.
+Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Q_pob = Q(I) + Q(III), Q_odd = |Q(II)|, Q_netto = Q_pob − Q_odd.
 :::
 
 **Przykład rozwiązany**
 
-Dla pewnego cyklu zmierzono Qpob = 310 J i Qnetto = 70 J. Wiadomo, że w jednej z części gaz oddał 90 J ciepła, a pozostałe ciepło oddane przypadło na inną część cyklu. Ile ciepła oddał w tej innej części?
+Dla pewnego cyklu zmierzono Q_pob = 310 J i Q_netto = 70 J. Wiadomo, że w jednej z części gaz oddał 90 J ciepła, a pozostałe ciepło oddane przypadło na inną część cyklu. Ile ciepła oddał w tej innej części?
 
-1. Qodd = Qpob − Qnetto = 310 J − 70 J = 240 J.
+1. Q_odd = Q_pob − Q_netto = 310 J − 70 J = 240 J.
 2. Pozostałe ciepło oddane to 240 J − 90 J = 150 J.
 
 **Przykład częściowo rozwiązany**
 
-Podczas pewnej przemiany gazu ΔU = −84 J i Wg = +30 J. Kierunek przekazywania ciepła nie zmienia się w trakcie tej przemiany.
+Podczas pewnej przemiany gazu ΔU = −84 J i W_g = +30 J. Kierunek przekazywania ciepła nie zmienia się w trakcie tej przemiany.
 
 :::pytanie
-Uzupełnij Q = … + … i ustal, w której sumie (Qpob czy Qodd) należy uwzględnić tę przemianę.
+Uzupełnij Q = … + … i ustal, w której sumie (Q_pob czy Q_odd) należy uwzględnić tę przemianę.
 Odpowiedź:
-Q = −84 J + 30 J = −54 J. Do Qodd doliczamy 54 J, jeżeli kierunek przekazywania ciepła w całej przemianie jest ten sam.
+Q = −84 J + 30 J = −54 J. Do Q_odd doliczamy 54 J, jeżeli kierunek przekazywania ciepła w całej przemianie jest ten sam.
 :::
 
 :::dlaczego Ciepło netto i ciepło pobrane
@@ -1082,9 +1082,9 @@ Gdy w cyklu występuje zarówno pobieranie, jak i oddawanie ciepła, suma algebr
 **Analiza błędu**
 
 :::pytanie
-W pewnym cyklu pomiar wykazał Qnetto = 40 J. Obliczono sprawność, dzieląc pracę użyteczną przez 40 J. Dlaczego taki rachunek nie wystarcza do ustalenia sprawności?
+W pewnym cyklu pomiar wykazał Q_netto = 40 J. Obliczono sprawność, dzieląc pracę użyteczną przez 40 J. Dlaczego taki rachunek nie wystarcza do ustalenia sprawności?
 Odpowiedź:
-Qnetto jest równe pracy użytecznej w cyklu, więc taki iloraz daje 1. Do wyznaczenia sprawności trzeba znać całe ciepło pobrane, nie tylko różnicę ciepła pobranego i oddanego.
+Q_netto jest równe pracy użytecznej w cyklu, więc taki iloraz daje 1. Do wyznaczenia sprawności trzeba znać całe ciepło pobrane, nie tylko różnicę ciepła pobranego i oddanego.
 :::
 
 ### 4.4 Cykl odwrócony, pompa ciepła i chłodziarka
@@ -1095,9 +1095,9 @@ Odpowiedź:
 Tak. Lodówka odbiera ciepło z wnętrza, a do pomieszczenia przekazuje to ciepło wraz z energią dostarczoną przez napęd.
 :::
 
-W cyklu odwróconym czynnik roboczy pobiera ciepło z obszaru chłodniejszego i oddaje ciepło do obszaru cieplejszego. Do działania urządzenia potrzebna jest praca dostarczona z zewnątrz. W prostym cyklu odwróconym na wykresie p(V) obieg przebiega przeciwnie do ruchu wskazówek zegara. Wcykl jest dodatnie, Wg,cykl ujemne.
+W cyklu odwróconym czynnik roboczy pobiera ciepło z obszaru chłodniejszego i oddaje ciepło do obszaru cieplejszego. Do działania urządzenia potrzebna jest praca dostarczona z zewnątrz. W prostym cyklu odwróconym na wykresie p(V) obieg przebiega przeciwnie do ruchu wskazówek zegara. W_cykl jest dodatnie, W_{g,cykl} ujemne.
 
-Qodd = Qpob + Wcykl
+Q_odd = Q_pob + W_cykl
 
 W pompie ciepła celem jest ogrzewanie obszaru cieplejszego. W chłodziarce celem jest odbieranie ciepła z obszaru chłodniejszego. Oba urządzenia podlegają temu samemu bilansowi energii. W rzeczywistych urządzeniach czynnik roboczy może także zmieniać stan skupienia.
 
@@ -1109,7 +1109,7 @@ Lodówka i pompa ciepła: ciepło płynie z obszaru chłodniejszego (wnętrze lo
 
 W ciągu 2 minut pracująca chłodziarka pobiera z chłodzonego wnętrza 18 kJ ciepła. W tym czasie oddaje do pomieszczenia 24 kJ. Oblicz średnią moc dostarczaną do czynnika przez napęd w przyjętym modelu, przy założeniu pełnej liczby cykli.
 
-1. Wcykl,całk = Qodd − Qpob = 6 kJ.
+1. W_cykl,całk = Q_odd − Q_pob = 6 kJ.
 2. P = 6000 J/120 s = 50 W.
 
 :::dlaczego Kierunek przekazywania energii
@@ -1142,16 +1142,16 @@ Nie. Oprócz energii dostarczonej przez pracę pobiera ciepło z obszaru chłodn
 
 Efektywność pompy ciepła EPC jest ilorazem ciepła oddanego do obszaru ogrzewanego i pracy całkowitej dostarczonej czynnikowi roboczemu. W oznaczeniach stosowanych w zadaniach:
 
-EPC = |Qodd|/|Wcal|
+EPC = |Q_odd|/|W_cal|
 
-Przy przyjętej konwencji Qodd jest już dodatnią wartością, a Wcal = Wcykl > 0. Zatem:
+Przy przyjętej konwencji Q_odd jest już dodatnią wartością, a W_cal = W_cykl > 0. Zatem:
 
-EPC = Qodd/Wcal = 1 + Qpob/Wcal
+EPC = Q_odd/W_cal = 1 + Q_pob/W_cal
 
-Dla chłodziarki można zdefiniować współczynnik chłodniczy jako Qpob/Wcal. Jest on o 1 mniejszy od EPC dla tego samego cyklu. EPC nie jest sprawnością silnika. Może być większe od 1, ponieważ ogrzewany obszar otrzymuje energię z dwóch źródeł.
+Dla chłodziarki można zdefiniować współczynnik chłodniczy jako Q_pob/W_cal. Jest on o 1 mniejszy od EPC dla tego samego cyklu. EPC nie jest sprawnością silnika. Może być większe od 1, ponieważ ogrzewany obszar otrzymuje energię z dwóch źródeł.
 
 :::rysunek t4-epc
-Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Qpob niż pompa 2, więc oddaje więcej ciepła Qodd = W + Qpob.
+Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Q_pob niż pompa 2, więc oddaje więcej ciepła Q_odd = W + Q_pob.
 :::
 
 **Przykład rozwiązany**
@@ -1190,34 +1190,34 @@ Odpowiedź:
 Nie. Granica efektywności zależy od obu temperatur bezwzględnych.
 :::
 
-Dla pompy ciepła działającej cyklicznie między dwoma zbiornikami ciepła o stałych temperaturach T₁ i T₂, gdzie 0 < T₁ < T₂, druga zasada termodynamiki wyznacza granicę:
+Dla pompy ciepła działającej cyklicznie między dwoma zbiornikami ciepła o stałych temperaturach T_1 i T_2, gdzie 0 < T_1 < T_2, druga zasada termodynamiki wyznacza granicę:
 
-EPCmax = T₂/(T₂ − T₁)
+EPC_max = T_2/(T_2 − T_1)
 
-EPC ≤ EPCmax
+EPC ≤ EPC_max
 
-Temperatury należy wyrazić w kelwinach. Różnica temperatur ma tę samą wartość liczbową w kelwinach i stopniach Celsjusza, ale temperatura T₂ w liczniku musi być temperaturą bezwzględną. Granica odpowiada idealnemu cyklowi odwracalnemu, nie typowej pracy rzeczywistej pompy.
+Temperatury należy wyrazić w kelwinach. Różnica temperatur ma tę samą wartość liczbową w kelwinach i stopniach Celsjusza, ale temperatura T_2 w liczniku musi być temperaturą bezwzględną. Granica odpowiada idealnemu cyklowi odwracalnemu, nie typowej pracy rzeczywistej pompy.
 
 :::rysunek t4-granica-epc
-Wykres EPCmax w funkcji T₁ przy T₂ = 320 K: rosnąca krzywa 320/(320 − T₁) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPCmax.
+Wykres EPC_max w funkcji T_1 przy T_2 = 320 K: rosnąca krzywa 320/(320 − T_1) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPC_max.
 :::
 
 **Przykład rozwiązany**
 
 Rozważana pompa oddaje ciepło do zbiornika o temperaturze 320 K. Jej maksymalna teoretyczna efektywność wynosi 8. Wyznacz temperaturę chłodniejszego zbiornika.
 
-1. EPCmax = T₂/(T₂ − T₁).
-2. T₂ − T₁ = T₂/EPCmax = 320 K/8 = 40 K.
-3. T₁ = 320 K − 40 K = 280 K.
+1. EPC_max = T_2/(T_2 − T_1).
+2. T_2 − T_1 = T_2/EPC_max = 320 K/8 = 40 K.
+3. T_1 = 320 K − 40 K = 280 K.
 
 **Przykład częściowo rozwiązany**
 
 Przy tej samej temperaturze zbiornika ogrzewanego granica EPC wzrosła z 8 do 16.
 
 :::pytanie
-Uzupełnij T₂ − T₁ = 320/… K. O ile wzrosła temperatura chłodniejszego zbiornika?
+Uzupełnij T_2 − T_1 = 320/… K. O ile wzrosła temperatura chłodniejszego zbiornika?
 Odpowiedź:
-Różnica temperatur wynosi 320/16 K = 20 K. Temperatura T₁ wzrosła z 280 K do 300 K, czyli o 20 K.
+Różnica temperatur wynosi 320/16 K = 20 K. Temperatura T_1 wzrosła z 280 K do 300 K, czyli o 20 K.
 :::
 
 :::dlaczego Granica i wynik rzeczywisty
@@ -1229,7 +1229,7 @@ Im większa różnica temperatur przy ustalonej temperaturze odbiornika, tym mni
 :::pytanie
 Ktoś uznał, że przy jednakowej różnicy temperatur zbiorników maksymalna efektywność musi być taka sama. Czy to poprawne? Porównaj sytuacje, w których oba zbiorniki mają odpowiednio wyższe temperatury, ale różnica się nie zmienia.
 Odpowiedź:
-Nie. Przy tej samej różnicy temperatur wyższa temperatura bezwzględna cieplejszego zbiornika zwiększa licznik wyrażenia T₂/(T₂ − T₁), a zatem także granicę EPC.
+Nie. Przy tej samej różnicy temperatur wyższa temperatura bezwzględna cieplejszego zbiornika zwiększa licznik wyrażenia T_2/(T_2 − T_1), a zatem także granicę EPC.
 :::
 
 :::pytanie

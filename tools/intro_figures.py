@@ -1,5 +1,6 @@
 """Rysuje schematy SVG do wstępów i lekcji o pracy (src/figures/*.svg)."""
 import math
+import re
 import random
 from pathlib import Path
 
@@ -20,8 +21,12 @@ def line(x1, y1, x2, y2, c=INK, w=1.6, arrow=False, dash=""):
             + (f' stroke-dasharray="{dash}"' if dash else "") + (' marker-end="url(#ar)"' if arrow else "") + "/>")
 
 
+SUB = re.compile(r"_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)")
+
+
 def text(x, y, s, anchor="middle", size=15, c=INK, italic=False, weight=""):
     size = round(size * 1.2, 1)
+    s = SUB.sub(lambda m: f'<tspan baseline-shift="sub" font-size="72%">{m.group(1) or m.group(2)}</tspan>', s)
     return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}" font-size="{size}" fill="{c}"'
             + (' font-style="italic"' if italic else "") + (f' font-weight="{weight}"' if weight else "") + f">{s}</text>")
 
@@ -167,7 +172,7 @@ def f_cycle():
 
 def f_molecules():
     b = []
-    for i, (T, scale, seed) in enumerate((("T₁ = 280 K", 14, 4), ("T₂ = 340 K", 26, 5))):
+    for i, (T, scale, seed) in enumerate((("T_1 = 280 K", 14, 4), ("T_2 = 340 K", 26, 5))):
         x0 = 40 + i * 260
         b.append(rect(x0, 30, 200, 150, "#faf9fd", INK, 2.4, 4))
         rnd = random.Random(seed)
@@ -184,7 +189,7 @@ def f_molecules():
 def f_isochores():
     a = Axes(70, 250, 360, 205, (0, 500), (0, 250))
     b = [a.draw(range(0, 501, 100), range(0, 251, 50), "T [K]", "p [kPa]")]
-    for slope, name in ((0.5, "V₁"), (0.3, "V₂")):
+    for slope, name in ((0.5, "V_1"), (0.3, "V_2")):
         p0, p1, p2 = a.p(0, 0), a.p(200, 200 * slope), a.p(450, 450 * slope)
         b += [line(*p0, *p1, ACC, 2, dash="6 4"), line(*p1, *p2, ACC, 2.6),
               text(p2[0] + 8, p2[1] + 5, name, "start", 16, ACC, True)]
@@ -197,11 +202,11 @@ def f_cp_split():
          rect(x + 2, 70, w - 4, 12, "#b9b4c9", INK, 1.4), rect(x + 45, 48, 50, 22, "#8f88a8", INK, 1.2),
          text(x + w / 2, 150, "ΔU", size=17, italic=True),
          line(x + w / 2, 250, x + w / 2, 214, ACC, 2.6, arrow=True), text(x + w / 2 + 10, 246, "Q", "start", 16, ACC, True),
-         line(x + w + 10, 90, x + w + 10, 50, GREEN, 2.6, arrow=True), text(x + w + 18, 62, "Wg", "start", 16, GREEN, True),
+         line(x + w + 10, 90, x + w + 10, 50, GREEN, 2.6, arrow=True), text(x + w + 18, 62, "W_g", "start", 16, GREEN, True),
          text(420, 70, "Q", size=18, c=ACC, italic=True),
          line(410, 80, 360, 140, INK, 1.6, arrow=True), line(430, 80, 480, 140, INK, 1.6, arrow=True),
-         text(355, 162, "ΔU", size=17, italic=True), text(485, 162, "Wg", size=17, c=GREEN, italic=True),
-         text(420, 196, "Q = ΔU + Wg", size=15)]
+         text(355, 162, "ΔU", size=17, italic=True), text(485, 162, "W_g", size=17, c=GREEN, italic=True),
+         text(420, 196, "Q = ΔU + W_g", size=15)]
     return svg(540, 262, "".join(b))
 
 
@@ -210,7 +215,7 @@ def f_two_bodies():
          rect(70, 65, 140, 80, "#fde9e1", INK, 1.8, 8), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
          rect(310, 65, 140, 80, "#e1eefb", INK, 1.8, 8), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
          line(216, 105, 304, 105, ACC, 3, arrow=True), text(260, 94, "Q", size=16, c=ACC, italic=True),
-         text(140, 168, "Q₁ &lt; 0", size=15), text(380, 168, "Q₂ &gt; 0", size=15)]
+         text(140, 168, "Q_1 &lt; 0", size=15), text(380, 168, "Q_2 &gt; 0", size=15)]
     return svg(520, 205, "".join(b))
 
 
@@ -228,7 +233,7 @@ def f_phases():
                     cx += (rnd.random() - 0.5) * 9 + (6 if i == 1 else 0)
                     cy += (rnd.random() - 0.5) * 12
                 b.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" fill="{ACC}" fill-opacity=".8"/>')
-        b += [text(x0 + 70, 172, title, size=14), text(x0 + 70, 194, "T = Ttop", size=14, italic=True)]
+        b += [text(x0 + 70, 172, title, size=14), text(x0 + 70, 194, "T = T_top", size=14, italic=True)]
         if i < 2:
             b.append(line(x0 + 146, 90, x0 + 184, 90, GREEN, 2.6, arrow=True))
     b.append(text(285, 222, "dopływ energii", size=13, c=GREEN))
@@ -240,8 +245,8 @@ def f_heater():
          line(140, 113, 220, 113, INK, 3), text(180, 103, "E", size=16, italic=True),
          f'<path d="M220 113C255 113 255 60 290 60" fill="none" stroke="{GREEN}" stroke-width="3" marker-end="url(#ar)"/>',
          f'<path d="M220 113C255 113 255 166 290 166" fill="none" stroke="{ACC}" stroke-width="3" marker-end="url(#ar)"/>',
-         rect(295, 34, 160, 52, "#e5f4ec", INK, 1.8, 8), text(375, 58, "PRÓBKA", size=14, weight="bold"), text(375, 78, "Qpob", size=14, c=GREEN, italic=True),
-         rect(295, 140, 250, 52, "#efeaf9", INK, 1.8, 8), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"), text(420, 184, "Estrat", size=14, c=ACC, italic=True)]
+         rect(295, 34, 160, 52, "#e5f4ec", INK, 1.8, 8), text(375, 58, "PRÓBKA", size=14, weight="bold"), text(375, 78, "Q_pob", size=14, c=GREEN, italic=True),
+         rect(295, 140, 250, 52, "#efeaf9", INK, 1.8, 8), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"), text(420, 184, "E_strat", size=14, c=ACC, italic=True)]
     return svg(560, 210, "".join(b))
 
 
@@ -258,7 +263,7 @@ def f_first_law():
     b = [rect(160, 50, 160, 90, "#f4f1fb", INK, 2, 10, "8 5"), text(240, 90, "GAZ", size=17, weight="bold"), text(240, 116, "ΔU", size=16, italic=True),
          line(40, 95, 156, 95, ACC, 3, arrow=True), text(95, 84, "Q", size=16, c=ACC, italic=True),
          line(240, 200, 240, 144, GREEN, 3, arrow=True), text(250, 186, "W", "start", 16, GREEN, True),
-         text(240, 230, "ΔU = Q + W,  W = −Wg", size=15)]
+         text(240, 230, "ΔU = Q + W,  W = −W_g", size=15)]
     return svg(480, 245, "".join(b))
 
 
@@ -285,9 +290,9 @@ HOT, COLD = "#fde9e1", "#e1eefb"
 
 
 def f_adiabatic():
-    b = [cylinder(60, 40, 110, 170, 70, seed=5, label="stan 1: T₁"),
+    b = [cylinder(60, 40, 110, 170, 70, seed=5, label="stan 1: T_1"),
          line(195, 125, 285, 125, INK, 1.8, arrow=True), text(240, 114, "sprężanie", size=13),
-         cylinder(310, 40, 110, 170, 115, prev_y=70, seed=6, label="stan 2: T₂ &gt; T₁"),
+         cylinder(310, 40, 110, 170, 115, prev_y=70, seed=6, label="stan 2: T_2 &gt; T_1"),
          line(365, 58, 365, 108, GREEN, 2.6, arrow=True), text(436, 78, "W &gt; 0", "start", 14, GREEN),
          text(48, 140, "Q = 0", "end", 14, ACC), text(432, 160, "Q = 0", "start", 14, ACC),
          text(240, 262, "ΔU = W &gt; 0", size=15)]
@@ -318,11 +323,11 @@ def f_adiabat_isotherm():
 
 
 def f_engine():
-    b = [box(150, 20, 180, 52, "GRZEJNIK", "Tgor", HOT), box(150, 150, 180, 56, "CZYNNIK ROBOCZY"), box(150, 284, 180, 52, "CHŁODNICA", "Tzim", COLD),
-         band(240, 74, 240, 148, 30, "#d9603b"), text(266, 116, "Qpob", "start", 15, "#b4472a", True),
-         band(240, 208, 240, 282, 18, "#3f7fc0"), text(260, 250, "Qodd", "start", 15, "#2f6aa6", True),
-         band(332, 178, 420, 178, 12, GREEN), text(426, 172, "Wg,cykl", "start", 15, GREEN, True),
-         text(240, 362, "Wg,cykl = Qpob − Qodd", size=15)]
+    b = [box(150, 20, 180, 52, "GRZEJNIK", "T_gor", HOT), box(150, 150, 180, 56, "CZYNNIK ROBOCZY"), box(150, 284, 180, 52, "CHŁODNICA", "T_zim", COLD),
+         band(240, 74, 240, 148, 30, "#d9603b"), text(266, 116, "Q_pob", "start", 15, "#b4472a", True),
+         band(240, 208, 240, 282, 18, "#3f7fc0"), text(260, 250, "Q_odd", "start", 15, "#2f6aa6", True),
+         band(332, 178, 420, 178, 12, GREEN), text(426, 172, "W_{g,cykl}", "start", 15, GREEN, True),
+         text(240, 362, "W_{g,cykl} = Q_pob − Q_odd", size=15)]
     # mała pętla p(V)
     x0, y0 = 480, 345
     b += [line(x0, y0, x0 + 110, y0, INK, 1.2, arrow=True), line(x0, y0, x0, y0 - 100, INK, 1.2, arrow=True),
@@ -340,7 +345,7 @@ def f_efficiency():
         b += [text(20, y + 24, label, "start", 14),
               rect(110, y, W, 36, "#cfe9dc", INK, 1.4), text(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold"),
               rect(110 + W, y, 420 - W, 36, "#dbe6f6", INK, 1.4), text(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c="#2f6aa6", weight="bold")]
-    b += [line(110, 20, 530, 20, INK, 1.2), line(110, 14, 110, 26, INK, 1.2), line(530, 14, 530, 26, INK, 1.2), text(320, 14, "Qpob = 100%", size=13),
+    b += [line(110, 20, 530, 20, INK, 1.2), line(110, 14, 110, 26, INK, 1.2), line(530, 14, 530, 26, INK, 1.2), text(320, 14, "Q_pob = 100%", size=13),
           rect(120, 214, 18, 14, "#cfe9dc", INK, 1), text(146, 226, "praca użyteczna", "start", 13),
           rect(320, 214, 18, 14, "#dbe6f6", INK, 1), text(346, 226, "ciepło oddane", "start", 13)]
     return svg(560, 245, "".join(b))
@@ -357,8 +362,8 @@ def f_heats():
             b += [line(x, 130, x, 200, "#2f6aa6", 3, arrow=True), text(x + 10, 192, "Q &lt; 0", "start", 13, "#2f6aa6")]
         else:
             b.append(text(x, 92, "Q = 0", size=13))
-    b += [text(300, 232, "Qpob = Q(I) + Q(III)", size=14), text(300, 256, "Qodd = |Q(II)|", size=14),
-          text(300, 280, "Qnetto = Qpob − Qodd", size=14)]
+    b += [text(300, 232, "Q_pob = Q(I) + Q(III)", size=14), text(300, 256, "Q_odd = |Q(II)|", size=14),
+          text(300, 280, "Q_netto = Q_pob − Q_odd", size=14)]
     return svg(600, 295, "".join(b))
 
 
@@ -382,16 +387,16 @@ def f_cop():
         y = 30 + i * 70
         b += [text(20, y + 24, label, "start", 14),
               rect(100, y, 100, 36, "#cfe9dc", INK, 1.4), text(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold"),
-              rect(200, y, q, 36, "#dbe6f6", INK, 1.4), text(200 + q / 2, y + 24, "Qpob", size=14, c="#2f6aa6", italic=True, weight="bold"),
+              rect(200, y, q, 36, "#dbe6f6", INK, 1.4), text(200 + q / 2, y + 24, "Q_pob", size=14, c="#2f6aa6", italic=True, weight="bold"),
               line(100, y + 46, 200 + q, y + 46, "#c2502e", 1.4), line(100, y + 41, 100, y + 51, "#c2502e", 1.4), line(200 + q, y + 41, 200 + q, y + 51, "#c2502e", 1.4),
-              text(150 + q / 2 + 50, y + 63, "Qodd", size=13, c="#c2502e", italic=True)]
-    b += [text(320, 186, "praca dostarczona W  +  ciepło pobrane Qpob  =  ciepło oddane Qodd", size=13)]
+              text(150 + q / 2 + 50, y + 63, "Q_odd", size=13, c="#c2502e", italic=True)]
+    b += [text(320, 186, "praca dostarczona W  +  ciepło pobrane Q_pob  =  ciepło oddane Q_odd", size=13)]
     return svg(640, 200, "".join(b))
 
 
 def f_cop_limit():
     a = Axes(70, 250, 400, 215, (250, 310), (0, 35))
-    b = [a.draw(range(250, 311, 10), range(0, 36, 5), "T₁ [K]", "EPCmax")]
+    b = [a.draw(range(250, 311, 10), range(0, 36, 5), "T_1 [K]", "EPC_max")]
     xs = [250 + i * 0.25 for i in range(241)]
     pts = [a.p(x, 320 / (320 - x)) for x in xs]
     area = f'<polygon points="{a.x0:.1f},{a.y0:.1f} {" ".join("%.1f,%.1f" % q for q in pts)} {pts[-1][0]:.1f},{a.y0:.1f}" fill="{FILL}" fill-opacity=".7"/>'
@@ -399,7 +404,7 @@ def f_cop_limit():
     for x, y in ((256, 5), (280, 8), (300, 16), (310, 32)):
         X, Y = a.p(x, y)
         b += [f'<circle cx="{X:.1f}" cy="{Y:.1f}" r="4.5" fill="{INK}"/>', text(X + 8, Y + 20, f"({x} K; {y})", "start", 13) if x == 256 else text(X - 8, Y - 8, f"({x} K; {y})", "end", 13)]
-    b += [text(a.p(293, 4)[0], a.p(293, 4)[1], "EPC ≤ EPCmax", size=14, c=ACC), text(a.p(252, 30)[0], a.p(252, 30)[1], "T₂ = 320 K", "start", 14)]
+    b += [text(a.p(293, 4)[0], a.p(293, 4)[1], "EPC ≤ EPC_max", size=14, c=ACC), text(a.p(252, 30)[0], a.p(252, 30)[1], "T_2 = 320 K", "start", 14)]
     return svg(520, 280, "".join(b))
 
 
@@ -443,22 +448,22 @@ FIGURES = {
     "t3-temperatura": (f_temperature, "Wykres T(t): temperatura rośnie od 295 K w chwili 0 s do 325 K w chwili 35 s, potem spada do 295 K w chwili 90 s."),
     "t3-cykl": (f_cycle, "Wykres p(V): prostokątny cykl K (2; 160) → M (3,5; 160) → N (3,5; 100) → P (2; 100) → K, zgodnie z ruchem wskazówek zegara."),
     "t1-czasteczki": (f_molecules, "Dwa jednakowe sztywne naczynia z 12 cząsteczkami. W naczyniu o temperaturze 340 K strzałki prędkości są średnio dłuższe niż w naczyniu o temperaturze 280 K."),
-    "t1-izochory": (f_isochores, "Wykres p(T) z dwiema prostymi przez początek układu: V₁ przez (200 K; 100 kPa), V₂ przez (200 K; 60 kPa). Prosta V₁ jest bardziej stroma."),
-    "t1-cp": (f_cp_split, "Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę Wg. Obok podział Q na ΔU i Wg."),
-    "t2-ciala": (f_two_bodies, "Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q₁ < 0, Q₂ > 0."),
+    "t1-izochory": (f_isochores, "Wykres p(T) z dwiema prostymi przez początek układu: V_1 przez (200 K; 100 kPa), V_2 przez (200 K; 60 kPa). Prosta V_1 jest bardziej stroma."),
+    "t1-cp": (f_cp_split, "Cylinder z obciążonym tłokiem: ciepło Q dopływa do gazu, gaz zwiększa energię wewnętrzną ΔU i wykonuje pracę W_g. Obok podział Q na ΔU i W_g."),
+    "t2-ciala": (f_two_bodies, "Układ izolowany: ciało A o temperaturze 65°C przekazuje ciepło ciału B o temperaturze 18°C. Q_1 < 0, Q_2 > 0."),
     "t2-fazy": (f_phases, "Trzy schematy cząstek w temperaturze topnienia: uporządkowane ciało stałe, ciało stałe razem z cieczą oraz ciecz. Między nimi dopływ energii."),
-    "t2-grzalka": (f_heater, "Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Qpob i energię przekazaną naczyniu i otoczeniu Estrat."),
+    "t2-grzalka": (f_heater, "Energia E z grzałki dzieli się na ciepło pobrane przez próbkę Q_pob i energię przekazaną naczyniu i otoczeniu E_strat."),
     "lekcja-punkt": (f_pv_point, "Osie wykresu p(V) z jednym punktem oznaczającym stan gazu."),
     "lekcja-tlok": (lambda: f_piston_area(), "Cylinder z tłokiem o powierzchni S, siła gazu F = p·S."),
     "lekcja-bilans": (f_first_law, "Granica gazu: ciepło Q i praca nad gazem W zmieniają energię wewnętrzną ΔU."),
-    "t2-adiabata": (f_adiabatic, "Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T₂ > T₁, ΔU = W > 0."),
+    "t2-adiabata": (f_adiabatic, "Dwa stany gazu w cylindrze o izolowanych ściankach (Q = 0). Tłok przesuwa się w dół, nad gazem wykonywana jest praca W > 0, temperatura rośnie: T_2 > T_1, ΔU = W > 0."),
     "t2-adiabata-izoterma": (f_adiabat_isotherm, "Wykres p(V): ze wspólnego punktu K wychodzą izoterma p·V = const (wyżej) i adiabata p·Vᵏ = const (niżej). Przy tej samej objętości końcowej ciśnienie na adiabacie jest mniejsze."),
-    "t4-silnik": (f_engine, "Schemat silnika cieplnego: ciepło Qpob płynie z grzejnika do czynnika roboczego, ciepło Qodd z czynnika do chłodnicy, a praca Wg,cykl na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara."),
-    "t4-sprawnosc": (f_efficiency, "Dwa paski oznaczające ciepło pobrane Qpob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane."),
-    "t4-ciepla": (f_heats, "Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Qpob = Q(I) + Q(III), Qodd = |Q(II)|, Qnetto = Qpob − Qodd."),
+    "t4-silnik": (f_engine, "Schemat silnika cieplnego: ciepło Q_pob płynie z grzejnika do czynnika roboczego, ciepło Q_odd z czynnika do chłodnicy, a praca W_{g,cykl} na zewnątrz. Szerokości strzałek w proporcji 5 : 3 : 2. Obok pętla p(V) obiegana zgodnie z ruchem wskazówek zegara."),
+    "t4-sprawnosc": (f_efficiency, "Dwa paski oznaczające ciepło pobrane Q_pob = 100%. Silnik 1: 20% praca użyteczna, 80% ciepło oddane. Silnik 2: 40% praca użyteczna, 60% ciepło oddane."),
+    "t4-ciepla": (f_heats, "Cztery etapy cyklu: w etapach I i III ciepło dopływa do czynnika (Q > 0), w etapie II odpływa (Q < 0), w etapie IV Q = 0. Q_pob = Q(I) + Q(III), Q_odd = |Q(II)|, Q_netto = Q_pob − Q_odd."),
     "t4-odwrocony": (f_reversed, "Lodówka i pompa ciepła: ciepło płynie z obszaru chłodniejszego (wnętrze lodówki, otoczenie) przez czynnik do obszaru cieplejszego (pomieszczenie, budynek), a do czynnika dopływa praca W. W lodówce efektem użytecznym jest odbiór ciepła z wnętrza, w pompie oddawanie ciepła do budynku."),
-    "t4-epc": (f_cop, "Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Qpob niż pompa 2, więc oddaje więcej ciepła Qodd = W + Qpob."),
-    "t4-granica-epc": (f_cop_limit, "Wykres EPCmax w funkcji T₁ przy T₂ = 320 K: rosnąca krzywa 320/(320 − T₁) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPCmax."),
+    "t4-epc": (f_cop, "Dwie pompy z taką samą pracą dostarczoną W. Pompa 1 pobiera z otoczenia więcej ciepła Q_pob niż pompa 2, więc oddaje więcej ciepła Q_odd = W + Q_pob."),
+    "t4-granica-epc": (f_cop_limit, "Wykres EPC_max w funkcji T_1 przy T_2 = 320 K: rosnąca krzywa 320/(320 − T_1) przez punkty (256 K; 5), (280 K; 8), (300 K; 16) i (310 K; 32). Obszar pod krzywą oznaczono EPC ≤ EPC_max."),
     "t4-druga-zasada": (f_second_law, "Trzy schematy: ciepło samorzutnie płynie od gorącej filiżanki do chłodnego powietrza; przepływ od ciała chłodnego do cieplejszego jako jedyny skutek jest przekreślony; urządzenie z dopływem pracy W przenosi ciepło od ciała chłodnego do cieplejszego."),
     "t4-odwracalnosc": (f_reversibility, "Dwa cylindry: po lewej tłok bez tarcia przesuwany powoli w obie strony (idealizacja procesu odwracalnego), po prawej tłok trący o ścianki, energia przechodzi do ścianek (proces nieodwracalny)."),
 }

@@ -30,65 +30,65 @@ bundles.push(
           "wartość prędkości ciała C jest równa 16 m/s.",
           "położenie ciała C ma współrzędną 16 m."
         ],["F","F","P"],2,[
-          "Z x(t) = 4 + 16t − 4t² wynika aₓ = −8 m/s², więc wartość przyspieszenia to 8 m/s².",
-          "vₓ(t) = 16 − 8t, więc w chwili 1 s prędkość ma wartość 8 m/s. 16 m/s to prędkość początkowa.",
+          "Z x(t) = 4 + 16t − 4t² wynika a_x = −8 m/s², więc wartość przyspieszenia to 8 m/s².",
+          "v_x(t) = 16 − 8t, więc w chwili 1 s prędkość ma wartość 8 m/s. 16 m/s to prędkość początkowa.",
           "x(1 s) = 4 + 16 − 4 = 16 m."
-        ],"Porównaj równanie x(t) z ogólnym wzorem x = x₀ + v₀t + at²/2.","I.7, II.4, II.6"),
-        sketchTask(openTask("1.3","Wykres prędkości","Współrzędną prędkości ciała oznaczamy vₓ. Dodatnia vₓ oznacza zwrot prędkości zgodny ze zwrotem osi x. Narysuj zależność vₓ od czasu dla 0 s ≤ t ≤ 5 s i wpisz odczytane z niej wartości.",[
-          num("vₓ w chwili 0 s",16,"m/s"),
-          num("vₓ w chwili 2 s",0,"m/s",{},0.01),
-          num("vₓ dla 3 s < t ≤ 5 s",-8,"m/s",{"8":"Po zawróceniu ciało porusza się przeciwnie do zwrotu osi x, więc vₓ jest ujemne."})],2,
-          "Dla 0–3 s: vₓ = 16 − 8t, czyli odcinek prostej od 16 m/s do −8 m/s, przecinający oś czasu w chwili 2 s. Dla 3–5 s: x = 40 − 8t, więc vₓ = −8 m/s (odcinek poziomy).",
+        ],"Porównaj równanie x(t) z ogólnym wzorem x = x_0 + v_{0}t + at²/2.","I.7, II.4, II.6"),
+        sketchTask(openTask("1.3","Wykres prędkości","Współrzędną prędkości ciała oznaczamy v_x. Dodatnia v_x oznacza zwrot prędkości zgodny ze zwrotem osi x. Narysuj zależność v_x od czasu dla 0 s ≤ t ≤ 5 s i wpisz odczytane z niej wartości.",[
+          num("v_x w chwili 0 s",16,"m/s"),
+          num("v_x w chwili 2 s",0,"m/s",{},0.01),
+          num("v_x dla 3 s < t ≤ 5 s",-8,"m/s",{"8":"Po zawróceniu ciało porusza się przeciwnie do zwrotu osi x, więc v_x jest ujemne."})],2,
+          "Dla 0–3 s: v_x = 16 − 8t, czyli odcinek prostej od 16 m/s do −8 m/s, przecinający oś czasu w chwili 2 s. Dla 3–5 s: x = 40 − 8t, więc v_x = −8 m/s (odcinek poziomy).",
           ["Pierwszy odcinek wykresu jest prostą malejącą od 16 m/s.","Drugi odcinek jest poziomy na wartości −8 m/s."],
-          "Prędkość to tempo zmiany położenia. Dla x = x₀ + v₀t + at²/2 zachodzi vₓ = v₀ + at.","I.7, II.4–II.5"))
+          "Prędkość to tempo zmiany położenia. Dla x = x_0 + v_{0}t + at²/2 zachodzi v_x = v_0 + at.","I.7, II.4–II.5"))
       ]
     },
     cke2:{
-      step:"maj 2026",name:"Rzut pionowy z wysokości h₀",source:"Maj 2026 · zadanie 1",...links(2605,4,3),img:"m2605-1",
-      alt:"Wykres wysokości h od czasu t: parabola od punktu A = (0; h₀) przez wierzchołek W = (0,8; h_max) do punktu B = (1,8; 0).",
-      intro:"W chwili t₀ = 0 s z wysokości h₀ nad podłożem wyrzucono pionowo w górę ciało C z prędkością o wartości v₀. Ciało wzniosło się na wysokość h_max i spadło na podłoże. Przyjmij, że ruch odbywa się w komorze próżniowej, bez działania sił oporu, w inercjalnym układzie odniesienia i jednorodnym polu grawitacyjnym, a g = 9,81 m/s². Wykres przedstawia h(t) od chwili t₀ do uderzenia w podłoże.",
+      step:"maj 2026",name:"Rzut pionowy z wysokości h_0",source:"Maj 2026 · zadanie 1",...links(2605,4,3),img:"m2605-1",
+      alt:"Wykres wysokości h od czasu t: parabola od punktu A = (0; h_0) przez wierzchołek W = (0,8; h_max) do punktu B = (1,8; 0).",
+      intro:"W chwili t_0 = 0 s z wysokości h_0 nad podłożem wyrzucono pionowo w górę ciało C z prędkością o wartości v_0. Ciało wzniosło się na wysokość h_max i spadło na podłoże. Przyjmij, że ruch odbywa się w komorze próżniowej, bez działania sił oporu, w inercjalnym układzie odniesienia i jednorodnym polu grawitacyjnym, a g = 9,81 m/s². Wykres przedstawia h(t) od chwili t_0 do uderzenia w podłoże.",
       tasks:[
-        quiz("1.1","Przyspieszenie i czas ruchu","Analizujemy ruch ciała C od chwili t₀ do uderzenia w podłoże. Oceń prawdziwość stwierdzeń.",[
+        quiz("1.1","Przyspieszenie i czas ruchu","Analizujemy ruch ciała C od chwili t_0 do uderzenia w podłoże. Oceń prawdziwość stwierdzeń.",[
           "Przyspieszenie ciała C zależy od jego masy.",
-          "Czas trwania ruchu ciała C zależy od v₀."
+          "Czas trwania ruchu ciała C zależy od v_0."
         ],["F","P"],1,[
           "Bez oporów każde ciało porusza się z przyspieszeniem g, niezależnie od masy.",
           "Większa prędkość początkowa oznacza wyższe wzniesienie i dłuższy lot."
         ],"Zapisz II zasadę dynamiki dla ciała, na które działa tylko siła grawitacji.","I.7, II.4, II.16"),
-        openTask("1.2","Prędkość początkowa","Oblicz v₀. Zapisz obliczenia.",[num("v₀",7.85,"m/s",{"15.7":"W chwili 0,8 s ciało osiąga punkt najwyższy, a nie wraca na wysokość początkową.","9.81":"Prędkość maleje do zera po 0,8 s, a nie po 1 s."},0.05)],2,
-          "W punkcie W prędkość jest równa zeru, więc v₀ = g·t_W = 9,81 m/s² · 0,8 s ≈ 7,85 m/s.",
+        openTask("1.2","Prędkość początkowa","Oblicz v_0. Zapisz obliczenia.",[num("v_0",7.85,"m/s",{"15.7":"W chwili 0,8 s ciało osiąga punkt najwyższy, a nie wraca na wysokość początkową.","9.81":"Prędkość maleje do zera po 0,8 s, a nie po 1 s."},0.05)],2,
+          "W punkcie W prędkość jest równa zeru, więc v_0 = g·t_W = 9,81 m/s² · 0,8 s ≈ 7,85 m/s.",
           ["Wykorzystałem zerową prędkość w punkcie najwyższym.","Odczytałem z wykresu chwilę t_W = 0,8 s."],
           "Co dzieje się z prędkością ciała w punkcie W?","I.7, II.4, II.6, II.16"),
-        openTask("1.3","Wysokość początkowa","Oblicz h₀. Zapisz obliczenia.",[num("h₀",1.77,"m",{"4.91":"To h_max. Odejmij od niej wzniesienie od punktu A do punktu W.","3.14":"To wzniesienie od A do W. Oblicz h_max i odejmij od niej tę wartość."},0.05)],3,
-          "Spadek z W do B trwa 1,8 s − 0,8 s = 1,0 s, więc h_max = g·(1,0 s)²/2 ≈ 4,905 m. Wzniesienie od A do W: g·(0,8 s)²/2 ≈ 3,139 m. h₀ ≈ 4,905 m − 3,139 m ≈ 1,77 m. Klucz CKE podaje h₀ ≈ 1,8 m.",
+        openTask("1.3","Wysokość początkowa","Oblicz h_0. Zapisz obliczenia.",[num("h_0",1.77,"m",{"4.91":"To h_max. Odejmij od niej wzniesienie od punktu A do punktu W.","3.14":"To wzniesienie od A do W. Oblicz h_max i odejmij od niej tę wartość."},0.05)],3,
+          "Spadek z W do B trwa 1,8 s − 0,8 s = 1,0 s, więc h_max = g·(1,0 s)²/2 ≈ 4,905 m. Wzniesienie od A do W: g·(0,8 s)²/2 ≈ 3,139 m. h_0 ≈ 4,905 m − 3,139 m ≈ 1,77 m. Klucz CKE podaje h_0 ≈ 1,8 m.",
           ["Obliczyłem h_max ze spadku swobodnego z W do B.","Obliczyłem wzniesienie od A do W.","Odjąłem te wielkości."],
           "Podziel ruch na wznoszenie od A do W i spadek swobodny od W do B.","I.7, II.4, II.6, II.16")
       ]
     },
     cke3:{
       step:"maj 2025",name:"Rzuty w komorze próżniowej",source:"Maj 2025 · zadanie 1",...links(2505,4,3),img:"m2505-1",
-      alt:"Układ współrzędnych w metrach: z punktu A = (0; 12) kulka rzucona poziomo z prędkością v₀A, z punktu B = (6; 0) kulka rzucona pionowo w górę z prędkością v₀B. Tory spotykają się w punkcie C = (6; y_C).",
+      alt:"Układ współrzędnych w metrach: z punktu A = (0; 12) kulka rzucona poziomo z prędkością v_{0A}, z punktu B = (6; 0) kulka rzucona pionowo w górę z prędkością v_{0B}. Tory spotykają się w punkcie C = (6; y_C).",
       intro:"Rzuty wykonano w doświadczalnej komorze próżniowej. Przyjmij, że ruchy odbywają się bez działania sił oporu, w inercjalnym układzie odniesienia i jednorodnym polu grawitacyjnym, ciała są punktami materialnymi, podłoże jest poziome, a g = 9,81 m/s².",
       tasks:[
-        quiz("1.1","Rzut poziomy","W chwili t₀ rzucono poziomo kulkę K z pewnej wysokości. Analizujemy jej ruch do chwili t_k uderzenia o podłoże. Oceń prawdziwość stwierdzeń.",[
-          "Wartość prędkości kulki K rośnie wprost proporcjonalnie do czasu mierzonego od chwili t₀.",
+        quiz("1.1","Rzut poziomy","W chwili t_0 rzucono poziomo kulkę K z pewnej wysokości. Analizujemy jej ruch do chwili t_k uderzenia o podłoże. Oceń prawdziwość stwierdzeń.",[
+          "Wartość prędkości kulki K rośnie wprost proporcjonalnie do czasu mierzonego od chwili t_0.",
           "Wektor przyspieszenia kulki K podczas jej ruchu ma stałą wartość.",
-          "Czas ruchu kulki K od t₀ do t_k zależy od v₀ – wartości prędkości początkowej kulki."
+          "Czas ruchu kulki K od t_0 do t_k zależy od v_0 – wartości prędkości początkowej kulki."
         ],["F","P","F"],2,[
-          "Wartość prędkości to √(v₀² + g²t²). Rośnie, ale nie proporcjonalnie do t, bo v₀ ≠ 0.",
+          "Wartość prędkości to √(v_0² + g²t²). Rośnie, ale nie proporcjonalnie do t, bo v_0 ≠ 0.",
           "Przez cały ruch przyspieszenie jest równe g.",
           "Czas spadania zależy tylko od wysokości: t = √(2h/g)."
         ],"Rozłóż ruch na poziomy jednostajny i pionowy jednostajnie przyspieszony.","I.7, II.3, II.7"),
-        openTask("1.2","Spotkanie kulek","Z punktu A w chwili t₀ = 0 s rzucono poziomo kulkę K_A z prędkością v₀A = 8 m/s. W tej samej chwili z punktu B rzucono pionowo w górę kulkę K_B z prędkością v₀B. Kulki zderzyły się w punkcie C. Współrzędne w metrach: A = (0; 12), B = (6; 0), C = (6; y_C). Dane są dokładne. Oblicz v₀B. Zapisz obliczenia.",[num("v₀B",16,"m/s",{},0.05)],3,
-          "K_A dociera do x = 6 m po t = 6 m / 8 m/s = 0,75 s. Wtedy y_C = 12 m − g·t²/2 ≈ 9,24 m. Dla K_B: y_C = v₀B·t − g·t²/2. Człony g·t²/2 się redukują, więc v₀B·0,75 s = 12 m i v₀B = 16 m/s.",
-          ["Wyznaczyłem czas spotkania z ruchu poziomego K_A.","Zapisałem współrzędną y obu kulek w chwili spotkania.","Przyrównałem współrzędne i obliczyłem v₀B."],
+        openTask("1.2","Spotkanie kulek","Z punktu A w chwili t_0 = 0 s rzucono poziomo kulkę K_A z prędkością v_{0A} = 8 m/s. W tej samej chwili z punktu B rzucono pionowo w górę kulkę K_B z prędkością v_{0B}. Kulki zderzyły się w punkcie C. Współrzędne w metrach: A = (0; 12), B = (6; 0), C = (6; y_C). Dane są dokładne. Oblicz v_{0B}. Zapisz obliczenia.",[num("v_{0B}",16,"m/s",{},0.05)],3,
+          "K_A dociera do x = 6 m po t = 6 m / 8 m/s = 0,75 s. Wtedy y_C = 12 m − g·t²/2 ≈ 9,24 m. Dla K_B: y_C = v_{0B}·t − g·t²/2. Człony g·t²/2 się redukują, więc v_{0B}·0,75 s = 12 m i v_{0B} = 16 m/s.",
+          ["Wyznaczyłem czas spotkania z ruchu poziomego K_A.","Zapisałem współrzędną y obu kulek w chwili spotkania.","Przyrównałem współrzędne i obliczyłem v_{0B}."],
           "Czas spotkania wyznacz z ruchu poziomego kulki K_A.","I.7, II.4, II.7, II.16")
       ]
     },
     cke4:{
       step:"czerwiec 2026",name:"Dwa rzuty poziome",source:"Czerwiec 2026 · zadanie 1",sheet:S2606,img:"m2606-1",
       alt:"Dwa pionowe słupy S_A i S_B w odległości d. Z wierzchołka niższego słupa S_A kulka K_A rzucona poziomo w prawo, z wierzchołka wyższego S_B kulka K_B rzucona poziomo w lewo. Obie spadają w punkcie P między słupami.",
-      intro:"Dwa słupy S_A i S_B znajdują się w doświadczalnej komorze próżniowej. Ze słupa S_A rzucono kulkę K_A, a ze słupa S_B kulkę K_B. Prędkości początkowe obu kulek były poziome, skierowane w stronę przeciwnego słupa. Obie kulki upadły w tym samym punkcie P. Dane: d = 4,8 m, h_A = 5,0 m, h_B = 7,2 m, v₀A = 3,0 m/s, g = 9,8 m/s². Kulki poruszają się bez oporów, w inercjalnym układzie odniesienia i jednorodnym polu grawitacyjnym; są punktami materialnymi, a podłoże jest poziome.",
+      intro:"Dwa słupy S_A i S_B znajdują się w doświadczalnej komorze próżniowej. Ze słupa S_A rzucono kulkę K_A, a ze słupa S_B kulkę K_B. Prędkości początkowe obu kulek były poziome, skierowane w stronę przeciwnego słupa. Obie kulki upadły w tym samym punkcie P. Dane: d = 4,8 m, h_A = 5,0 m, h_B = 7,2 m, v_{0A} = 3,0 m/s, g = 9,8 m/s². Kulki poruszają się bez oporów, w inercjalnym układzie odniesienia i jednorodnym polu grawitacyjnym; są punktami materialnymi, a podłoże jest poziome.",
       tasks:[
         quiz("1.1","Czasy lotu kulek","Oceń prawdziwość stwierdzeń.",[
           "Czas lotu kulki K_A od wyrzucenia do uderzenia w podłoże w punkcie P jest krótszy od czasu lotu kulki K_B.",
@@ -97,8 +97,8 @@ bundles.push(
           "Czas spadania t = √(2h/g) rośnie z wysokością, a h_A < h_B.",
           "Jedyną siłą jest siła grawitacji, więc przyspieszenie jest pionowe."
         ],"Od czego zależy czas spadania w rzucie poziomym?","II.3, II.7, II.16"),
-        openTask("1.2","Prędkość kulki K_B","Oblicz v₀B – wartość prędkości początkowej kulki K_B. Zapisz obliczenia.",[num("v₀B",1.46,"m/s",{},0.03)],4,
-          "t_A = √(2h_A/g) ≈ 1,01 s, więc K_A przebywa poziomo x_A = 3,0 m/s · 1,01 s ≈ 3,03 m. K_B musi przebyć 4,8 m − 3,03 m ≈ 1,77 m w czasie t_B = √(2h_B/g) ≈ 1,21 s. v₀B ≈ 1,77 m / 1,21 s ≈ 1,46 m/s.",
+        openTask("1.2","Prędkość kulki K_B","Oblicz v_{0B} – wartość prędkości początkowej kulki K_B. Zapisz obliczenia.",[num("v_{0B}",1.46,"m/s",{},0.03)],4,
+          "t_A = √(2h_A/g) ≈ 1,01 s, więc K_A przebywa poziomo x_A = 3,0 m/s · 1,01 s ≈ 3,03 m. K_B musi przebyć 4,8 m − 3,03 m ≈ 1,77 m w czasie t_B = √(2h_B/g) ≈ 1,21 s. v_{0B} ≈ 1,77 m / 1,21 s ≈ 1,46 m/s.",
           ["Obliczyłem czasy spadania obu kulek.","Wyznaczyłem zasięg kulki K_A.","Zasięg kulki K_B to d − x_A.","Podzieliłem zasięg K_B przez czas jej lotu."],
           "Punkt P dzieli odległość d na zasięgi obu kulek.","I.7, II.4, II.7, II.16")
       ]
@@ -108,33 +108,33 @@ bundles.push(
     section:"Mechanika",title:"Zasady dynamiki",code:"M2",icon:"F = ma",tag:"Siły i pęd w ruchu prostoliniowym",transfer:"",
     cke:{
       step:"styczeń 2026",name:"Wykres pędu ciała",source:"Styczeń 2026 · zadanie 1",...links(2601,4,3),img:"m2601-1",
-      alt:"Wykres składowej pędu pₓ w kg·m/s od czasu w sekundach: liniowy wzrost od 30 w chwili 0 s do 70 w chwili 8 s, potem liniowy spadek do 10 w chwili 12 s.",
-      intro:"Ciało C o masie m = 4,0 kg porusza się wzdłuż osi x w inercjalnym układzie odniesienia. Wykres przedstawia zależność składowej pₓ pędu ciała od czasu. Od t = 0 s do t = 8 s na ciało działa siła wypadkowa F_W1, a od t = 8 s do t = 12 s siła wypadkowa F_W2. Siła F_W2 jest wypadkową sił F₃ i F₄ skierowanych wzdłuż osi x. Siła F₃ ma wartość 20 N i zwrot zgodny ze zwrotem osi x, a siła F₄ zwrot przeciwny.",
+      alt:"Wykres składowej pędu p_x w kg·m/s od czasu w sekundach: liniowy wzrost od 30 w chwili 0 s do 70 w chwili 8 s, potem liniowy spadek do 10 w chwili 12 s.",
+      intro:"Ciało C o masie m = 4,0 kg porusza się wzdłuż osi x w inercjalnym układzie odniesienia. Wykres przedstawia zależność składowej p_x pędu ciała od czasu. Od t = 0 s do t = 8 s na ciało działa siła wypadkowa F_W1, a od t = 8 s do t = 12 s siła wypadkowa F_W2. Siła F_W2 jest wypadkową sił F_3 i F_4 skierowanych wzdłuż osi x. Siła F_3 ma wartość 20 N i zwrot zgodny ze zwrotem osi x, a siła F_4 zwrot przeciwny.",
       tasks:[
         pick(quiz("1.1","Przyspieszenie z wykresu pędu","Przyspieszenie ciała C podczas ruchu od t = 0 s do t = 8 s ma wartość: A. 1,25 m/s²  B. 2,19 m/s²  C. 5,0 m/s²  D. 8,75 m/s²",["Wybierz odpowiedź"],["A"],1,[
-          "a = Δpₓ/(mΔt) = (70 − 30) kg·m/s / (4,0 kg · 8 s) = 1,25 m/s²."
+          "a = Δp_x/(mΔt) = (70 − 30) kg·m/s / (4,0 kg · 8 s) = 1,25 m/s²."
         ],"Siła wypadkowa to tempo zmiany pędu: F = Δp/Δt.","I.7, II.6, II.14"),["A","B","C","D"]),
         rows(quiz("1.2","Siła F_W2","Dokończ zdanie. Wybierz A albo B oraz 1 albo 2.",[
           "Siła wypadkowa F_W2 ma zwrot: A – zgodny ze zwrotem prędkości ciała C, B – przeciwny do zwrotu prędkości ciała C,",
           "a wartość tej siły jest: 1 – większa od wartości siły F_W1, 2 – mniejsza od wartości siły F_W1."
         ],["B","1"],1,[
-          "Od 8 s do 12 s pęd maleje, ale pₓ pozostaje dodatni. Ciało porusza się zgodnie z osią x, a siła działa przeciwnie.",
+          "Od 8 s do 12 s pęd maleje, ale p_x pozostaje dodatni. Ciało porusza się zgodnie z osią x, a siła działa przeciwnie.",
           "F_W1 = 40/8 = 5 N, a F_W2 = 60/4 = 15 N."
-        ],"Porównaj nachylenia obu odcinków wykresu pₓ(t).","I.7, II.5, II.14"),[["A","B"],["1","2"]]),
-        openTask("1.3","Siła F₄","Oblicz wartość siły F₄. Zapisz obliczenia.",[num("F₄",35,"N",{"15":"To wartość siły wypadkowej F_W2. Siła F₄ jest jedną z jej składowych.","5":"To wartość siły F_W1. Potrzebna jest siła działająca od 8 s do 12 s.","-35":"Polecenie pyta o wartość siły, więc podaj liczbę dodatnią."})],3,
-          "F_W2,x = Δpₓ/Δt = (10 − 70) kg·m/s / 4 s = −15 N. Z F₃ − F₄ = −15 N wynika F₄ = 20 N + 15 N = 35 N.",
-          ["Obliczyłem F_W2 z wykresu pędu.","Zapisałem F_W2 jako wypadkową F₃ i F₄ z uwzględnieniem zwrotów.","Obliczyłem F₄."],
-          "Najpierw wyznacz F_W2 ze zmiany pędu, potem rozpisz ją na F₃ i F₄.","I.7, II.5, II.12, II.14"),
-        openTask("1.4","Droga ciała","Oblicz drogę, jaką przebyło ciało C od t₀ = 0 s do t = 12 s. Zapisz obliczenia.",[num("Droga",140,"m",{"560":"To pole pod wykresem pędu. Podziel pęd przez masę, aby otrzymać prędkość."})],2,
-          "vₓ = pₓ/m: od 7,5 m/s do 17,5 m/s (0–8 s) i od 17,5 m/s do 2,5 m/s (8–12 s). Prędkość nie zmienia znaku, więc droga jest polem pod wykresem vₓ(t): 8 s · (7,5 + 17,5)/2 m/s + 4 s · (17,5 + 2,5)/2 m/s = 100 m + 40 m = 140 m.",
+        ],"Porównaj nachylenia obu odcinków wykresu p_x(t).","I.7, II.5, II.14"),[["A","B"],["1","2"]]),
+        openTask("1.3","Siła F_4","Oblicz wartość siły F_4. Zapisz obliczenia.",[num("F_4",35,"N",{"15":"To wartość siły wypadkowej F_W2. Siła F_4 jest jedną z jej składowych.","5":"To wartość siły F_W1. Potrzebna jest siła działająca od 8 s do 12 s.","-35":"Polecenie pyta o wartość siły, więc podaj liczbę dodatnią."})],3,
+          "F_W2,x = Δp_x/Δt = (10 − 70) kg·m/s / 4 s = −15 N. Z F_3 − F_4 = −15 N wynika F_4 = 20 N + 15 N = 35 N.",
+          ["Obliczyłem F_W2 z wykresu pędu.","Zapisałem F_W2 jako wypadkową F_3 i F_4 z uwzględnieniem zwrotów.","Obliczyłem F_4."],
+          "Najpierw wyznacz F_W2 ze zmiany pędu, potem rozpisz ją na F_3 i F_4.","I.7, II.5, II.12, II.14"),
+        openTask("1.4","Droga ciała","Oblicz drogę, jaką przebyło ciało C od t_0 = 0 s do t = 12 s. Zapisz obliczenia.",[num("Droga",140,"m",{"560":"To pole pod wykresem pędu. Podziel pęd przez masę, aby otrzymać prędkość."})],2,
+          "v_x = p_x/m: od 7,5 m/s do 17,5 m/s (0–8 s) i od 17,5 m/s do 2,5 m/s (8–12 s). Prędkość nie zmienia znaku, więc droga jest polem pod wykresem v_x(t): 8 s · (7,5 + 17,5)/2 m/s + 4 s · (17,5 + 2,5)/2 m/s = 100 m + 40 m = 140 m.",
           ["Przeliczyłem pęd na prędkość.","Policzyłem drogę na obu odcinkach i dodałem."],
           "Zamień wykres pędu na wykres prędkości. Droga to pole pod wykresem prędkości.","I.7, II.5–II.6, II.14")
       ]
     },
     cke2:{
       step:"czerwiec 2025",name:"Klocek na wadze",source:"Czerwiec 2025 · zadanie 2",sheet:S2506,img:"m2506-2",
-      alt:"Rysunek 1: klocek na wadze stojącej na poziomej ławce, wskazanie m₁. Rysunek 2: waga z klockiem na ławce nachylonej pod kątem α, wskazanie m₂.",
-      intro:"Waga wskazuje wartość siły działającej na nią prostopadle do jej powierzchni, podzieloną przez g. Wagę ustawiono na poziomej ławce i położono na niej klocek: waga wskazała m₁. Następnie ławkę nachylono pod kątem α do poziomu i ponownie położono na wadze ten sam klocek: waga wskazała m₂. Waga i klocek pozostały nieruchome. W układzie inercjalnym na klocek działają trzy siły: siła tarcia statycznego F_t, siła grawitacji F_g i siła reakcji wagi F_r.",
+      alt:"Rysunek 1: klocek na wadze stojącej na poziomej ławce, wskazanie m_1. Rysunek 2: waga z klockiem na ławce nachylonej pod kątem α, wskazanie m_2.",
+      intro:"Waga wskazuje wartość siły działającej na nią prostopadle do jej powierzchni, podzieloną przez g. Wagę ustawiono na poziomej ławce i położono na niej klocek: waga wskazała m_1. Następnie ławkę nachylono pod kątem α do poziomu i ponownie położono na wadze ten sam klocek: waga wskazała m_2. Waga i klocek pozostały nieruchome. W układzie inercjalnym na klocek działają trzy siły: siła tarcia statycznego F_t, siła grawitacji F_g i siła reakcji wagi F_r.",
       tasks:[
         sketchTask({...openTask("2.1","Siły działające na klocek","Na diagramie punkt S jest reprezentacją klocka, a długość boku kratki odpowiada umownej jednostce siły. Siłę grawitacji F_g już narysowano. Narysuj siłę tarcia F_t oraz siłę reakcji wagi F_r przyłożone w punkcie S. Zachowaj kierunki, zwroty oraz dokładne długości wektorów. Wpisz długości obu wektorów.",[
           num("Długość F_r",8,"kratek",{},0.01),num("Długość F_t",3,"kratek",{},0.01)],2,
@@ -142,7 +142,7 @@ bundles.push(
           ["Rozłożyłem F_g na składowe wzdłuż równi i prostopadłą do niej.","F_r równoważy składową prostopadłą, F_t – składową równoległą."],
           "Klocek spoczywa, więc suma trzech sił jest równa zeru. Rozłóż F_g na składowe w układzie związanym z równią.","I.6, II.11, II.13, II.17"),extra:"m2506-2d",extraAlt:"Diagram: kratka obrócona zgodnie z nachyloną ławką, punkt S na klocku i wektor siły grawitacji F_g skierowany pionowo w dół."}),
         rows(quiz("2.2","Wskazania wagi","Dokończ zdanie. Wybierz A, B albo C oraz uzasadnienie 1, 2 albo 3.",[
-          "Wskazania wagi spełniają relację: A – m₁ > m₂, B – m₁ = m₂, C – m₁ < m₂,",
+          "Wskazania wagi spełniają relację: A – m_1 > m_2, B – m_1 = m_2, C – m_1 < m_2,",
           "ponieważ po nachyleniu ławki wartość siły nacisku klocka na wagę: 1 – zwiększyła się, 2 – nie zmieniła się, 3 – zmniejszyła się."
         ],["A","3"],1,[
           "Waga mierzy siłę prostopadłą do swojej powierzchni. Na równi jest to mg cos α < mg.",
@@ -163,7 +163,7 @@ bundles.push(
     cke:{
       step:"grudzień 2024",name:"Obracająca się platforma",source:"Grudzień 2024 · zadanie 1",...links(2412,4,3),img:"m2412-1",
       alt:"Rysunek 1: platforma w kształcie koła o środku S, punkt P na brzegu i wektor prędkości v styczny do okręgu. Rysunek 2: ta sama platforma z punktem P oraz przerywanymi liniami pomocniczymi wzdłuż promienia i stycznej.",
-      intro:"W chwili t₀ = 0 s nieruchoma, sztywna platforma w kształcie koła o środku S zaczyna obracać się wokół osi prostopadłej do platformy i przechodzącej przez S. Do chwili t₁ = 8 s platforma obraca się ze stałym przyspieszeniem kątowym ε i wykonuje w tym czasie dokładnie jeden obrót. W chwili t₁ uzyskuje prędkość kątową ω, z którą dalej obraca się jednostajnie. Promień platformy R = 4 m.",
+      intro:"W chwili t_0 = 0 s nieruchoma, sztywna platforma w kształcie koła o środku S zaczyna obracać się wokół osi prostopadłej do platformy i przechodzącej przez S. Do chwili t_1 = 8 s platforma obraca się ze stałym przyspieszeniem kątowym ε i wykonuje w tym czasie dokładnie jeden obrót. W chwili t_1 uzyskuje prędkość kątową ω, z którą dalej obraca się jednostajnie. Promień platformy R = 4 m.",
       tasks:[
         sketchTask(openTask("1.1","Przyspieszenie punktu na brzegu","Ruch platformy jest jednostajnie przyspieszony. Na rysunku 1 narysowano wektor prędkości v punktu P na brzegu platformy. Na rysunku 2 narysuj składową styczną a_s oraz składową dośrodkową a_r przyspieszenia punktu P, a następnie wyznacz graficznie i narysuj wektor a. Podpisz wektory. Długości składowych mogą być umowne. Opisz konstrukcję w polu poniżej.",[],2,
           "a_s leży na stycznej w punkcie P i ma zwrot zgodny z v (ruch przyspieszony). a_r leży na promieniu PS i jest zwrócona do środka S. Wektor a to przekątna prostokąta zbudowanego na a_s i a_r.",
@@ -178,7 +178,7 @@ bundles.push(
           "v = ωr, więc największa prędkość liniowa jest na brzegu.",
           "a_r = ω²r zależy od odległości od osi obrotu."
         ],"Które wielkości są wspólne dla całej bryły, a które zależą od odległości od osi?","I.7, II.9, II.11"),
-        openTask("1.3","Liczba obrotów","Oblicz, ile obrotów wykona platforma w czasie Δt = 60 s, liczonym od chwili t₀ = 0 s. Zapisz obliczenia.",[num("Liczba obrotów",14,"",{"7.5":"Przyjęto okres 8 s przez cały czas. Po chwili t₁ prędkość kątowa jest stała i dwa razy większa od średniej z pierwszych 8 s.","13":"To obroty po chwili t₁. Dodaj jeden obrót z pierwszych 8 s.","15":"Ruch jednostajny trwa 60 s − 8 s = 52 s, a nie 60 s."},0.01)],3,
+        openTask("1.3","Liczba obrotów","Oblicz, ile obrotów wykona platforma w czasie Δt = 60 s, liczonym od chwili t_0 = 0 s. Zapisz obliczenia.",[num("Liczba obrotów",14,"",{"7.5":"Przyjęto okres 8 s przez cały czas. Po chwili t_1 prędkość kątowa jest stała i dwa razy większa od średniej z pierwszych 8 s.","13":"To obroty po chwili t_1. Dodaj jeden obrót z pierwszych 8 s.","15":"Ruch jednostajny trwa 60 s − 8 s = 52 s, a nie 60 s."},0.01)],3,
           "Jeden obrót w ruchu jednostajnie przyspieszonym: 2π = ε·(8 s)²/2, więc ε = π/16 rad/s² i ω = ε·8 s = π/2 rad/s. Okres T = 2π/ω = 4 s. W pozostałych 52 s platforma wykonuje 52/4 = 13 obrotów. Razem 14 obrotów.",
           ["Wyznaczyłem ε i ω z pierwszego etapu ruchu.","Obliczyłem liczbę obrotów w ruchu jednostajnym.","Dodałem obrót z pierwszego etapu."],
           "Podziel ruch na dwa etapy. Średnia prędkość kątowa w pierwszym etapie to ω/2.","I.7, II.8, II.11")
@@ -189,10 +189,10 @@ bundles.push(
       alt:"Ciało B na nici o długości l porusza się po okręgu o środku S w płaszczyźnie pionowej; obok strzałka przyspieszenia ziemskiego g skierowana w dół.",
       intro:"Do końca nierozciągliwej nici o długości l zamocowano niewielkie ciało B o masie m. Drugi koniec nici jest nieruchomy w punkcie S. Ciało B porusza się po okręgu o środku S w płaszczyźnie pionowej. Działają na nie tylko siła grawitacji F_g i siła reakcji nici F_n. Pomijamy opory ruchu i masę nici, ciało traktujemy jako punkt materialny, układ odniesienia jest inercjalny, a pole grawitacyjne jednorodne.",
       tasks:[
-        sketchTask({...openTask("2.1","Środek okręgu","Na rysunku przedstawiono wektory prędkości v₁ i v₂ ciała B w dwóch różnych chwilach. Długość boku kratki odpowiada umownej jednostce odległości. Wyznacz konstrukcyjnie środek S okręgu i podaj długość l promienia w jednostkach kratki. Środek S leży w punkcie kratowym.",[num("l",10,"kratek",{},0.01)],2,
-          "Promień w punkcie ruchu jest prostopadły do prędkości. Proste prostopadłe do v₁ i v₂, poprowadzone przez początki wektorów, przecinają się w punkcie S. Odległość S od obu punktów wynosi 10 kratek.",
+        sketchTask({...openTask("2.1","Środek okręgu","Na rysunku przedstawiono wektory prędkości v_1 i v_2 ciała B w dwóch różnych chwilach. Długość boku kratki odpowiada umownej jednostce odległości. Wyznacz konstrukcyjnie środek S okręgu i podaj długość l promienia w jednostkach kratki. Środek S leży w punkcie kratowym.",[num("l",10,"kratek",{},0.01)],2,
+          "Promień w punkcie ruchu jest prostopadły do prędkości. Proste prostopadłe do v_1 i v_2, poprowadzone przez początki wektorów, przecinają się w punkcie S. Odległość S od obu punktów wynosi 10 kratek.",
           ["Narysowałem proste prostopadłe do obu wektorów prędkości.","Środek okręgu leży na przecięciu tych prostych."],
-          "Prędkość w ruchu po okręgu jest styczna do okręgu, a styczna jest prostopadła do promienia.","I.5–I.6, II.11"),extra:"m2605-2r",extraAlt:"Kratka z dwoma wektorami: v₁ poziomy, skierowany w prawo, w górnej części; v₂ skierowany w lewo i w górę, w lewej dolnej części."}),
+          "Prędkość w ruchu po okręgu jest styczna do okręgu, a styczna jest prostopadła do promienia.","I.5–I.6, II.11"),extra:"m2605-2r",extraAlt:"Kratka z dwoma wektorami: v_1 poziomy, skierowany w prawo, w górnej części; v_2 skierowany w lewo i w górę, w lewej dolnej części."}),
         pick(quiz("2.2","Siły w najniższym punkcie","Na którym rysunku (A–D) prawidłowo przedstawiono siły działające na ciało B, gdy przechodzi ono przez najniższe położenie?",["Wybierz rysunek"],["B"],1,[
           "W najniższym punkcie wypadkowa F_n − F_g jest siłą dośrodkową skierowaną do S, więc F_n > F_g, a obie siły leżą na pionie."
         ],"Siła wypadkowa w ruchu po okręgu jest skierowana do środka.","I.7, II.11–II.13"),["A","B","C","D"],"m2605-2o","Cztery rysunki A–D: ciało w najniższym punkcie okręgu z siłami F_n i F_g. A: F_g > F_n, F_n w górę. B: F_n > F_g, F_n w górę. C: F_g = F_n, obie w dół. D: F_n = F_g, F_n w górę."),
@@ -234,33 +234,33 @@ bundles.push(
     },
     cke2:{
       step:"Informator 2",name:"Spadająca kulka",source:"Informator CKE · zadanie 2",...links("INF",15,16),
-      intro:"Pionowo w dół rzucono metalową kulkę o masie m = 0,250 kg. Na wysokości h = 1,80 m nad podłożem, w chwili t₀ = 0 s, kulka miała prędkość o wartości v₀ = 3,20 m/s. Od tej wysokości do podłoża spadała swobodnie i się nie obracała. Po upadku na twarde podłoże odbiła się od niego; zderzenie trwało Δt = 5,00·10⁻³ s, a kulka straciła w nim 25% energii mechanicznej. Pomiń opory powietrza, przyjmij stałą siłę reakcji podłoża F_R podczas zderzenia oraz g = 9,81 m/s².",
+      intro:"Pionowo w dół rzucono metalową kulkę o masie m = 0,250 kg. Na wysokości h = 1,80 m nad podłożem, w chwili t_0 = 0 s, kulka miała prędkość o wartości v_0 = 3,20 m/s. Od tej wysokości do podłoża spadała swobodnie i się nie obracała. Po upadku na twarde podłoże odbiła się od niego; zderzenie trwało Δt = 5,00·10⁻³ s, a kulka straciła w nim 25% energii mechanicznej. Pomiń opory powietrza, przyjmij stałą siłę reakcji podłoża F_R podczas zderzenia oraz g = 9,81 m/s².",
       tasks:[
-        openTask("2.1","Czas spadania","Oblicz czas ruchu kulki od chwili t₀ = 0 s do pierwszego uderzenia w podłoże. Zapisz obliczenia.",[num("Czas",0.36,"s",{"0.61":"To czas swobodnego spadku z h bez prędkości początkowej. Kulka ma prędkość v₀ = 3,20 m/s."},0.01)],2,
-          "h = v₀t + gt²/2, czyli 4,905t² + 3,2t − 1,8 = 0. Dodatnie rozwiązanie: t = (−3,2 + √(3,2² + 4·4,905·1,8))/(2·4,905) ≈ 0,36 s.",
+        openTask("2.1","Czas spadania","Oblicz czas ruchu kulki od chwili t_0 = 0 s do pierwszego uderzenia w podłoże. Zapisz obliczenia.",[num("Czas",0.36,"s",{"0.61":"To czas swobodnego spadku z h bez prędkości początkowej. Kulka ma prędkość v_0 = 3,20 m/s."},0.01)],2,
+          "h = v_{0}t + gt²/2, czyli 4,905t² + 3,2t − 1,8 = 0. Dodatnie rozwiązanie: t = (−3,2 + √(3,2² + 4·4,905·1,8))/(2·4,905) ≈ 0,36 s.",
           ["Zapisałem równanie drogi w ruchu jednostajnie przyspieszonym z prędkością początkową.","Rozwiązałem równanie kwadratowe i wybrałem dodatni pierwiastek."],
           "To ruch jednostajnie przyspieszony z prędkością początkową skierowaną w dół.","I.4, II.4"),
-        openTask("2.2","Prędkość przed uderzeniem","Wykaż, że wartość prędkości kulki tuż przed pierwszym uderzeniem w podłoże wynosi v₁ ≈ 6,75 m/s.",[num("v₁",6.75,"m/s",{"5.94":"Pominięto energię kinetyczną na wysokości h. Kulka ma tam prędkość v₀."},0.03)],2,
-          "Z zasady zachowania energii: mv₀²/2 + mgh = mv₁²/2, więc v₁ = √(v₀² + 2gh) = √(3,2² + 2·9,81·1,8) m/s ≈ 6,75 m/s.",
+        openTask("2.2","Prędkość przed uderzeniem","Wykaż, że wartość prędkości kulki tuż przed pierwszym uderzeniem w podłoże wynosi v_1 ≈ 6,75 m/s.",[num("v_1",6.75,"m/s",{"5.94":"Pominięto energię kinetyczną na wysokości h. Kulka ma tam prędkość v_0."},0.03)],2,
+          "Z zasady zachowania energii: mv_0²/2 + mgh = mv_1²/2, więc v_1 = √(v_0² + 2gh) = √(3,2² + 2·9,81·1,8) m/s ≈ 6,75 m/s.",
           ["Zapisałem zasadę zachowania energii mechanicznej.","Uwzględniłem energię kinetyczną początkową."],
           "Energia mechaniczna na wysokości h składa się z energii potencjalnej i kinetycznej.","I.4, II.20"),
-        openTask("2.3","Siła reakcji podłoża","Oblicz wartość siły reakcji podłoża działającej na kulkę podczas zderzenia. Zapisz obliczenia. Możesz przyjąć v₁ ≈ 6,75 m/s.",[num("F_R",633,"N",{"630":"Pominięto siłę grawitacji. Siła wypadkowa to F_R − F_g, więc F_R = mΔv/Δt + mg.","340":"Przyjęto, że kulka się zatrzymuje. Kulka odbija się, więc zmiana prędkości to v₁ + v₂.","47.5":"Odjęto wartości prędkości. Zwroty prędkości przed odbiciem i po nim są przeciwne, więc Δv = v₁ + v₂."},3)],3,
-          "Po zderzeniu zostaje 75% energii: v₂ = v₁·√0,75 ≈ 5,85 m/s. Oś skierowana w górę: m(v₂ + v₁)/Δt = F_R − mg. F_R = 0,25 kg · 12,6 m/s / 0,005 s + 2,45 N ≈ 630 N + 2,45 N ≈ 633 N.",
+        openTask("2.3","Siła reakcji podłoża","Oblicz wartość siły reakcji podłoża działającej na kulkę podczas zderzenia. Zapisz obliczenia. Możesz przyjąć v_1 ≈ 6,75 m/s.",[num("F_R",633,"N",{"630":"Pominięto siłę grawitacji. Siła wypadkowa to F_R − F_g, więc F_R = mΔv/Δt + mg.","340":"Przyjęto, że kulka się zatrzymuje. Kulka odbija się, więc zmiana prędkości to v_1 + v_2.","47.5":"Odjęto wartości prędkości. Zwroty prędkości przed odbiciem i po nim są przeciwne, więc Δv = v_1 + v_2."},3)],3,
+          "Po zderzeniu zostaje 75% energii: v_2 = v_1·√0,75 ≈ 5,85 m/s. Oś skierowana w górę: m(v_2 + v_1)/Δt = F_R − mg. F_R = 0,25 kg · 12,6 m/s / 0,005 s + 2,45 N ≈ 630 N + 2,45 N ≈ 633 N.",
           ["Wyznaczyłem prędkość po odbiciu z bilansu energii.","Zapisałem II zasadę dynamiki w postaci Δp/Δt = F_R + F_g.","Uwzględniłem zmianę zwrotu prędkości."],
           "Zmiana pędu uwzględnia zmianę zwrotu prędkości. Na kulkę działają dwie siły.","I.5, II.14, II.20")
       ]
     },
     cke3:{
       step:"styczeń 2026",name:"Zderzenie kul",source:"Styczeń 2026 · zadanie 2",...links(2601,6,8),img:"m2601-2",
-      alt:"Rysunek 1: kula K1 o masie m₁ z prędkością v₁ zmierza do spoczywającej kuli K2 o masie m₂. Rysunek 2: po zderzeniu K1 ma prędkość −v₂ skierowaną w lewo, a K2 prędkość v₂ w prawo.",
-      intro:"Kula K1 o masie m₁ porusza się z prędkością v₁ skierowaną w stronę środka spoczywającej kuli K2 o masie m₂. W pewnej chwili kula K1 uderzyła w kulę K2. W wyniku tego obie kule uzyskały prędkości o przeciwnych zwrotach i o tych samych wartościach. Model: układ inercjalny, przed zderzeniem i po nim ruch jednostajny prostoliniowy, zderzenie idealnie sprężyste, kule oddziałują tylko ze sobą i się nie obracają.",
+      alt:"Rysunek 1: kula K1 o masie m_1 z prędkością v_1 zmierza do spoczywającej kuli K2 o masie m_2. Rysunek 2: po zderzeniu K1 ma prędkość −v_2 skierowaną w lewo, a K2 prędkość v_2 w prawo.",
+      intro:"Kula K1 o masie m_1 porusza się z prędkością v_1 skierowaną w stronę środka spoczywającej kuli K2 o masie m_2. W pewnej chwili kula K1 uderzyła w kulę K2. W wyniku tego obie kule uzyskały prędkości o przeciwnych zwrotach i o tych samych wartościach. Model: układ inercjalny, przed zderzeniem i po nim ruch jednostajny prostoliniowy, zderzenie idealnie sprężyste, kule oddziałują tylko ze sobą i się nie obracają.",
       tasks:[
         sketchTask(openTask("2.1","Para sił oddziaływania","Narysuj parę sił wzajemnego oddziaływania między kulami podczas zderzenia. Każdą z sił przyłóż w środku kuli K1 lub K2. Zachowaj kierunki i zwroty tych sił oraz relację między ich wartościami. Opisz rysunek w polu poniżej.",[],1,
           "Na K1 działa siła skierowana od K2 (w lewo), na K2 siła skierowana od K1 (w prawo). Obie leżą na prostej łączącej środki kul i mają równe wartości – III zasada dynamiki.",
           ["Siły mają przeciwne zwroty i leżą na jednej prostej.","Siły mają równe wartości."],
           "Siły akcji i reakcji działają na różne ciała.","I.6, II.10–II.11, II.13")),
-        openTask("2.2","Stosunek mas","Oblicz iloraz m₂/m₁. Zapisz obliczenia i równania wynikające z zasad zachowania odpowiednich wielkości.",[num("m₂ / m₁",3,"",{"0.333":"To odwrotny iloraz, m₁/m₂."},0.02)],4,
-          "Pęd: m₁v₁ = −m₁v₂ + m₂v₂. Energia kinetyczna: m₁v₁² = m₁v₂² + m₂v₂². Z pierwszego równania v₁ = v₂(m₂ − m₁)/m₁. Po podstawieniu: (m₂ − m₁)² = m₁(m₁ + m₂), czyli m₂² = 3m₁m₂, więc m₂/m₁ = 3.",
+        openTask("2.2","Stosunek mas","Oblicz iloraz m_2/m_1. Zapisz obliczenia i równania wynikające z zasad zachowania odpowiednich wielkości.",[num("m_2 / m_1",3,"",{"0.333":"To odwrotny iloraz, m_1/m_2."},0.02)],4,
+          "Pęd: m_{1}v_1 = −m_{1}v_2 + m_{2}v_2. Energia kinetyczna: m_{1}v_1² = m_{1}v_2² + m_{2}v_2². Z pierwszego równania v_1 = v_2(m_2 − m_1)/m_1. Po podstawieniu: (m_2 − m_1)² = m_1(m_1 + m_2), czyli m_2² = 3m_{1}m_2, więc m_2/m_1 = 3.",
           ["Zapisałem zasadę zachowania pędu z uwzględnieniem zwrotów.","Zapisałem zasadę zachowania energii kinetycznej.","Rozwiązałem układ równań."],
           "W zderzeniu sprężystym zachowane są pęd i energia kinetyczna.","I.7, II.15–II.16")
       ]
@@ -285,16 +285,16 @@ bundles.push(
     section:"Mechanika",title:"Ciśnienie i siła wyporu",code:"M5",icon:"ρgh",tag:"Hydrostatyka",transfer:"",
     cke:{
       step:"grudzień 2024",name:"Prawo Archimedesa",source:"Grudzień 2024 · zadanie 2",...links(2412,6,7),img:"m2412-2",
-      alt:"Naczynie z wodą: ciało C₁ pływa, częściowo wystając nad powierzchnię, a ciało C₂ jest całkowicie zanurzone i nie dotyka dna.",
-      intro:"Ciała C₁ i C₂ mają różne masy i są prostopadłościanami o takich samych wymiarach. Po włożeniu ich do naczynia z wodą ciało C₁ pozostaje nieruchome, gdy 3/4 jego objętości jest zanurzone w wodzie, a ciało C₂ pozostaje nieruchome całkowicie zanurzone (i nie dotyka dna). Obserwację wykonano w układzie inercjalnym, w jednorodnym polu grawitacyjnym.",
+      alt:"Naczynie z wodą: ciało C_1 pływa, częściowo wystając nad powierzchnię, a ciało C_2 jest całkowicie zanurzone i nie dotyka dna.",
+      intro:"Ciała C_1 i C_2 mają różne masy i są prostopadłościanami o takich samych wymiarach. Po włożeniu ich do naczynia z wodą ciało C_1 pozostaje nieruchome, gdy 3/4 jego objętości jest zanurzone w wodzie, a ciało C_2 pozostaje nieruchome całkowicie zanurzone (i nie dotyka dna). Obserwację wykonano w układzie inercjalnym, w jednorodnym polu grawitacyjnym.",
       tasks:[
-        sketchTask({...openTask("2.1","Siły działające na ciała","Punkty C₁ i C₂ na diagramach odpowiadają ciałom C₁ i C₂, a bok kratki – umownej jednostce siły. Na diagramie 1 narysowano siłę wyporu F_w1. Narysuj siłę grawitacji F_g1 na diagramie 1 oraz siły F_g2 i F_w2 na diagramie 2. Zachowaj kierunki, zwroty i dokładne długości. Wpisz długości narysowanych wektorów.",[
-          num("Długość F_g1",6,"kratek",{},0.01),num("Długość F_w2",8,"kratek",{"6":"C₂ jest zanurzone całkowicie, a C₁ tylko w 3/4. Siła wyporu rośnie z objętością zanurzonej części."},0.01),num("Długość F_g2",8,"kratek",{},0.01)],3,
-          "C₁ spoczywa, więc F_g1 = F_w1 = 6 jednostek, zwrot w dół. Siła wyporu jest proporcjonalna do objętości zanurzonej części: F_w2 = 6·(4/3) = 8 jednostek, zwrot w górę. C₂ spoczywa, więc F_g2 = 8 jednostek, zwrot w dół.",
+        sketchTask({...openTask("2.1","Siły działające na ciała","Punkty C_1 i C_2 na diagramach odpowiadają ciałom C_1 i C_2, a bok kratki – umownej jednostce siły. Na diagramie 1 narysowano siłę wyporu F_w1. Narysuj siłę grawitacji F_g1 na diagramie 1 oraz siły F_g2 i F_w2 na diagramie 2. Zachowaj kierunki, zwroty i dokładne długości. Wpisz długości narysowanych wektorów.",[
+          num("Długość F_g1",6,"kratek",{},0.01),num("Długość F_w2",8,"kratek",{"6":"C_2 jest zanurzone całkowicie, a C_1 tylko w 3/4. Siła wyporu rośnie z objętością zanurzonej części."},0.01),num("Długość F_g2",8,"kratek",{},0.01)],3,
+          "C_1 spoczywa, więc F_g1 = F_w1 = 6 jednostek, zwrot w dół. Siła wyporu jest proporcjonalna do objętości zanurzonej części: F_w2 = 6·(4/3) = 8 jednostek, zwrot w górę. C_2 spoczywa, więc F_g2 = 8 jednostek, zwrot w dół.",
           ["F_g1 równoważy F_w1.","F_w2 wyznaczyłem z proporcji objętości zanurzonych.","F_g2 równoważy F_w2."],
-          "Oba ciała mają tę samą objętość. Porównaj zanurzone części.","I.5–I.7, II.12–II.13, II.25"),extra:"m2412-2d",extraAlt:"Diagram 1: punkt C₁ i wektor F_w1 skierowany pionowo w górę o długości 6 kratek. Diagram 2: punkt C₂ bez wektorów."}),
-        openTask("2.2","Gęstość cieczy X","Ciało C₁ wyjęto z wody i włożono do cieczy X. Pływa ono tak, że 2/3 jego objętości jest zanurzone. Przyjmij gęstość wody ρ_w = 1 g/cm³. Oblicz gęstość ρ_X cieczy X. Zapisz obliczenia.",[num("ρ_X",1.125,"g/cm³",{"0.889":"Odwrócono proporcję. Mniejsza zanurzona część oznacza gęstszą ciecz."},0.03,[{factor:1000,unit:"kg/m³"}])],3,
-          "C₁ pływa w obu cieczach, więc siła wyporu za każdym razem równa się jego ciężarowi: ρ_w·(3/4)V·g = ρ_X·(2/3)V·g. ρ_X = (9/8)ρ_w = 1,125 g/cm³ ≈ 1,1 g/cm³.",
+          "Oba ciała mają tę samą objętość. Porównaj zanurzone części.","I.5–I.7, II.12–II.13, II.25"),extra:"m2412-2d",extraAlt:"Diagram 1: punkt C_1 i wektor F_w1 skierowany pionowo w górę o długości 6 kratek. Diagram 2: punkt C_2 bez wektorów."}),
+        openTask("2.2","Gęstość cieczy X","Ciało C_1 wyjęto z wody i włożono do cieczy X. Pływa ono tak, że 2/3 jego objętości jest zanurzone. Przyjmij gęstość wody ρ_w = 1 g/cm³. Oblicz gęstość ρ_X cieczy X. Zapisz obliczenia.",[num("ρ_X",1.125,"g/cm³",{"0.889":"Odwrócono proporcję. Mniejsza zanurzona część oznacza gęstszą ciecz."},0.03,[{factor:1000,unit:"kg/m³"}])],3,
+          "C_1 pływa w obu cieczach, więc siła wyporu za każdym razem równa się jego ciężarowi: ρ_w·(3/4)V·g = ρ_X·(2/3)V·g. ρ_X = (9/8)ρ_w = 1,125 g/cm³ ≈ 1,1 g/cm³.",
           ["Przyrównałem siłę wyporu do ciężaru w obu cieczach.","Porównałem oba równania i wyznaczyłem ρ_X."],
           "Ciężar ciała jest ten sam w obu cieczach.","I.7, II.13, II.25")
       ]

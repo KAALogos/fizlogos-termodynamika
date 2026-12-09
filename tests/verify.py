@@ -34,6 +34,7 @@ with sync_playwright() as pw:
     assert "Z wody" in intro.locator(".intro-question details").first.inner_text()
     assert intro.locator(".intro-figure svg").count() == 3
     page.mouse.wheel(0, 3000)
+    page.wait_for_function("document.getElementById('part-tabs').getBoundingClientRect().y < 20")
     assert tabs.is_visible() and tabs.bounding_box()["y"] < 20
     intro.locator(".intro-next [data-go]").click()
     assert page.locator("#topic-intro").is_hidden()
@@ -141,7 +142,7 @@ with sync_playwright() as pw:
     cases = [
         (2, cke, 2, ["5"], "1/1 poprawnych"),
         (2, cke, 2, ["-5"], "Wartość bezwzględna jest poprawna"),
-        (2, cke, 2, ["3"], "użyj Cₚ = Cᵥ + R"),
+        (2, cke, 2, ["3"], "użyj Cp = Cv + R"),
         (0, cke, 0, ["336000"], "Wartość jest poprawna w J/kg"),
         (0, cke, 0, ["3,36·10^5"], "podziel wynik przez 1000"),
         (0, cke, 0, ["378"], "Sprawdź jeden krok"),
@@ -278,12 +279,12 @@ with sync_playwright() as pw:
     assert "względem ciepła pobranego" in answer4("cke", 3, ["0,174"])
     assert "Wartość jest poprawna w %" in answer4("cke", 3, ["14,8"])
     assert "1/1 poprawnych" in answer4("cke2", 2, ["0,12"])
-    assert "Cₚ = 5R/2" in answer4("cke2", 2, ["0,19"])
+    assert "Cp = 5R/2" in answer4("cke2", 2, ["0,19"])
     assert "1/1 poprawnych" in answer4("cke3", 1, ["660"])
     assert "1/1 poprawnych" in answer4("cke4", 2, ["4290"])
     assert "kelwinach" in answer4("cke4", 2, ["51180"])
     assert "2/2 poprawnych" in answer4("own", 2, ["4", "10"])
-    assert "Cₚ" in answer4("own", 0, ["1200", "4200", "0,2"])
+    assert "Cp" in answer4("own", 0, ["1200", "4200", "0,2"])
     assert "przeciwne znaki" in answer4("own", 1, ["1200", "1800"])
     go(page, 3, "cke2")
     coach = page.locator('.panel[data-side="cke2"]')
@@ -350,7 +351,9 @@ with sync_playwright() as pw:
     assert toc.locator('[data-toc-go="0:theory"][data-section="2"]').get_attribute("aria-current") == "true"
     assert toc.bounding_box()["y"] < 20
     toc.locator('summary[data-topic-sum="1"]').click()
-    assert toc.locator("details[open]").count() == 2
+    assert toc.locator('[data-topic-sum="1"]').get_attribute("aria-current") == "true"
+    assert nav.locator('#part-tabs [aria-pressed="true"]').count() == 1
+    assert nav.evaluate("document.body.dataset.mode") == "study" and nav.evaluate("document.body.dataset.section") == "termodynamika"
     toc.locator('.toc-step[data-toc-go="1:cke"]').click()
     toc.locator('[data-toc-go="1:cke"][data-subtask="1"]').click()
     assert toc.locator('[data-topic-sum="1"]').get_attribute("aria-current") == "true"

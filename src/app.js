@@ -53,7 +53,7 @@ const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).leng
 const stepName = (topic,step,short=false) => {
   if(step==="theory")return "Teoria";
   if(step==="own")return short?"fizLOGOS":"Zadania fizLOGOS";
-  const many=sidesOf(bundles[topic]).filter(side=>side!=="own").length>1, label=bundles[topic][step].step;
+  const many=sidesOf(bundles[topic]).filter(side=>side!=="own").length>1, label=bundles[topic][step].step??bundles[topic][step].source;
   return many?(short?label:`CKE · ${label}`):(short?"CKE":"Zadania CKE");
 };
 const stepsOf = topic => state.exam||!intros[topic]?sidesOf(bundles[topic]):["theory",...sidesOf(bundles[topic])];
@@ -75,8 +75,9 @@ const nextStep = () => {
   return null;
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-const rich = value => esc(value).replace(/_([A-Za-z0-9ąćęłńóśźż]+)/g,"<sub>$1</sub>");
-const plain = value => String(value??"").replace(/_/g,"");
+const SUBSCRIPT = /_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)/g;
+const rich = value => esc(value).replace(SUBSCRIPT,(_,a,b)=>`<sub>${a||b}</sub>`).replace(/\^([A-Za-z0-9]+)/g,"<sup>$1</sup>");
+const plain = value => String(value??"").replace(SUBSCRIPT,(_,a,b)=>a||b);
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
   return Number.isInteger(i)&&i>=0&&i<(bundles[state.topic][side]?.tasks.length??3)?i:0;
@@ -175,6 +176,8 @@ function renderChrome(){
   renderIntro();
   renderScienceLesson();
   renderToc();
+  document.body.dataset.mode=state.exam?"exam":"study";
+  document.body.dataset.section=sec.slug;
   $("mode").textContent=state.exam?"Tryb egzaminu":"Tryb nauki";
   $("mode").setAttribute("aria-pressed",state.exam);
   updateProgress();
@@ -208,7 +211,9 @@ function spyToc(){
   const heads=[...$("topic-intro").querySelectorAll("h4")];
   let current=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<line)current=i;});
   $("toc-where").textContent=sectionsOf(state.topic)[current].replace(/<[^>]+>/g,"");
-  $("toc").querySelectorAll("[data-section]").forEach(btn=>btn.setAttribute("aria-current",btn.dataset.tocGo===`${state.topic}:theory`&&Number(btn.dataset.section)===current?"true":"false"));
+  const buttons=$("toc").querySelectorAll("[data-section]");
+  buttons.forEach(btn=>btn.setAttribute("aria-current","false"));
+  [...buttons].find(btn=>btn.dataset.tocGo===`${state.topic}:theory`&&Number(btn.dataset.section)===current)?.setAttribute("aria-current","true");
 }
 function setToc(open){
   $("toc").classList.toggle("open",open);document.body.classList.toggle("toc-open",open);$("toc-toggle").setAttribute("aria-expanded",open);
@@ -223,6 +228,12 @@ $("toc").addEventListener("click",event=>{
   if(event.target.closest("[data-toc-close]")){setToc(false);$("toc-toggle").focus();return;}
   const sec=event.target.closest("[data-section-go]");
   if(sec){goSection(sec.dataset.sectionGo);renderToc();return;}
+  const sum=event.target.closest("summary[data-topic-sum]");
+  if(sum){
+    const t=Number(sum.dataset.topicSum);
+    if(t!==state.topic){event.preventDefault();goTo(t,partOf(t));setToc(false);}
+    return;
+  }
   const btn=event.target.closest("[data-toc-go]");if(!btn)return;
   const [t,part]=btn.dataset.tocGo.split(":"), topic=Number(t);
   if(btn.dataset.subtask!==undefined)state.tabs[`${topic}-${part}`]=Number(btn.dataset.subtask);
@@ -261,14 +272,14 @@ function renderScienceLesson(){
       <p class="phase-label">${work?"Podstawy pracy i bilansu energii":"Wykres temperatury w funkcji czasu"}</p>
       <div class="phase-switch" aria-label="${work?"Stany i drogi na wykresie":"Etap ogrzewania"}">${steps.map((step,i)=>`<button type="button" data-phase="${i}" aria-pressed="${i===index}">${step.label}</button>`).join("")}</div>
       <div class="phase-content" aria-live="polite">
-        <p class="phase-interval">${p.interval}</p><h3 id="phase-title">${p.title}</h3>
-        <p>${p.text}</p><p class="phase-equation"><strong>${p.eq}</strong><span>${p.meaning}</span></p>
+        <p class="phase-interval">${rich(p.interval)}</p><h3 id="phase-title">${rich(p.title)}</h3>
+        <p>${rich(p.text)}</p><p class="phase-equation"><strong>${rich(p.eq)}</strong><span>${rich(p.meaning)}</span></p>
       </div>
     </div>
     <figure class="phase-chart">
-      <div>${work?lessonFigures[p.figure].replace("<svg ",`<svg aria-label="${esc(p.caption)}" `):
+      <div>${work?lessonFigures[p.figure].replace("<svg ",`<svg aria-label="${esc(plain(p.caption))}" `):
         `<img src="${ART[image]}" alt="${alt}"><span class="phase-window" style="--start:${p.start}%;--span:${p.end-p.start}%;" aria-hidden="true"></span>`}</div>
-      <figcaption>${work?caption:`${caption} · wykres z wiązki fizLOGOS`}</figcaption>
+      <figcaption>${rich(work?caption:`${caption} · wykres z wiązki fizLOGOS`)}</figcaption>
     </figure>
   </section>`;
 }
@@ -281,7 +292,7 @@ function updateProgress(){
 
 function diagram(key,alt,extra=""){
   return `<button class="diagram ${extra}" type="button" data-zoom="${key}" aria-label="Powiększ wykres">
-    <img alt="${esc(alt)}" src="${ART[key]}"><span class="zoom-icon" aria-hidden="true">+</span></button>`;
+    <img alt="${esc(plain(alt))}" src="${ART[key]}"><span class="zoom-icon" aria-hidden="true">+</span></button>`;
 }
 
 function choicesMarkup(task,answer,side){
@@ -389,7 +400,7 @@ function renderPanel(side){
   return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
-      <h3>${b.name}</h3><p class="intro">${rich(b.intro)}</p>
+      <h3>${rich(b.name)}</h3><p class="intro">${rich(b.intro)}</p>
       ${b.img?diagram(b.img,b.alt):""}
       <div class="meta-links">${official?(b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${rich(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
@@ -454,6 +465,7 @@ function renderPanels(){
   const part=partOf(state.topic);
   const sides=part==="theory"?[]:state.compare&&canCompare()&&["cke","own"].includes(part)?["cke","own"]:[part];
   $("panels").classList.toggle("single",sides.length===1);
+  document.body.dataset.compare=sides.length===2?"split":"single";
   $("panels").innerHTML=sides.map(renderPanel).join("");
   $("panels").querySelectorAll(".sketch canvas").forEach(canvas=>{const side=canvas.closest("[data-side]").dataset.side;sketch(canvas,answerFor(side),taskFor(side).drawing==="grid");});
 }

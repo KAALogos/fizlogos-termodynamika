@@ -19,8 +19,16 @@ SRC = ROOT / "src" / "intros.md"
 OUT = ROOT / "src" / "intros.js"
 
 
+SUB = re.compile(r"_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)")
+
+
+def plain(text):
+    return SUB.sub(lambda m: m.group(1) or m.group(2), text)
+
+
 def inline(text):
     text = html.escape(text, quote=False)
+    text = SUB.sub(lambda m: f"<sub>{m.group(1) or m.group(2)}</sub>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     return text
@@ -52,7 +60,7 @@ def blocks(lines):
                 out.append(f'<div class="intro-question">{blocks(body[:k])}<details><summary>Odpowiedź</summary>{blocks(answer)}</details></div>')
             elif kind == "rysunek":
                 key = label.strip()
-                alt = " ".join(b.strip() for b in body if b.strip())
+                alt = plain(" ".join(b.strip() for b in body if b.strip()))
                 art = (ROOT / "src" / "figures" / f"{key}.svg").read_text("utf8")
                 art = art.replace("<svg ", f'<svg aria-label="{html.escape(alt)}" ', 1)
                 out.append(f'<figure class="intro-figure">{art}</figure>')
