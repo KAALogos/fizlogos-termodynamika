@@ -13,7 +13,7 @@ def build(output):
         name: "data:image/png;base64," + base64.b64encode(
             (SOURCE / "assets" / f"{name}.png").read_bytes()
         ).decode("ascii")
-        for name in ASSETS + tuple(sorted(p.stem for p in (SOURCE / "assets").glob("intro-*.png")))
+        for name in sorted(p.stem for p in (SOURCE / "assets").glob("*.png"))
     }
     replacements = {
         "__STYLE__": (SOURCE / "style.css").read_text("utf8"),

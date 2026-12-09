@@ -22,8 +22,8 @@ with sync_playwright() as pw:
     tabs = page.locator("#part-tabs")
     assert tabs.locator('[data-part="theory"]').get_attribute("aria-pressed") == "true"
     assert "6 sekcji" in tabs.inner_text() and "0/3 sprawdzone" in tabs.inner_text()
-    assert tabs.locator("button").count() == 3
-    assert page.locator("#toc").inner_text().count("0/3 kroków") == 3
+    assert tabs.locator("button").count() == 4
+    assert page.locator("#toc").inner_text().count("0/4 kroków") == 4
     assert page.locator("#toc").is_visible() and page.locator("#toc-toggle").is_hidden()
     assert page.locator("#toc details[open]").count() == 1
     assert page.locator("#toc [data-subtask]").count() == 0 and page.locator("#toc [data-section]").count() == 6
@@ -40,12 +40,16 @@ with sync_playwright() as pw:
     assert page.locator(".panel").count() == 1 and page.locator(".panel.cke").is_visible()
     assert tabs.locator('[data-part="cke"]').get_attribute("aria-pressed") == "true"
     assert tabs.locator('[data-part="theory"]').get_attribute("data-done") == "true"
-    assert "1/3 kroków" in page.locator('#toc [data-topic-sum="0"]').inner_text()
-    assert "Dalej: Zadania fizLOGOS" in page.locator("#next-step").inner_text()
+    assert "1/4 kroków" in page.locator('#toc [data-topic-sum="0"]').inner_text()
+    assert "Dalej: CKE · czerwiec 2025" in page.locator("#next-step").inner_text()
     gap = page.evaluate("document.getElementById('panels').getBoundingClientRect().top - document.getElementById('part-tabs').getBoundingClientRect().bottom")
     assert 0 <= gap < 40, gap
     page.reload()
     assert page.locator(".panel.cke").is_visible()
+    page.locator("#next-step [data-go]").click()
+    assert page.locator(".panel").count() == 1 and page.locator('.panel[data-side="cke2"]').is_visible()
+    assert page.locator("#compare").is_hidden()
+    assert "Dalej: Zadania fizLOGOS" in page.locator("#next-step").inner_text()
     page.locator("#next-step [data-go]").click()
     assert page.locator(".panel").count() == 1 and page.locator(".panel.own").is_visible()
     assert "Dalej: Temat 2: Praca i pierwsza zasada" in page.locator("#next-step").inner_text()
@@ -63,12 +67,12 @@ with sync_playwright() as pw:
     own = page.locator(".panel.own")
     cke.locator("[data-action=check]").click()
     assert "Uzupełnij" in cke.locator("[data-message]").inner_text()
-    assert page.locator("#progress").inner_text() == "0 / 18 oddanych"
+    assert page.locator("#progress").inner_text() == "0 / 37 oddanych"
     for i, token in enumerate(("P", "F", "P")):
         cke.locator(f'input[data-value="{i}"][value="{token}"]').check()
     cke.locator("[data-action=check]").click()
     assert "2/2 pkt" in cke.locator("[data-message]").inner_text()
-    assert page.locator("#progress").inner_text() == "1 / 18 oddanych"
+    assert page.locator("#progress").inner_text() == "1 / 37 oddanych"
     cke.locator("[data-action=hint]").click()
     assert "V ∝ T/p" in cke.locator(".hint").inner_text()
     own.locator('[data-task="1"]').click()
@@ -87,7 +91,7 @@ with sync_playwright() as pw:
     page.reload()
     assert own.locator("[data-value]").input_value() == "4/9"
     assert "identyczne" in own.locator("[data-note]").input_value()
-    assert page.locator("#progress").inner_text() == "2 / 18 oddanych"
+    assert page.locator("#progress").inner_text() == "2 / 37 oddanych"
 
     cke.locator('[data-task="1"]').click()
     box = cke.locator(".sketch canvas").bounding_box()
@@ -257,6 +261,41 @@ with sync_playwright() as pw:
     page.locator("#mode").click()
     assert page.locator(".phase-chart, .intro-box, .plain-brief, .carried, .reason-card").count() == 0
     assert page.locator('#part-tabs [data-part="theory"]').count() == 0
+    page.locator("#mode").click()
+    go(page, 3)
+    assert page.locator("#part-tabs button").count() == 4 and page.locator("#topic-intro").is_hidden()
+    assert page.locator("#science-lesson").is_hidden() and page.locator("#compare").is_hidden()
+    assert "PDF" not in page.locator(".panel.cke .meta-links").inner_text()
+    def answer4(side, task, values):
+        go(page, 3, side)
+        panel = page.locator(f'.panel[data-side="{side}"]')
+        panel.locator(f'[data-task="{task}"]').click()
+        for i, value in enumerate(values):
+            panel.locator(f'input[data-value="{i}"]').fill(value)
+        panel.locator("[data-action=check]").click()
+        return panel.locator("[data-message]").inner_text()
+    assert "1/1 poprawnych" in answer4("cke", 3, ["4/27"])
+    assert "względem ciepła pobranego" in answer4("cke", 3, ["0,174"])
+    assert "Wartość jest poprawna w %" in answer4("cke", 3, ["14,8"])
+    assert "1/1 poprawnych" in answer4("cke2", 2, ["0,12"])
+    assert "Cₚ = 5R/2" in answer4("cke2", 2, ["0,19"])
+    assert "1/1 poprawnych" in answer4("cke3", 1, ["660"])
+    assert "1/1 poprawnych" in answer4("cke4", 2, ["4290"])
+    assert "kelwinach" in answer4("cke4", 2, ["51180"])
+    go(page, 3, "cke3")
+    proof = page.locator('.panel[data-side="cke3"]')
+    proof.locator('[data-task="0"]').click()
+    proof.locator("[data-action=check]").click()
+    assert "Zapisz uzasadnienie" in proof.locator("[data-message]").inner_text()
+    proof.locator("[data-note]").fill("ΔU = 0 w cyklu, pole pod sprężaniem większe.")
+    proof.locator("[data-action=check]").click()
+    assert "Uzasadnienie zapisane" in proof.locator("[data-message]").inner_text()
+    go(page, 1, "cke2")
+    adiab = page.locator('.panel[data-side="cke2"]')
+    for i, v in enumerate("PFP"):
+        adiab.locator(f'input[data-value="{i}"][value="{v}"]').check()
+    adiab.locator("[data-action=check]").click()
+    assert "2/2 pkt" in adiab.locator("[data-message]").inner_text()
     assert not errors, errors
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.goto(target)
@@ -336,4 +375,4 @@ with sync_playwright() as pw:
     saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
     assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]
     browser.close()
-print("OK: 18 podzadań, kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 37 podzadań (7 nowych wiązek CKE), kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")

@@ -28,6 +28,16 @@ const bundles = [
         ],"Porównaj osobno długość poziomego odcinka i nachylenie obu odcinków ogrzewania.","I.7, VI.5–VI.6"),choices:["A","B","C","D"],extra:"cke-options",single:true}
       ]
     },
+    cke2:{
+      step:"czerwiec 2025",name:"Lód wrzucony do wody",source:"Czerwiec 2025 · zadanie 6",sheet:"MFAP-R0-100-2506 · termin dodatkowy 2025",
+      intro:"Naczynie zawierało wodę o masie M i temperaturze 40 °C. Wrzucono do niego kostki lodu o łącznej masie m i temperaturze −10 °C. Po pewnym czasie w naczyniu pozostała tylko ciekła woda w temperaturze 0 °C. Przyjmij: ciepło właściwe lodu cₗ = 2050 J/(kg·K), ciepło topnienia lodu L = 334 000 J/kg, ciepło właściwe wody c_w = 4200 J/(kg·K). Pomiń parowanie wody oraz wymianę energii układu z naczyniem i otoczeniem.",
+      tasks:[
+        openTask("6","Stosunek masy lodu do masy wody","Oblicz iloraz m/M. Zapisz obliczenia.",[num("m / M",0.474,"",{"0.503":"Ten wynik pomija ogrzanie lodu od −10 °C do 0 °C. Lód najpierw się ogrzewa, a dopiero potem topnieje.","0.447":"Do ogrzania lodu użyto ciepła właściwego wody. Przed stopieniem ogrzewa się lód, więc potrzebne jest cₗ.","2.11":"To odwrotny iloraz, M/m."},0.006)],4,
+          "Woda oddaje ciepło, a lód je pobiera na ogrzanie i stopienie: M·c_w·40 K = m·(cₗ·10 K + L). Stąd m/M = 4200·40 / (2050·10 + 334 000) = 168 000 / 354 500 ≈ 0,47.",
+          ["Zapisałem bilans: ciepło oddane przez wodę = ciepło pobrane przez lód.","Uwzględniłem ogrzanie lodu i jego topnienie.","Użyłem właściwych ciepeł właściwych i zmian temperatury."],
+          "Wypisz wszystkie etapy, w których lód pobiera energię, zanim stanie się wodą o temperaturze 0 °C.","VI.2, VI.3, VI.5")
+      ]
+    },
     own:{
       name:"Ogrzewanie próbki ze stratami energii",source:"fizLOGOS · wiązka T02",img:"own-2",
       alt:"Wykres temperatury próbki od czasu, z poziomym odcinkiem BC przy 30 stopniach.",
@@ -70,6 +80,30 @@ const bundles = [
           "ΔU = 3(pᴮVᴮ − pᴀVᴀ)/2 = 1575 J. Pole trapezu daje Wg = 525 J. Z I zasady Q = ΔU + Wg = 2100 J. Klucz CKE uznaje też metody oparte o cykl pomocniczy.",
           ["Zapisałem I zasadę z konsekwentną konwencją znaków.","Poprawnie wyznaczyłem zmianę energii wewnętrznej.","Obliczyłem pracę z wykresu lub metodą równoważną."],
           "Ciepło zasila dwa składniki bilansu. Zacznij od oddzielnego wyznaczenia ΔU i pracy.","I.2, VI.3, VI.8, VI.10–VI.13")
+      ]
+    },
+    cke2:{
+      step:"czerwiec 2025",name:"Rozprężanie adiabatyczne",source:"Czerwiec 2025 · zadanie 7",sheet:"MFAP-R0-100-2506 · termin dodatkowy 2025",img:"cke-2506",
+      alt:"Oficjalny wykres ciśnienia w hektopaskalach od objętości w decymetrach sześciennych: malejąca krzywa od A (11,5 dm³; 2900 hPa) do B (20 dm³; 1150 hPa).",
+      intro:"Jeden mol jednoatomowego gazu doskonałego został poddany rozprężaniu adiabatycznemu od stanu A do stanu B. Na wykresie przedstawiono zależność ciśnienia p od objętości V w przemianie A → B.",
+      tasks:[
+        quiz("7.1","Przemiana adiabatyczna","Oceń prawdziwość stwierdzeń.",[
+          "Energia wewnętrzna gazu podczas przemiany A → B maleje.",
+          "Temperatura gazu w stanie A jest mniejsza od temperatury w stanie B.",
+          "W przemianie A → B gaz nie wymienia ciepła z otoczeniem."
+        ],["P","F","P"],2,[
+          "Q = 0, a gaz wykonuje pracę, więc ΔU < 0.",
+          "Energia wewnętrzna maleje, więc temperatura maleje. Potwierdza to pV: w A 2900·11,5, w B 1150·20, czyli mniej.",
+          "Tak definiuje się przemianę adiabatyczną."
+        ],"Zapisz pierwszą zasadę termodynamiki dla przemiany, w której Q = 0.","I.7, VI.8, VI.11–VI.12"),
+        openTask("7.2","Wykładnik adiabaty","W przemianie adiabatycznej zachodzi zależność pV^k = const. Oblicz k. Zapisz obliczenia. Jeśli a^c = b (a > 0, a ≠ 1, b > 0), to c = logₐ b. Możesz skorzystać z wzoru logₐ b = log₁₀ b / log₁₀ a.",[num("k",1.67,"",{"0.6":"To odwrotność wykładnika. Z pA·VA^k = pB·VB^k wynika (VA/VB)^k = pB/pA."},0.03)],3,
+          "Z wykresu: A (11,5 dm³; 2900 hPa), B (20 dm³; 1150 hPa). Z 2900·11,5^k = 1150·20^k wynika (11,5/20)^k = 1150/2900, więc k = log 0,3966 / log 0,575 ≈ 1,67.",
+          ["Zapisałem pV^k = const dla dwóch stanów.","Odczytałem współrzędne stanów z wykresu.","Wyznaczyłem k z logarytmów."],
+          "Wybierz dwa stany, których współrzędne da się dokładnie odczytać, i zapisz dla nich równość pV^k.","I.4, I.7, VI.8, VI.11"),
+        openTask("7.3","Zmiana temperatury gazu","Podczas rozprężania A → B siła parcia gazu wykonała pracę o wartości bezwzględnej |W_AB| = 1542 J. Ciepło molowe tego gazu przy stałej objętości wynosi Cᵥ = 3R/2. Oblicz |ΔT_AB|. Zapisz obliczenia.",[num("|ΔT|",124,"K",{"74.2":"Użyto Cₚ = 5R/2. Zmianę energii wewnętrznej opisuje Cᵥ.","185.6":"Pominięto czynnik 3/2. ΔU = n·Cᵥ·ΔT, a Cᵥ = 3R/2."},2)],3,
+          "Q = 0, więc ΔU = −|W_AB|. Z ΔU = n·(3/2)R·ΔT: |ΔT| = 1542 J / (1,5 · 8,31 J/(mol·K)) ≈ 124 K. Ten sam wynik daje równanie stanu: |pB·VB − pA·VA| / (nR).",
+          ["Zapisałem pierwszą zasadę termodynamiki z Q = 0.","Powiązałem zmianę energii wewnętrznej ze zmianą temperatury przez Cᵥ."],
+          "W przemianie adiabatycznej cała praca gazu pochodzi z jego energii wewnętrznej.","I.7, VI.8, VI.10, VI.12")
       ]
     },
     own:{
@@ -124,6 +158,27 @@ const bundles = [
           "Poszukaj odcinka, na którym gaz oddaje ciepło. Które ciepło molowe pasuje do tej przemiany?","VI.8, VI.11, VI.13–VI.14")
       ]
     },
+    cke2:{
+      step:"czerwiec 2026",name:"Cykl z przemianą izotermiczną",source:"Czerwiec 2026 · zadanie 7",sheet:"MFAP-R0-100-2606 · termin dodatkowy 2026",img:"cke-2606",
+      alt:"Oficjalny wykres ciśnienia w megapaskalach od objętości: izobara A–B przy 4·10⁶ Pa od 5 do 20 dm³, izochora B–C do 1·10⁶ Pa i izoterma C–A.",
+      intro:"Wykres przedstawia zależność ciśnienia p od objętości V w cyklu przemian A → B → C → A ustalonej masy gazu doskonałego. Liczba moli gazu n = 2, Cᵥ = 3R/2. Stany A, B i C leżą w punktach kratowych siatki. Przemiana C → A jest izotermiczna.",
+      tasks:[
+        quiz("7.1","Wymiana ciepła w cyklu","Oceń prawdziwość stwierdzeń.",[
+          "W przemianie C → A gaz oddawał ciepło do otoczenia (chłodnicy).",
+          "W całym cyklu gaz pobrał z grzejnika więcej ciepła, niż oddał do chłodnicy."
+        ],["P","P"],1,[
+          "Temperatura jest stała, więc ΔU = 0, a nad sprężanym gazem wykonywana jest praca. Gaz musi oddać ciepło.",
+          "Cykl przebiega zgodnie z ruchem wskazówek zegara, więc praca gazu w cyklu jest dodatnia. Ta różnica pochodzi z nadwyżki ciepła pobranego."
+        ],"W przemianie izotermicznej ΔU = 0. Porównaj znak pracy w C → A.","I.7, VI.8, VI.11"),
+        openTask("7.2","Temperatura w stanie A","Oblicz T_A, czyli temperaturę gazu w stanie A. Zapisz obliczenia.",[num("T_A",1200,"K",{"1203000":"Objętość podstaw w metrach sześciennych: 5·10⁻³ m³."},10)],2,
+          "Z wykresu pA = 4·10⁶ Pa, VA = 5·10⁻³ m³. T_A = pA·VA / (nR) = 2·10⁴ J / (2 · 8,31 J/(mol·K)) ≈ 1200 K.",
+          ["Zastosowałem równanie Clapeyrona.","Odczytałem pA i VA z jednostkami z osi."],
+          "Odczytaj współrzędne A z uwzględnieniem mnożników przy jednostkach osi.","I.2, I.7, VI.12"),
+        {...quiz("7.3","Praca użyteczna w cyklu","Dokończ zdanie. Praca całkowita (użyteczna) W_c gazu w cyklu, czyli różnica między pracą wykonaną przez gaz i pracą wykonaną nad gazem, wynosi: A. W_c = 0 J, B. W_c ≈ 23·10³ J, C. W_c ≈ 32·10³ J, D. W_c ≈ 60·10³ J.",["Wybierz odpowiedź"],["C"],1,[
+          "Praca w A → B to 4·10⁶ Pa · 15·10⁻³ m³ = 60 kJ. Na izotermie C → A praca nad gazem wynosi pAVA·ln 4 ≈ 28 kJ. Różnica ≈ 32 kJ, czyli pole wewnątrz cyklu."
+        ],"Praca w cyklu to pole figury ograniczonej wykresem. Oszacuj pole pod izotermą.","I.2, I.7, VI.3"),choices:["A","B","C","D"],single:true}
+      ]
+    },
     own:{
       name:"Przemiany gazu w cylindrze",source:"fizLOGOS · wiązka T01",img:"own-1",
       alt:"Autorski wykres ciśnienia w kPa od temperatury w kelwinach, A → B → C → D.",
@@ -144,6 +199,98 @@ const bundles = [
           "T/p jest stałe. Objętość się nie zmienia, więc gaz nie wykonuje pracy.",
           "Przy stałym T wzrost p oznacza spadek V. Praca wykonana przez sprężany gaz jest ujemna."
         ],"Praca gazu zależy od kierunku zmiany objętości. Oblicz lub porównaj T/p w stanach końcowych.","VI.8, VI.11–VI.12"),choices:["+","0","−"],method:true}
+      ]
+    }
+  },
+  {
+    title:"Silniki cieplne i pompy ciepła",code:"04",icon:"η",tag:"Sprawność i efektywność",transfer:"",
+    cke:{
+      step:"styczeń 2026",name:"Sprawność cyklu prostokątnego",source:"Styczeń 2026 · zadanie 6",img:"cke-2601",
+      alt:"Oficjalny wykres p(V): prostokątny cykl S₁ (2V₁; p₁), S₂ (2V₁; 3p₁), S₃ (3V₁; 3p₁), S₄ (3V₁; p₁), przebiegający zgodnie z ruchem wskazówek zegara.",
+      intro:"Wykres przedstawia zależność ciśnienia p od objętości V w cyklu przemian ustalonej masy gazu doskonałego. Gaz oddaje do chłodnicy w jednym cyklu ciepło Q_odd = 11,5·p₁V₁. Stany gazu oznaczono S₁, S₂, S₃, S₄.",
+      paper:"https://egzaminy.gov.pl/pliki/29756/06a05af4beba75e804a7079386b6f68f31cd092d980961c159378f7752b64832#page=14",
+      key:"https://egzaminy.gov.pl/pliki/29755/b8d4bcc5cb7d48612173c6d4e3d17e27ad748e8d40c5457f2795d00ec3828430#page=22",
+      tasks:[
+        {...quiz("6.1","Stosunek temperatur","Dokończ zdanie. Iloraz temperatur bezwzględnych T₂ : T₄ gazu w stanach S₂ i S₄ wynosi: A. 2 : 3, B. 2 : 1, C. 3 : 2, D. 3 : 1.",["Wybierz odpowiedź"],["B"],1,[
+          "T jest proporcjonalne do pV: T₂ : T₄ = (3p₁·2V₁) : (p₁·3V₁) = 2 : 1."
+        ],"Dla ustalonej masy gazu T ∝ pV.","I.7, VI.11–VI.12"),choices:["A","B","C","D"],single:true},
+        quiz("6.2","Praca i ciepło w przemianach","Oceń prawdziwość stwierdzeń.",[
+          "Praca siły parcia gazu w przemianie S₂–S₃ ma trzy razy większą wartość od pracy przeciwko sile parcia gazu w przemianie S₄–S₁.",
+          "Gaz pobiera ciepło z grzejnika w przemianie S₁–S₂ oraz w przemianie S₂–S₃."
+        ],["P","P"],1,[
+          "Obie przemiany zmieniają objętość o V₁, a ciśnienia wynoszą 3p₁ i p₁.",
+          "W S₁–S₂ rośnie temperatura przy stałej objętości. W S₂–S₃ rosną temperatura i objętość przy stałym ciśnieniu."
+        ],"Porównaj pola pod odcinkami poziomymi. Przy ciepłe sprawdź, czy rośnie temperatura.","I.7, VI.8, VI.11, VI.14"),
+        openTask("6.3","Stosunek ciepeł w przemianach izochorycznych","Dokończ zdanie. Iloraz |Q₁₂| / |Q₃₄| ciepła wymienionego przez gaz z otoczeniem w przemianie S₁–S₂ i w przemianie S₃–S₄ jest równy …",[num("|Q₁₂| / |Q₃₄|",2/3,"",{"1.5":"To odwrotny iloraz, |Q₃₄| / |Q₁₂|.","1":"Zmiana ciśnienia jest ta sama, ale objętości są różne. W przemianie izochorycznej Q ∝ V·Δp."},0.01)],1,
+          "W przemianie izochorycznej Q = n·Cᵥ·ΔT, a nRΔT = V·Δp. Zmiana ciśnienia wynosi 2p₁ w obu przemianach, więc stosunek ciepeł to 2V₁ : 3V₁ = 2/3.",
+          [],"Wyraź nΔT przez V·Δp z równania stanu.","I.7, VI.11–VI.13"),
+        openTask("6.4","Sprawność silnika cieplnego","Oblicz sprawność silnika cieplnego, który pracuje w cyklu S₁–S₂–S₃–S₄–S₁. Zapisz obliczenia.",[num("η",0.148,"",{"0.174":"Pracę podzielono przez ciepło oddane. Sprawność liczy się względem ciepła pobranego.","0.852":"To stosunek ciepła oddanego do pobranego. Sprawność to W/Q_pob."},0.003,[{factor:100,unit:"%"}])],3,
+          "Praca w cyklu to pole prostokąta: W = 2p₁ · V₁ = 2p₁V₁. Q_pob = W + Q_odd = 13,5p₁V₁. η = 2 / 13,5 = 4/27 ≈ 0,148.",
+          ["Obliczyłem pracę w cyklu z pola figury.","Zapisałem Q_pob = W + Q_odd.","Użyłem η = W / Q_pob."],
+          "Ciepło pobrane wyznacz z bilansu cyklu: ΔU = 0.","I.7, VI.8, VI.11, VI.14–VI.15")
+      ]
+    },
+    cke2:{
+      step:"grudzień 2024",name:"Sprawność silnika S",source:"Grudzień 2024 · zadanie 5",img:"cke-2412",
+      alt:"Oficjalny wykres p(V): prostokątny cykl G₁ (V₁; 2p₁), G₂ (V₁; 3p₁), G₃ (3V₁; 3p₁), G₄ (3V₁; 2p₁), przebiegający zgodnie z ruchem wskazówek zegara.",
+      intro:"Wykres przedstawia zależność ciśnienia p od objętości V w cyklu przemian termodynamicznych ustalonej masy gazu doskonałego. Stany gazu oznaczono G₁, G₂, G₃, G₄.",
+      paper:"https://egzaminy.gov.pl/pliki/26799/608644e4d998b3bd0527064546fce852e3dc95b2b14c8994fb3c24f01a83f52c#page=13",
+      key:"https://egzaminy.gov.pl/pliki/26798/120b7c048ad3a7cf25a39e138e4d0ed912e6a1fa24f6d7f6939df930c553a626#page=17",
+      tasks:[
+        quiz("5.1","Praca i ciepło w cyklu","Oceń prawdziwość stwierdzeń.",[
+          "Wartość bezwzględna pracy siły parcia gazu w przemianie G₂–G₃ jest 1,5 razy większa od wartości bezwzględnej pracy przeciwko sile parcia gazu w przemianie G₄–G₁.",
+          "Wartość bezwzględna ciepła wymienionego przez gaz z otoczeniem w przemianie G₃–G₄ jest 3 razy większa od wartości bezwzględnej ciepła wymienionego w przemianie G₁–G₂."
+        ],["P","P"],1,[
+          "Obie przemiany zmieniają objętość o 2V₁, a ciśnienia wynoszą 3p₁ i 2p₁.",
+          "W przemianie izochorycznej Q ∝ V·Δp. Δp = p₁ w obu, a objętości to 3V₁ i V₁."
+        ],"Prace porównaj przez pola pod odcinkami poziomymi. Ciepła izochoryczne wyraź przez V·Δp.","I.7, VI.8, VI.11, VI.14"),
+        openTask("5.2","Stosunek temperatur","Dokończ zdanie. Iloraz temperatur T₂/T₄ gazu w stanach G₂ i G₄ jest równy …",[num("T₂ / T₄",0.5,"",{"2":"To odwrotny iloraz, T₄/T₂."},0.01)],1,
+          "T ∝ pV: T₂/T₄ = (3p₁·V₁) / (2p₁·3V₁) = 1/2.",[],"Dla ustalonej masy gazu T ∝ pV.","I.7, VI.8, VI.11–VI.12"),
+        openTask("5.3","Sprawność silnika S","Przemiany opisane we wstępie zachodzą podczas pracy silnika cieplnego S. Ciepło molowe gazu przy stałej objętości wynosi Cᵥ = 3R/2. Oblicz sprawność silnika S. Zapisz obliczenia.",[num("η",0.121,"",{"0.133":"Uwzględniono tylko ciepło z przemiany G₂–G₃. Gaz pobiera ciepło także w G₁–G₂.","0.19":"W przemianie izobarycznej G₂–G₃ potrzebne jest Cₚ = 5R/2, nie Cᵥ.","0.333":"Pracę podzielono przez ciepło policzone z samego pV. Ciepło zależy od ciepła molowego."},0.005,[{factor:100,unit:"%"}])],4,
+          "W = (3p₁ − 2p₁)·2V₁ = 2p₁V₁. Ciepło pobierane jest w G₁–G₂: (3/2)·V₁·p₁ = 1,5p₁V₁ oraz w G₂–G₃: (5/2)·3p₁·2V₁ = 15p₁V₁. Q_pob = 16,5p₁V₁, η = 2/16,5 ≈ 0,12.",
+          ["Zapisałem η = W / Q_pob.","Obliczyłem pracę w cyklu.","Wskazałem przemiany, w których gaz pobiera ciepło.","Użyłem Cᵥ dla izochory i Cₚ dla izobary."],
+          "Najpierw ustal, w których przemianach rośnie temperatura gazu.","I.7, VI.12–VI.15")
+      ]
+    },
+    cke3:{
+      step:"Informator 22",name:"Cykl odwrócony",source:"Informator CKE · zadanie 22",img:"cke-inf22a",
+      alt:"Oficjalny wykres p(V): zamknięty cykl K–L–K. Rozprężanie P₁ od Vₖ do V_L biegnie dołem, sprężanie P₂ od V_L do Vₖ górą.",
+      intro:"Cykl przemian ustalonej masy gazu, który pełni funkcję czynnika roboczego pompy ciepła lub chłodziarki, przebiega w odwrotnym kierunku niż analogiczny cykl w silniku cieplnym. W przemianie P₁ gaz rozpręża się od Vₖ do V_L, a w przemianie P₂ jest sprężany od V_L do Vₖ.",
+      paper:"https://bip.cke.gov.pl/attachments/download/10000#page=91",
+      key:"https://bip.cke.gov.pl/attachments/download/10000#page=92",
+      tasks:[
+        openTask("22.1","Ciepło oddane i pobrane w cyklu","Wykaż, że ilość ciepła |Q_odd| oddanego w cyklu K–L–K jest większa od ilości ciepła pobranego |Q_pob| w tym cyklu. Powołaj się na odpowiednie prawa lub zasady fizyczne i wyprowadź nierówność |Q_odd| > |Q_pob|.",[],2,
+          "W cyklu ΔU = 0, więc 0 = |W_spr| − |W_roz| + |Q_pob| − |Q_odd|, czyli |W_spr| − |W_roz| = |Q_odd| − |Q_pob|. Pole pod krzywą sprężania P₂ jest większe od pola pod krzywą rozprężania P₁, więc |W_spr| > |W_roz|. Stąd |Q_odd| > |Q_pob|.",
+          ["Zapisałem pierwszą zasadę termodynamiki dla całego cyklu (ΔU = 0) z właściwymi znakami.","Porównałem prace przez pola pod krzywymi P₁ i P₂."],
+          "Które pole jest większe: pod krzywą rozprężania czy pod krzywą sprężania?","VI.8, VI.14–VI.15","Uzasadnienie oceniasz sam, porównując je z rozwiązaniem i kryteriami."),
+        {...openTask("22.2","Ciepło pobrane w cyklu","Diagram przedstawia cykl A–B–C–D–A ustalonej masy gazu doskonałego o cieple molowym Cᵥ = 3R/2. Oblicz całkowite ciepło pobrane w cyklu. Iloczyn nT można wyznaczyć z równania stanu. Zapisz obliczenia.",[num("Q_pob",660,"J",{"300":"To tylko ciepło pobrane w A–B. Gaz pobiera ciepło także w B–C.","360":"To tylko ciepło pobrane w B–C. Gaz pobiera ciepło także w A–B.","540":"W przemianie izobarycznej A–B potrzebne jest Cₚ = 5R/2."},5,[{factor:0.001,unit:"kJ"}])],3,
+          "Ciepło jest pobierane w A–B i B–C. Q_AB = (5/2)·p₀·V₀ = 2,5 · 10⁵ Pa · 12·10⁻⁴ m³ = 300 J. Q_BC = (3/2)·2V₀·p₀ = 360 J. Razem 660 J.",
+          ["Wskazałem przemiany A–B i B–C.","Wyraziłem nΔT przez p i V z równania stanu.","Użyłem Cₚ dla izobary i Cᵥ dla izochory."],
+          "Ustal, w których przemianach temperatura gazu rośnie.","VI.11–VI.13"),extra:"cke-inf22b",extraAlt:"Oficjalny diagram p(V): prostokąt A (12; 1,0), B (24; 1,0), C (24; 2,0), D (12; 2,0), osie w 10⁻⁴ m³ i 10⁵ Pa."}
+      ]
+    },
+    cke4:{
+      step:"Informator 23",name:"Pompa ciepła",source:"Informator CKE · zadanie 23",
+      intro:"W pompie ciepła czynnik roboczy pobiera ciepło Q_pob z obszaru o niższej temperaturze T₁ i oddaje ciepło Q_odd do obszaru o wyższej temperaturze T₂. Praca W_spr wykonana przez siły zewnętrzne przy sprężaniu czynnika jest większa od W_roz, pracy sił parcia czynnika przy rozprężaniu. Różnica tych prac to praca całkowita W_cal, którą trzeba wykonać nad czynnikiem w jednym cyklu. Efektywność pompy EPC = |Q_odd| / |W_cal|. Z praw termodynamiki wynika, że EPC nie może być większa niż EPC_max = T₂ / (T₂ − T₁), temperatury w kelwinach.",
+      paper:"https://bip.cke.gov.pl/attachments/download/10000#page=95",
+      key:"https://bip.cke.gov.pl/attachments/download/10000#page=96",
+      tasks:[
+        {...quiz("23.1","Schemat przepływu energii","Na którym diagramie (A–D) prawidłowo przedstawiono schemat blokowy przepływu energii w postaci ciepła i pracy w pompie ciepła? Szerokości wstęg odpowiadają wartościom bezwzględnym prac i ciepeł.",["Wybierz diagram"],["A"],1,[
+          "Do czynnika wpływają Q_pob i większa praca W_spr, a wypływają Q_odd i mniejsza praca W_roz. Na diagramie A wstęga W_spr jest szersza od W_roz, a Q_odd od Q_pob."
+        ],"Sprawdź, która praca wpływa do czynnika, a która z niego wypływa, i która z nich jest większa.","I.7, VI.14"),choices:["A","B","C","D"],single:true,extra:"cke-inf23",extraAlt:"Cztery oficjalne schematy blokowe A, B, C i D przepływu ciepła i pracy w pompie ciepła między obszarami o temperaturach T₁ i T₂."},
+        quiz("23.2","Efektywność pompy ciepła","Oceń prawdziwość stwierdzeń.",[
+          "Jeżeli dwie pompy oddają do otoczenia takie same ilości ciepła, to większą efektywność ma ta spośród pomp, która pobiera więcej ciepła.",
+          "Ciepło, które oddaje pompa ciepła w jednym cyklu pracy, jest mniejsze (co do wartości bezwzględnej) od ciepła pobranego przez nią w jednym cyklu pracy.",
+          "Podczas pracy takiej pompy ciepło samorzutnie przepływa z obszaru o niższej temperaturze do obszaru o wyższej temperaturze."
+        ],["P","F","F"],2,[
+          "W_cal = Q_odd − Q_pob. Przy tym samym Q_odd większe Q_pob oznacza mniejszą pracę, więc większą EPC.",
+          "Q_odd = Q_pob + W_cal, więc ciepło oddane jest większe.",
+          "Przepływ od zimnego do ciepłego wymaga pracy. Samorzutnie ciepło płynie od ciała cieplejszego."
+        ],"Zapisz bilans energii pompy w jednym cyklu.","I.7, VI.14, VI.16"),
+        openTask("23.3","Najmniejsza praca pompy ciepła","Pompa ciepła ma dostarczać do pomieszczenia 85 300 kJ ciepła w ciągu godziny, pracując między obszarami o temperaturach 10 °C i 25 °C. Pompa pracuje z największą efektywnością, na jaką pozwalają prawa termodynamiki, i wykonuje w ciągu godziny całkowitą liczbę cykli. Oblicz najmniejszą pracę całkowitą W_cal. Zapisz obliczenia.",[num("W_cal",4290,"kJ",{"51180":"Temperatury trzeba wyrazić w kelwinach. W °C wzór daje błędną efektywność.","4521":"W liczniku EPC_max jest temperatura obszaru cieplejszego, T₂ = 298 K."},15,[{factor:0.001,unit:"MJ"},{factor:1000,unit:"J"}])],3,
+          "EPC_max = 298 K / 15 K ≈ 19,9. W_cal = Q_odd / EPC_max = 85 300 kJ / 19,9 ≈ 4290 kJ.",
+          ["Przyrównałem EPC do EPC_max.","Wyraziłem temperatury w kelwinach."],
+          "Która temperatura stoi w liczniku wzoru na EPC_max?","I.7, I.15, VI.14")
       ]
     }
   }

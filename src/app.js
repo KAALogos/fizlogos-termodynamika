@@ -1,6 +1,7 @@
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
-const allKeys = bundles.flatMap((b,i)=>["cke","own"].flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
+const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
+const allKeys = bundles.flatMap((b,i)=>sidesOf(b).flatMap(side=>b[side].tasks.map((_,j)=>`${i}-${side}-${j}`)));
 function migrate(data){
   if(data.order===2)return data;
   const map={0:2,1:0,2:1};
@@ -34,10 +35,15 @@ const state = {
 for(const [key,answer] of Object.entries(state.answers))if(answer?.checked)state.attempted[key]=true;
 const attemptsIn = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)&&state.attempted[key]).length;
 const topicSize = topic => allKeys.filter(key=>key.startsWith(`${topic}-`)).length;
-const STEP_NAMES = {theory:["Teoria","Teoria"],cke:["Zadania CKE","CKE"],own:["Zadania fizLOGOS","fizLOGOS"]};
-const stepsOf = topic => state.exam||!intros[topic]?["cke","own"]:["theory","cke","own"];
-const sideAttempts = (topic,side) => [0,1,2].filter(j=>state.attempted[`${topic}-${side}-${j}`]).length;
-const stepDone = (topic,step) => step==="theory"?state.seen[topic]===true:sideAttempts(topic,step)===3;
+const stepName = (topic,step,short=false) => {
+  if(step==="theory")return "Teoria";
+  if(step==="own")return short?"fizLOGOS":"Zadania fizLOGOS";
+  const many=sidesOf(bundles[topic]).filter(side=>side!=="own").length>1, label=bundles[topic][step].step;
+  return many?(short?label:`CKE · ${label}`):(short?"CKE":"Zadania CKE");
+};
+const stepsOf = topic => state.exam||!intros[topic]?sidesOf(bundles[topic]):["theory",...sidesOf(bundles[topic])];
+const sideAttempts = (topic,side) => bundles[topic][side].tasks.filter((_,j)=>state.attempted[`${topic}-${side}-${j}`]).length;
+const stepDone = (topic,step) => step==="theory"?state.seen[topic]===true:sideAttempts(topic,step)===bundles[topic][step].tasks.length;
 const partOf = topic => {
   const steps=stepsOf(topic), saved=state.parts[topic];
   if(steps.includes(saved))return saved;
@@ -45,19 +51,20 @@ const partOf = topic => {
 };
 const nextStep = () => {
   const steps=stepsOf(state.topic), i=steps.indexOf(partOf(state.topic));
-  if(i<steps.length-1)return {topic:state.topic,part:steps[i+1],label:STEP_NAMES[steps[i+1]][0]};
+  if(i<steps.length-1)return {topic:state.topic,part:steps[i+1],label:stepName(state.topic,steps[i+1])};
   if(state.topic<bundles.length-1)return {topic:state.topic+1,part:stepsOf(state.topic+1)[0],label:`Temat ${state.topic+2}: ${bundles[state.topic+1].title}`};
   return null;
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
-  return Number.isInteger(i)&&i>=0&&i<3?i:0;
+  return Number.isInteger(i)&&i>=0&&i<(bundles[state.topic][side]?.tasks.length??3)?i:0;
 };
 const idOf = (side,index=selected(side))=>`${state.topic}-${side}-${index}`;
 const answerFor = side => state.answers[idOf(side)] ??= {values:{},note:"",checked:false,hint:false,method:{},strokes:[]};
 const taskFor = side => bundles[state.topic][side].tasks[selected(side)];
-const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching,null][state.topic]?.[side][selected(side)];
+const canCompare = () => Boolean(bundles[state.topic].cke&&bundles[state.topic].own);
+const coachingFor = side => state.exam?null:[meltingCoaching,workCoaching,null][state.topic]?.[side]?.[selected(side)];
 
 function parseNumber(raw) {
   const cleaned=String(raw).trim().replace(/\s/g,"").replaceAll(",",".").replaceAll("−","-").replaceAll("×","*").replaceAll("·","*");
@@ -119,12 +126,12 @@ function renderChrome(){
     const done=stepDone(state.topic,step);
     const info=step==="theory"?`${intros[state.topic].html.match(/<h4>/g).length} sekcji`:`${sideAttempts(state.topic,step)}/3 sprawdzone`;
     return `${i?'<span class="part-arrow" aria-hidden="true">→</span>':""}<button type="button" data-part="${step}" aria-pressed="${step===part}" data-done="${done}">
-      <span class="part-no">${done?"✓":i+1}</span><span><strong><span class="wide-label">${STEP_NAMES[step][0]}</span><span class="narrow-label">${STEP_NAMES[step][1]}</span></strong><small>${info}</small></span></button>`;
+      <span class="part-no">${done?"✓":i+1}</span><span><strong><span class="wide-label">${stepName(state.topic,step)}</span><span class="narrow-label">${stepName(state.topic,step,true)}</span></strong><small>${info}</small></span></button>`;
   }).join("");
-  $("compare").hidden=theory;
+  $("compare").hidden=theory||!canCompare()||!["cke","own"].includes(part);
   $("compare").setAttribute("aria-pressed",state.compare);
   $("panels").hidden=theory;
-  $("bridge").hidden=theory||state.exam||attemptsIn(state.topic)<topicSize(state.topic);
+  $("bridge").hidden=theory||state.exam||!b.transfer||!canCompare()||sideAttempts(state.topic,"cke")+sideAttempts(state.topic,"own")<b.cke.tasks.length+b.own.tasks.length;
   const next=nextStep();
   $("next-step").hidden=theory||!next;
   $("next-step").innerHTML=next?`<button type="button" class="check" data-go="${next.topic}:${next.part}">Dalej: ${esc(next.label)} <span aria-hidden="true">→</span></button>`:"";
@@ -148,7 +155,7 @@ function renderToc(){
   <ol class="toc-topics">${bundles.map((b,t)=>{
     const steps=stepsOf(t), done=steps.filter(step=>stepDone(t,step)).length;
     return `<li><details data-topic-toc="${t}" ${t===state.topic||tocOpen.has(String(t))?"open":""}><summary data-topic-sum="${t}" aria-current="${t===state.topic}"${t===state.topic?' class="toc-current"':""}><span class="toc-no">${t+1}</span><span class="toc-title">${esc(b.title)}</span><small>${done===steps.length?"ukończony":`${done}/${steps.length} kroków`}</small></summary>
-    <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${STEP_NAMES[step][0]}${stepDone(t,step)?' <span class="toc-done" aria-label="ukończone">✓</span>':""}</button>
+    <ol class="toc-steps">${steps.map(step=>`<li><button type="button" class="toc-step" data-toc-go="${t}:${step}" aria-current="${t===state.topic&&step===part?"location":"false"}">${stepName(t,step)}${stepDone(t,step)?' <span class="toc-done" aria-label="ukończone">✓</span>':""}</button>
       ${t===state.topic&&step===part?`<ol class="toc-items">${item(t,step)}</ol>`:""}</li>`).join("")}</ol></details></li>`;}).join("")}</ol>`;
   spyToc();
 }
@@ -156,7 +163,7 @@ function spyToc(){
   const part=partOf(state.topic);
   if(part!=="theory"){
     const task=bundles[state.topic][part].tasks[selected(part)];
-    $("toc-where").textContent=state.compare?`Temat ${state.topic+1} · zadania`:`${STEP_NAMES[part][1]} ${task.id} ${task.title}`;return;
+    $("toc-where").textContent=state.compare?`Temat ${state.topic+1} · zadania`:`${stepName(state.topic,part,true)} ${task.id} ${task.title}`;return;
   }
   const line=$("part-tabs").getBoundingClientRect().bottom+60;
   const heads=[...$("topic-intro").querySelectorAll("h4")];
@@ -196,7 +203,7 @@ function renderIntro(){
 
 function renderScienceLesson(){
   const lesson=$("science-lesson"), work=state.topic===1;
-  lesson.hidden=state.topic===2||state.exam||partOf(state.topic)==="theory"||(state.topic===0&&attemptsIn(0)===0);
+  lesson.hidden=state.topic>1||state.exam||partOf(state.topic)==="theory"||(state.topic===0&&attemptsIn(0)===0);
   if(lesson.hidden){lesson.replaceChildren();return;}
   const steps=work?workPhases:meltingPhases, index=work?state.workPhase:state.phase;
   const p=steps[index], image="own-2";
@@ -253,6 +260,7 @@ function feedbackMarkup(task,answer,coaching){
     if(coaching&&count!==matches.length)return '<div class="response learn-feedback"><strong>Spróbuj jeszcze raz</strong><p>Sprawdź swój krok poniżej albo odsłoń wskazówkę.</p></div>';
     return `<div class="response"><strong>${message}</strong><ul>${matches.map((ok,i)=>`<li><strong>${task.single?"Wybór":`Wiersz ${i+1}`}</strong> · ${ok?"Poprawnie":"Sprawdź: "+esc(task.correct[i])}. ${esc(task.explanations[i])}</li>`).join("")}</ul></div>`;
   }
+  if(!task.fields.length)return '<div class="response"><strong>Uzasadnienie zapisane.</strong><p>Porównaj je z rozwiązaniem i kryteriami poniżej.</p></div>';
   const carried=state.topic===1&&task.id==="2.3"?carriedWork(task,answer):[];
   const list=matches.map((ok,i)=>{
     const field=task.fields[i];
@@ -329,14 +337,14 @@ function reasonFeedback(reason,i){
 function renderPanel(side){
   const b=bundles[state.topic][side], task=taskFor(side), ans=answerFor(side);
   const coach=coachingFor(side);
-  const official=side==="cke";
+  const official=side!=="own";
   const solution=task.key||task.explanations.map((s,i)=>`${task.single?"":i+1+". "}${task.correct[i]} — ${s}`).join(" ");
-  return `<article class="panel ${side}" data-side="${side}">
+  return `<article class="panel ${official?"cke":"own"}" data-side="${side}">
     <div class="panel-inner">
       <header class="panel-header"><span class="badge">${official?"Materiał CKE":"Zadanie autorskie"}</span><span class="source-label">${b.source}</span></header>
       <h3>${b.name}</h3><p class="intro">${esc(b.intro)}</p>
-      ${diagram(b.img,b.alt)}
-      <div class="meta-links">${official?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:"<span>Formuła 2023 · PP 2024</span>"}</div>
+      ${b.img?diagram(b.img,b.alt):""}
+      <div class="meta-links">${official?(b.paper?`<a href="${b.paper}" target="_blank" rel="noopener">Oryginał CKE ↗</a>${state.exam?"":`<a href="${b.key}" target="_blank" rel="noopener">Klucz CKE ↗</a>`}`:`<span>Arkusz ${esc(b.sheet)}</span>`):"<span>Formuła 2023 · PP 2024</span>"}</div>
       <div class="task-nav" aria-label="Podzadania ${official?"CKE":"fizLOGOS"}">${b.tasks.map((t,i)=>`<button type="button" data-task="${i}" aria-current="${i===selected(side)?"step":"false"}">${t.id}
        ${state.answers[idOf(side,i)]?.checked?'<span class="done" aria-label="zapisane">✓</span>':""}</button>`).join("")}</div>
       <div class="task-head"><h4>${task.title}</h4><span class="points">0–${task.max} pkt</span></div>
@@ -344,7 +352,7 @@ function renderPanel(side){
       ${coach?`<aside class="plain-brief"><strong>Co masz zrobić?</strong><p>${esc(coach.plain)}</p></aside>
       <div class="why"><button type="button" class="quiet" data-action="theory" aria-expanded="${!!ans.theory}">Dlaczego to działa? <span aria-hidden="true">${ans.theory?"−":"+"}</span></button>
       ${ans.theory?`<p>${esc(coach.explain)}</p>`:""}</div>`:""}
-      ${task.extra?diagram(task.extra,"Cztery warianty wykresu oznaczone A, B, C i D.","task-extra"):""}
+      ${task.extra?diagram(task.extra,task.extraAlt||"Cztery warianty wykresu oznaczone A, B, C i D.","task-extra"):""}
       ${task.correct?choicesMarkup(task,ans,side):fieldsMarkup(task,ans)}
       ${task.drawing?'<div class="sketch"><canvas width="510" height="250" aria-label="Pole szkicu p od V; alternatywnie opisz szkic w polu rozumowania"></canvas><div class="sketch-bar"><span>Szkicuj myszą lub dotykiem.</span><button type="button" class="quiet" data-action="clear-sketch">Wyczyść szkic</button></div></div>':""}
       ${!task.correct||task.method?`<label class="notes">Tok rozumowania<textarea data-note placeholder="Zapisz użyte zależności i wnioski.">${esc(ans.note)}</textarea></label>`:""}
@@ -352,7 +360,7 @@ function renderPanel(side){
         <button type="button" class="check" data-action="check">${state.exam?"Zapisz odpowiedź":"Sprawdź odpowiedź"}</button>
         ${state.exam?"":coach?`<button type="button" class="quiet" data-action="hint" ${(ans.hintLevel??0)>=coach.hints.length?'disabled':""}>${(ans.hintLevel??0)>=coach.hints.length?"Wszystkie wskazówki odsłonięte":`Wskazówka ${(ans.hintLevel??0)+1} z ${coach.hints.length}`}</button>
         ${ans.probeOpen||ans.checked?"":'<button type="button" class="quiet" data-action="probe">Sprawdź swój tok</button>'}`:'<button type="button" class="quiet" data-action="hint">Wskazówka</button>'}
-        ${selected(side)<2?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
+        ${selected(side)<b.tasks.length-1?'<button type="button" class="quiet" data-action="next">Następne podzadanie →</button>':""}
       </div>
       <div data-message role="status">${feedbackMarkup(task,ans,coach)}${hintMarkup(task,ans,coach)}</div>
       ${coach?probesMarkup(coach,ans):""}
@@ -396,7 +404,7 @@ function sketch(canvas,answer){
 
 function renderPanels(){
   const part=partOf(state.topic);
-  const sides=part==="theory"?[]:state.compare?["cke","own"]:[part];
+  const sides=part==="theory"?[]:state.compare&&canCompare()&&["cke","own"].includes(part)?["cke","own"]:[part];
   $("panels").classList.toggle("single",sides.length===1);
   $("panels").innerHTML=sides.map(renderPanel).join("");
   $("panels").querySelectorAll(".sketch canvas").forEach(canvas=>sketch(canvas,answerFor(canvas.closest("[data-side]").dataset.side)));
@@ -511,6 +519,9 @@ $("panels").addEventListener("click",event=>{
   }
   if(btn.dataset.action==="clear-sketch"){answer.strokes=[];update({focusSelector:`${prefix}[data-action="clear-sketch"]`});return;}
   if(btn.dataset.action==="check"){
+    if(!task.correct&&!task.fields.length&&!String(answer.note??"").trim()){
+      btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Zapisz uzasadnienie w polu „Tok rozumowania”.</div>';return;
+    }
     const size=task.correct?.length??task.fields.length;
     if(Array.from({length:size},(_,i)=>String(answer.values[i]??"").trim()).some(v=>!v)){
       btn.closest(".panel").querySelector("[data-message]").innerHTML='<div class="response error">Uzupełnij wszystkie pola odpowiedzi.</div>';return;
