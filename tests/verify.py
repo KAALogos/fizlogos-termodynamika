@@ -279,6 +279,37 @@ with sync_playwright() as pw:
         go(mobile, topic, "theory")
         mobile.locator(".intro-why summary").first.click()
         assert mobile.evaluate("document.documentElement.scrollWidth") == 390, topic
+    nav = browser.new_page(viewport={"width": 1440, "height": 900})
+    nav.goto(target)
+    assert nav.locator("#toc").is_hidden()
+    nav.locator("#toc-toggle").click()
+    toc = nav.locator("#toc")
+    assert toc.locator("details").count() == 3 and toc.locator("details[open]").count() == 1
+    assert toc.locator('[data-toc-go="0:theory"][data-section]').count() == 6
+    toc.locator('[data-toc-go="0:theory"][data-section="2"]').click()
+    head = nav.locator("#topic-intro h4").nth(2)
+    assert "1.3" in head.inner_text()
+    top = head.bounding_box()["y"]
+    assert 0 < top - nav.locator("#part-tabs").bounding_box()["height"] < 60, top
+    nav.mouse.wheel(0, 10)
+    nav.wait_for_timeout(100)
+    assert toc.locator('[data-toc-go="0:theory"][data-section="2"]').get_attribute("aria-current") == "true"
+    toc.locator('summary:has-text("Praca i pierwsza zasada")').click()
+    toc.locator('[data-toc-go="1:cke"][data-subtask="1"]').click()
+    assert nav.locator('[data-topic="1"]').get_attribute("aria-current") == "true"
+    assert nav.locator(".panel.cke [aria-current=step]").inner_text().startswith("6.2")
+    assert toc.is_visible()
+    toc.locator("[data-toc-close]").click()
+    assert toc.is_hidden()
+    nav.close()
+    small = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    small.goto(target)
+    small.locator("#toc-toggle").click()
+    assert small.evaluate("document.documentElement.scrollWidth") == 390
+    small.locator('#toc [data-toc-go="0:own"][data-subtask="2"]').click()
+    assert small.locator("#toc").is_hidden()
+    assert small.locator(".panel.own [aria-current=step]").inner_text().startswith("1.3")
+    small.close()
     old = browser.new_page()
     old.goto(target)
     old.evaluate("""localStorage.setItem('fizlogos.termolab.v1', JSON.stringify({topic:1, view:'both',
@@ -290,4 +321,4 @@ with sync_playwright() as pw:
     saved = old.evaluate("JSON.parse(localStorage.getItem('fizlogos.termolab.v1'))")
     assert saved["order"] == 2 and "2-own-1" in saved["answers"] and saved["attempted"]["0-cke-0"]
     browser.close()
-print("OK: 18 podzadań, kroki teoria/CKE/fizLOGOS, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
+print("OK: 18 podzadań, kroki teoria/CKE/fizLOGOS, spis treści, przeniesienie starych zapisów, wstępy do 3 tematów, 2 lekcje, stopnie pomocy, błędna odpowiedź i błąd przeniesiony, przejście do CKE, zapis odpowiedzi, tryby i telefon")
