@@ -1,0 +1,518 @@
+"""Rysuje schematy SVG działu Elektrostatyka: wstępy (src/figures/e-*.svg) i wiązki fizLOGOS (src/assets/e0N.svg)."""
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import intro_figures  # noqa: E402
+from intro_figures import ACC, FILL, GREEN, GRID, INK, METAL, Axes, line, rect, svg, text  # noqa: E402
+from mech_figures import RED, arrow, dot, poly, polygon, panel_title  # noqa: E402
+from bryla_figures import circle  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+MUTED = "#6E685E"
+PALE = "#A8B9C6"
+POS_FILL, NEG_FILL = "#F4DCD5", "#D7E4EE"
+
+
+def fmt(t):
+    return f"{t:g}".replace(".", ",").replace("-", "−")
+
+
+intro_figures.fmt = fmt
+
+
+class S:
+    """Skala: współrzędne w cm (lub innych jednostkach) → piksele."""
+
+    def __init__(self, ox, oy, s):
+        self.ox, self.oy, self.s = ox, oy, s
+
+    def __call__(self, x, y):
+        return self.ox + x * self.s, self.oy - y * self.s
+
+
+def charge(x, y, sign, r=13, size=17):
+    c, f = (RED, POS_FILL) if sign == "+" else (ACC, NEG_FILL)
+    return circle(x, y, r, f, c, 1.8) + text(x, y + size * 0.42, "+" if sign == "+" else "−", size=size, c=c, weight="bold")
+
+
+def sign(x, y, s, size=15):
+    return text(x, y + size * 0.4, "+" if s == "+" else "−", size=size, c=RED if s == "+" else ACC, weight="bold")
+
+
+def vdim(x, y0, y1, label, side=1, size=14, c=INK):
+    """Pionowa linia wymiarowa z podpisem po stronie side (+1 prawa, −1 lewa)."""
+    return (line(x, y0, x, y1, c, 1.1, arrow=True) + line(x, y1, x, y0, c, 1.1, arrow=True)
+            + line(x - 5, y0, x + 5, y0, c, 1) + line(x - 5, y1, x + 5, y1, c, 1)
+            + text(x + 8 * side, (y0 + y1) / 2 + 5, label, "start" if side > 0 else "end", size, c))
+
+
+def hdim(x0, x1, y, label, size=14, c=INK, dy=-7):
+    return (line(x0, y, x1, y, c, 1.1, arrow=True) + line(x1, y, x0, y, c, 1.1, arrow=True)
+            + line(x0, y - 5, x0, y + 5, c, 1) + line(x1, y - 5, x1, y + 5, c, 1)
+            + text((x0 + x1) / 2, y + dy, label, size=size, c=c))
+
+
+def grid(P, x0, x1, y0, y1, step=1.0, c=GRID):
+    out = []
+    n = round((x1 - x0) / step)
+    for i in range(n + 1):
+        x = x0 + i * step
+        out.append(line(*P(x, y0), *P(x, y1), c, 1))
+    n = round((y1 - y0) / step)
+    for i in range(n + 1):
+        y = y0 + i * step
+        out.append(line(*P(x0, y), *P(x1, y), c, 1))
+    return "".join(out)
+
+
+def stand(x, ytop, ybot, w=10):
+    """Izolująca nóżka: prostokąt z podstawą."""
+    return rect(x - w / 2, ytop, w, ybot - ytop, "#E9DFC9", MUTED, 1.2) + line(x - 26, ybot, x + 26, ybot, INK, 2.2)
+
+
+# ---------- Temat 1 ----------
+
+def f_zachowanie():
+    b = []
+    for k, (title, na, nb) in enumerate([("I · przed przeniesieniem", 4, 4), ("II · po przeniesieniu elektronu", 3, 5)]):
+        ox = 30 + k * 450
+        b += [panel_title(ox, 34, title)]
+        for j, (name, nneg, q) in enumerate([("A", na, "Q_A"), ("B", nb, "Q_B")]):
+            x = ox + 20 + j * 200
+            b += [rect(x, 90, 150, 100, FILL, INK, 1.6, 6), text(x + 75, 82, name, size=16, weight="bold")]
+            for i in range(4):
+                b += [sign(x + 22 + i * 35, 118, "+", 17)]
+            for i in range(nneg):
+                b += [sign(x + 22 + i * (106 / max(nneg - 1, 1)) if nneg > 4 else x + 22 + i * 35, 162, "−", 17)]
+        if k == 0:
+            b += [text(ox + 195, 230, "Q_A = 0,  Q_B = 0", size=16)]
+        else:
+            b += [arrow(ox + 140, 64, ox + 250, 64, ACC, 2.2), text(ox + 195, 56, "elektron", size=14, c=ACC),
+                  text(ox + 195, 230, "Q_A = +e,  Q_B = −e", size=16)]
+    return svg(900, 250, "".join(b))
+
+
+def f_coulomb():
+    b = []
+    s = 60
+    for k, (title, sb, inward) in enumerate([("I · ładunki jednoimienne: odpychanie", "+", False),
+                                             ("II · ładunki różnoimienne: przyciąganie", "−", True)]):
+        y = 90 + k * 150
+        xa, xb = 190, 190 + 6 * s
+        b += [panel_title(20, y - 52, title), line(70, y, 760, y, GRID, 1.2), charge(xa, y, "+"), charge(xb, y, sb),
+              text(xa, y + 36, "A", size=15, weight="bold"), text(xb, y + 36, "B", size=15, weight="bold"),
+              hdim(xa, xb, y + 52, "r = 6 cm", 13, MUTED, dy=16)]
+        L = 1.5 * s
+        if inward:
+            b += [arrow(xa + 16, y - 24, xa + 16 + L, y - 24, RED, 2.6), text(xa + 16 + L + 6, y - 20, "F_A", "start", 15, RED, True),
+                  arrow(xb - 16, y - 24, xb - 16 - L, y - 24, RED, 2.6), text(xb - 16 - L - 6, y - 20, "F_B", "end", 15, RED, True)]
+        else:
+            b += [arrow(xa - 16, y - 24, xa - 16 - L, y - 24, RED, 2.6), text(xa - 16 - L - 6, y - 20, "F_A", "end", 15, RED, True),
+                  arrow(xb + 16, y - 24, xb + 16 + L, y - 24, RED, 2.6), text(xb + 16 + L + 6, y - 20, "F_B", "start", 15, RED, True)]
+    return svg(780, 320, "".join(b))
+
+
+def f_skladowe():
+    P = S(260, 340, 60)
+    b = [grid(P, -3, 5, -1, 5),
+         line(*P(-3, 0), P(5, 0)[0] + 14, P(5, 0)[1], INK, 1.4, arrow=True), line(*P(0, -1), P(0, 5)[0], P(0, 5)[1] - 14, INK, 1.4, arrow=True),
+         text(P(5, 0)[0] + 20, P(5, 0)[1] + 5, "x [mN]", "start", 13), text(P(0, 5)[0] + 8, P(0, 5)[1] - 22, "y [mN]", "start", 13)]
+    for t in range(-3, 6):
+        if t:
+            b += [text(P(t, 0)[0], P(t, 0)[1] + 18, fmt(t), size=11, c=MUTED)]
+    for t in range(-1, 6):
+        if t:
+            b += [text(P(0, t)[0] - 7, P(0, t)[1] + 4, fmt(t), "end", 11, MUTED)]
+    b += [text(P(0, 0)[0] - 7, P(0, 0)[1] + 18, "O", "end", 14, weight="bold")]
+    b += [line(*P(2, 4), *P(2, 0), MUTED, 1.2, dash="4 4"), line(*P(2, 4), *P(0, 4), MUTED, 1.2, dash="4 4")]
+    b += [arrow(*P(0, 0), *P(4, 3), ACC, 2.6), arrow(*P(0, 0), *P(-2, 1), ACC, 2.6),
+          arrow(*P(4, 3), *P(2, 4), ACC, 2.2, "7 5"), arrow(*P(0, 0), *P(2, 4), GREEN, 3)]
+    b += [text(P(4, 3)[0] + 10, P(4, 3)[1] + 8, "F_1 = (4, 3) mN", "start", 15, ACC, True),
+          text(P(-2, 1)[0] - 8, P(-2, 1)[1] - 8, "F_2 = (−2, 1) mN", "end", 15, ACC, True),
+          text(P(3.1, 3.75)[0] + 6, P(3.1, 3.75)[1] - 10, "F_2", "start", 14, ACC, True),
+          text(P(2, 4)[0] + 4, P(2, 4)[1] - 16, "F_w = (2, 4) mN", "middle", 15, GREEN, True)]
+    return svg(700, 420, "".join(b))
+
+
+def f_linie_pola():
+    b = []
+    s = 45
+    for k, (sg, title) in enumerate([("+", "I · ładunek dodatni"), ("−", "II · ładunek ujemny")]):
+        cx, cy = 150 + k * 300, 190
+        b += [panel_title(20 + k * 300, 34, title),
+              circle(cx, cy, s, "none", MUTED, 1, "3 4"), circle(cx, cy, 2 * s, "none", MUTED, 1, "3 4")]
+        for i in range(8):
+            a = math.radians(45 * i)
+            x0, y0 = cx + 0.4 * s * math.cos(a), cy - 0.4 * s * math.sin(a)
+            x1, y1 = cx + 2.6 * s * math.cos(a), cy - 2.6 * s * math.sin(a)
+            b += [line(x0, y0, x1, y1, INK, 1.5)]
+            xm, ym = cx + 1.55 * s * math.cos(a), cy - 1.55 * s * math.sin(a)
+            d = 1 if sg == "+" else -1
+            b += [arrow(xm - d * 6 * math.cos(a), ym + d * 6 * math.sin(a), xm + d * 6 * math.cos(a), ym - d * 6 * math.sin(a), INK, 1.5)]
+        b += [charge(cx, cy, sg, 15)]
+        a = math.radians(45)
+        x0, y0 = cx + 2.1 * s * math.cos(a), cy - 2.1 * s * math.sin(a)
+        d = 1 if sg == "+" else -1
+        b += [arrow(x0, y0, x0 + d * 36 * math.cos(a), y0 - d * 36 * math.sin(a), GREEN, 3),
+              text(x0 + 20, y0 + 22 if sg == "+" else y0 + 10, "E", "start", 16, GREEN, True)]
+    # III: pole jednorodne
+    P = S(650, 305, s)
+    b += [panel_title(620, 34, "III · pole jednorodne")]
+    b += [rect(P(0, 5)[0] - 8, P(0, 5)[1], 8, 5 * s, POS_FILL, RED, 1.6), rect(P(5, 5)[0], P(5, 5)[1], 8, 5 * s, NEG_FILL, ACC, 1.6)]
+    for i in range(5):
+        y = 0.5 + i
+        b += [sign(P(0, y)[0] - 20, P(0, y)[1], "+", 15), sign(P(5, y)[0] + 20, P(5, y)[1], "−", 15),
+              line(*P(0, y), *P(5, y), INK, 1.5), arrow(P(2.3, y)[0], P(2.3, y)[1], P(2.7, y)[0], P(2.7, y)[1], INK, 1.5)]
+    b += [arrow(P(3.3, 3.5)[0], P(3.3, 3.5)[1], P(4.3, 3.5)[0], P(4.3, 3.5)[1], GREEN, 3), text(P(3.8, 3.5)[0], P(3.8, 3.5)[1] - 10, "E", size=16, c=GREEN, italic=True)]
+    return svg(930, 340, "".join(b))
+
+
+def f_sfera():
+    P = S(200, 190, 55)
+    b = [line(*P(-3.6, 0), P(6.4, 0)[0], P(6.4, 0)[1], MUTED, 1.2, arrow=True), text(P(6.4, 0)[0] - 4, P(6.4, 0)[1] - 8, "x", "end", 14, MUTED, True)]
+    b += [circle(*P(0, 0), 2 * 55, "#F7EFE6", INK, 2)]
+    for i in range(12):
+        a = math.radians(30 * i + 15)
+        b += [sign(P(0, 0)[0] + 1.75 * 55 * math.cos(a), P(0, 0)[1] - 1.75 * 55 * math.sin(a), "+", 15)]
+    for a in (90, 180, 270):
+        r = math.radians(a)
+        b += [arrow(P(0, 0)[0] + 2.25 * 55 * math.cos(r), P(0, 0)[1] - 2.25 * 55 * math.sin(r),
+                    P(0, 0)[0] + 3.2 * 55 * math.cos(r), P(0, 0)[1] - 3.2 * 55 * math.sin(r), INK, 1.8)]
+    b += [arrow(*P(2.25, 0.0), *P(3.2, 0.0), INK, 1.8)]
+    b += [dot(*P(0, 0), 4), text(P(0, 0)[0] - 6, P(0, 0)[1] + 20, "O", "end", 15, weight="bold"),
+          line(*P(0, 0), *P(-2 * math.cos(math.radians(30)), 2 * math.sin(math.radians(30))), INK, 1.4),
+          text(*P(-0.8, 0.68), "R", "middle", 16, italic=True),
+          dot(*P(5, 0), 4.5), text(P(5, 0)[0] + 2, P(5, 0)[1] + 22, "P", size=15, weight="bold"),
+          arrow(*P(5, 0), *P(6.1, 0), GREEN, 3), text(P(5.6, 0)[0], P(5.6, 0)[1] - 12, "E", size=16, c=GREEN, italic=True),
+          hdim(P(0, 0)[0], P(5, 0)[0], P(0, -3.55)[1], "r", 16, INK, dy=20)]
+    return svg(600, 410, "".join(b))
+
+
+def sphere_q(cx, cy, r, signs, around=False, side=None):
+    out = [circle(cx, cy, r, "url(#sphere-grad)", INK, 1.8)]
+    if around:
+        for i in range(len(signs)):
+            a = math.radians(360 * i / len(signs) + 90)
+            out.append(sign(cx + 0.72 * r * math.cos(a), cy - 0.72 * r * math.sin(a), signs[i], 14))
+    elif side is not None:
+        for i, a in enumerate((-50, -25, 0, 25, 50)):
+            aa = math.radians(a + (180 if side < 0 else 0))
+            out.append(sign(cx + 0.72 * r * math.cos(aa), cy - 0.72 * r * math.sin(aa), signs[i % len(signs)], 14))
+    return "".join(out)
+
+
+def f_indukcja():
+    s, r = 42, 42
+    b = []
+    rows = [("I · kule stykają się, obok pręt ujemny", 2.0, True), ("II · kule rozsunięte przy obecnym pręcie", 4.0, True),
+            ("III · pręt usunięty", 4.0, False)]
+    for k, (title, dx, rod) in enumerate(rows):
+        oy = 110 + k * 190
+        P = S(250, oy, s)
+        b += [panel_title(20, oy - 74, title)]
+        if rod:
+            b += [rect(P(-3, 0)[0] - 8, oy - 48, 16, 96, NEG_FILL, ACC, 1.6, 4)]
+            for j in range(5):
+                b += [sign(P(-3, 0)[0], oy - 36 + j * 18, "−", 14)]
+            b += [text(P(-3, 0)[0], oy + 68, "pręt", size=13, c=MUTED)]
+        ax, bx = P(0, 0)[0], P(dx, 0)[0]
+        b += [stand(ax, oy + r, oy + r + 30), stand(bx, oy + r, oy + r + 30)]
+        if k < 2:
+            b += [sphere_q(ax, oy, r, "+", side=-1), sphere_q(bx, oy, r, "−", side=1)]
+        else:
+            b += [sphere_q(ax, oy, r, "++++++", around=True), sphere_q(bx, oy, r, "−−−−−−", around=True),
+                  text(ax, oy - r - 12, "Q_A = +18 nC", size=14), text(bx, oy - r - 12, "Q_B = −18 nC", size=14)]
+        b += [text(ax - 32, oy + r + 26, "A", "end", 15, weight="bold"), text(bx + 32, oy + r + 26, "B", "start", 15, weight="bold")]
+        if k == 0:
+            b += [arrow(ax + 10, oy - 4, bx - 10, oy - 4, ACC, 2.4), text((ax + bx) / 2, oy + r + 22, "elektrony", size=12, c=ACC)]
+    return svg(640, 600, "".join(b))
+
+
+def shell(P, hole=True):
+    (x0, y0), (x1, y1) = P(0, 4), P(6, 0)
+    (i0, j0), (i1, j1) = P(0.4, 3.6), P(5.6, 0.4)
+    return rect(x0, y0, x1 - x0, y1 - y0, METAL, INK, 1.6) + rect(i0, j0, i1 - i0, j1 - j0, "#FCFBF8", INK, 1.2)
+
+
+def f_klatka():
+    s = 42
+    P = S(150, 270, s)
+    b = [panel_title(20, 34, "I · powłoka w polu płytki dodatniej")]
+    b += [rect(P(-2, 5)[0] - 8, P(-2, 5)[1], 8, 6 * s, POS_FILL, RED, 1.6)]
+    for j in range(6):
+        b += [sign(P(-2, 0)[0] - 20, P(-2, 4.6 - j * 0.9)[1], "+", 14)]
+    b += [shell(P)]
+    for y in (0.5, 1.25, 2, 2.75, 3.5):
+        b += [line(*P(-2, y), *P(0, y), INK, 1.5), arrow(P(-1.2, y)[0], P(-1.2, y)[1], P(-0.8, y)[0], P(-0.8, y)[1], INK, 1.5),
+              sign(P(0.2, y)[0], P(0.2, y)[1], "−", 13), sign(P(5.8, y)[0], P(5.8, y)[1], "+", 13),
+              arrow(*P(6, y), *P(7.4, y), INK, 1.5)]
+    for yy, top in ((4.7, True), (-0.7, False)):
+        xs, ys = P(-2, yy)
+        xe, ye = P(1.5, 4 if top else 0)
+        cx, cy = xe, ys
+        b += [f'<path d="M{xs:.1f} {ys:.1f} Q{cx:.1f} {cy:.1f} {xe:.1f} {ye:.1f}" fill="none" stroke="{INK}" stroke-width="1.5" marker-end="url(#ar)"/>']
+    b += [text(P(3, 2)[0], P(3, 2)[1] + 6, "E = 0", size=17, c=GREEN, weight="bold"),
+          text(P(3, 4)[0], P(3, 4)[1] - 10, "metal: E = 0", size=13, c=MUTED)]
+    Q = S(600, 270, s)
+    b += [panel_title(560, 34, "II · powłoka bez źródła zewnętrznego"), shell(Q)]
+    for i, (x, y) in enumerate([(1.4, 2.8), (3.2, 1.2), (4.6, 2.6)]):
+        b += [dot(*Q(x, y), 4.5), text(Q(x, y)[0] + 8, Q(x, y)[1] - 6, f"P_{i + 1}", "start", 14)]
+    b += [text(Q(3, -0.7)[0], Q(3, -0.7)[1] + 6, "E = 0 we wnęce", size=16, c=GREEN, weight="bold")]
+    return svg(900, 320, "".join(b))
+
+
+def f_ostrze():
+    s = 45
+    P = S(170, 175, s)
+    R, d = 2.0, 6.0
+    al = math.acos(R / d)
+    t1 = (R * math.cos(al), R * math.sin(al))
+    t2 = (R * math.cos(al), -R * math.sin(al))
+    (ax, ay), (bx, by), (tx, ty) = P(*t1), P(*t2), P(d, 0)
+    path = (f'<path d="M{tx:.1f} {ty:.1f} L{ax:.1f} {ay:.1f} A{R * s:.1f} {R * s:.1f} 0 1 0 {bx:.1f} {by:.1f} Z" '
+            f'fill="{METAL}" stroke="{INK}" stroke-width="2"/>')
+    b = [path]
+    for ang in (100, 140, 180, 220, 260):
+        a = math.radians(ang)
+        x0, y0 = P(R * math.cos(a), R * math.sin(a))
+        x1, y1 = P(2.9 * math.cos(a), 2.9 * math.sin(a))
+        b += [arrow(x0, y0, x1, y1, INK, 1.4)]
+    for ang in (90, 120, 150, 180, 210, 240, 270):
+        a = math.radians(ang)
+        b += [sign(*P(1.68 * math.cos(a), 1.68 * math.sin(a)), "+", 14)]
+    nx, ny = math.sin(al), math.cos(al)  # normalna do górnej krawędzi
+    for f in (0.35, 0.62, 0.82):
+        x = t1[0] + (d - t1[0]) * f
+        y = t1[1] * (1 - f)
+        for sgn in (1, -1):
+            yy = y * sgn
+            b += [sign(*P(x - 0.32 * nx, yy - 0.32 * ny * sgn), "+", 13)]
+            b += [arrow(*P(x, yy), *P(x + 1.1 * nx, yy + 1.1 * ny * sgn), INK, 1.4)]
+    for ang in (-30, -10, 10, 30):
+        a = math.radians(ang)
+        b += [arrow(*P(d, 0), *P(d + 1.6 * math.cos(a), 1.6 * math.sin(a)), INK, 1.4)]
+    b += [sign(*P(d - 0.55, 0), "+", 13)]
+    b += [text(P(0, -2.8)[0], P(0, -2.8)[1] + 10, "część zaokrąglona", size=14, c=MUTED),
+          text(P(d, -1.2)[0], P(d, -1.2)[1] + 10, "ostrze", size=14, c=MUTED)]
+    return svg(660, 350, "".join(b))
+
+
+def f_dielektryk():
+    s = 55
+    b = []
+    for k, title in enumerate(["I · bez pola zewnętrznego", "II · w polu zewnętrznym"]):
+        P = S(60 + k * 450, 280, s)
+        b += [panel_title(20 + k * 450, 34, title)]
+        if k:
+            for y in (-0.6, 0.5, 1.5, 2.5, 3.6):
+                b += [arrow(P(-0.6, y)[0], P(-0.6, y)[1], P(6.6, y)[0], P(6.6, y)[1], PALE, 1.6)]
+            b += [text(P(6.6, 3.6)[0] - 4, P(6.6, 3.6)[1] - 10, "E_zew", "end", 15, ACC, True)]
+        x0, y0 = P(0, 3)
+        b += [rect(x0, y0, 6 * s, 3 * s, "#F3EEE3" if not k else "#F3EEE3CC", INK, 1.6, 4)]
+        for i in range(3):
+            for j in range(2):
+                cx, cy = P(1 + 2 * i, 0.7 + 1.6 * j)
+                b += [f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="34" ry="20" fill="#FCFBF8" stroke="{MUTED}" stroke-width="1.2"/>']
+                if k == 0:
+                    b += [dot(cx, cy, 3, INK), sign(cx - 10, cy - 1, "+", 13), sign(cx + 10, cy - 1, "−", 13)]
+                else:
+                    b += [sign(cx - 0.2 * s, cy, "−", 15), sign(cx + 0.2 * s, cy, "+", 15)]
+        if k:
+            for j in range(4):
+                y = 0.4 + j * 0.75
+                b += [sign(P(0.18, y)[0], P(0.18, y)[1], "−", 14), sign(P(5.82, y)[0], P(5.82, y)[1], "+", 14)]
+            b += [arrow(*P(4, 1.5), *P(2, 1.5), RED, 2.8), text(P(3, 1.5)[0], P(3, 1.5)[1] - 14, "E_pol", size=15, c=RED, italic=True)]
+    return svg(900, 330, "".join(b))
+
+
+# ---------- Temat 3 ----------
+
+def f_odchylenie():
+    P = S(90, 220, 60)
+    b = []
+    for x in [0.5 + i for i in range(6)]:
+        b += [line(*P(x, 3), *P(x, -3), PALE, 1.4), arrow(P(x, 0.9)[0], P(x, 0.9)[1], P(x, 0.4)[0], P(x, 0.4)[1], PALE, 1.4),
+              arrow(P(x, -2.1)[0], P(x, -2.1)[1], P(x, -2.6)[0], P(x, -2.6)[1], PALE, 1.4)]
+    b += [text(P(0.9, 3.3)[0], P(0.9, 3.3)[1], "linie pola E", "start", 13, "#5D7A8E")]
+    b += [line(*P(-0.6, 0), P(6.6, 0)[0], P(6.6, 0)[1], INK, 1.3, arrow=True), line(*P(0, -3.2), P(0, 3.3)[0], P(0, 3.3)[1], INK, 1.3, arrow=True),
+          text(P(6.6, 0)[0] + 4, P(6.6, 0)[1] + 5, "x", "start", 15, italic=True), text(P(0, 3.3)[0] + 8, P(0, 3.3)[1], "y", "start", 15, italic=True),
+          text(P(0, 0)[0] - 8, P(0, 0)[1] + 20, "O", "end", 15, weight="bold")]
+    pts_p = [P(x / 20, -(x / 20) ** 2 / 12) for x in range(121)]
+    pts_n = [P(x / 20, (x / 20) ** 2 / 12) for x in range(121)]
+    b += [poly(pts_p, RED, 2.6), poly(pts_n, ACC, 2.6)]
+    b += [arrow(*P(0, 0), *P(1, 0), GREEN, 3), text(P(0.45, 0.45)[0], P(0.45, 0.45)[1], "v_A", size=15, c=GREEN, italic=True)]
+    for sg, c in ((-1, RED), (1, ACC)):
+        x, y = 3, sg * 9 / 12
+        b += [dot(*P(x, y), 5, c), arrow(*P(x, y), *P(x, y + sg * 0.85), c, 2.4),
+              arrow(*P(x, y), *P(x + 1.1, y + sg * 0.55), GREEN, 2.4),
+              text(P(x, y + sg * 0.85)[0] - 8, P(x, y + sg * 0.85)[1] + (14 if sg < 0 else -2), "a", "end", 15, c, True),
+              text(P(x + 1.1, y + sg * 0.55)[0] + 6, P(x + 1.1, y + sg * 0.55)[1] + 5, "v", "start", 15, GREEN, True)]
+    b += [text(P(6, -3)[0] + 6, P(6, -3)[1] + 6, "+q", "start", 17, RED, weight="bold"),
+          text(P(6, 3)[0] + 6, P(6, 3)[1] + 6, "−q", "start", 17, ACC, weight="bold")]
+    return svg(560, 430, "".join(b))
+
+
+def f_ekwipotencjalne():
+    P = S(90, 262, 64)
+    b = [grid(P, 0, 6, -2, 3, 1)]
+    for x, v in zip((0, 2, 4, 6), (30, 20, 10, 0)):
+        b += [line(*P(x, -2), *P(x, 3), GREEN, 1.8, dash="7 5"), text(P(x, 3)[0], P(x, 3)[1] - 24, f"V = {v} V", size=14, c=GREEN)]
+    for y in (-1, 0, 1, 2):
+        b += [arrow(P(-0.4, y)[0], P(-0.4, y)[1], P(6.4, y)[0], P(6.4, y)[1], ACC, 1.6)]
+    b += [text(P(6.45, 2.5)[0], P(6.45, 2.5)[1], "E = 500 N/C", "end", 14, ACC)]
+    A, B, C = P(0, 0), P(4, 2), P(4, -1)
+    b += [line(*A, *B, INK, 1.6, dash="5 4"), line(*A, *P(4, 0), RED, 2.4)]
+    b += [text(P(1, 0)[0], P(1, 0)[1] + 22, "4 cm", size=14, c=RED)]
+    for (x, y), name, dx in ((A, "A", -10), (B, "B", 10), (C, "C", 10)):
+        b += [dot(x, y, 5), text(x + dx, y - 9, name, "end" if dx < 0 else "start", 16, weight="bold")]
+    for t in range(0, 7):
+        b += [text(P(t, -2)[0], P(t, -2)[1] + 18, fmt(t), size=11, c=MUTED)]
+    for t in range(-2, 4):
+        b += [text(P(-0.5, t)[0] - 6, P(-0.5, t)[1] + 4, fmt(t), "end", 11, MUTED)]
+    b += [text(P(6.5, -2)[0], P(6.5, -2)[1] + 36, "x [cm]", "end", 13), text(P(-0.5, 3)[0] - 6, P(-0.5, 3)[1] - 8, "y [cm]", "end", 13)]
+    return svg(560, 440, "".join(b))
+
+
+def f_praca_wykres():
+    a = Axes(80, 320, 480, 260, (0, 6), (0, 5.4))
+    b = [polygon([a.p(0, 0), a.p(0, 1), a.p(2, 1), a.p(2, 0)], "#D7E4EE"),
+         polygon([a.p(2, 0), a.p(2, 1), a.p(4, 5), a.p(4, 0)], "#DCE8DF"),
+         a.draw(range(7), range(6), "s [cm]", "F [mN]"),
+         poly([a.p(0, 1), a.p(2, 1), a.p(4, 5), a.p(6, 3)], RED, 2.8),
+         line(*a.p(2, 0), *a.p(2, 1), INK, 1, dash="4 3"), line(*a.p(4, 0), *a.p(4, 5), INK, 1, dash="4 3"),
+         text(*a.p(1, 0.42), "1", size=17, c=ACC, weight="bold"), text(*a.p(3.25, 1.2), "2", size=17, c=GREEN, weight="bold")]
+    b += [arrow(*a.p(4.4, 1.6), *a.p(5.8, 1.6), INK, 1.6), text(*a.p(5.1, 1.9), "siła zgodna z ruchem", size=13)]
+    return svg(620, 370, "".join(b))
+
+
+def f_kondensator():
+    s = 40
+    P = S(230, 330, s)
+    b = [rect(P(0, 7)[0] - 12, P(0, 7)[1], 12, 7 * s, POS_FILL, RED, 1.6), rect(P(3, 7)[0], P(3, 7)[1], 12, 7 * s, NEG_FILL, ACC, 1.6)]
+    for i in range(7):
+        y = 0.5 + i
+        b += [sign(P(0, y)[0] + 10, P(0, y)[1], "+", 14), sign(P(3, y)[0] - 10, P(3, y)[1], "−", 14)]
+    for y in (1.2, 2.35, 3.5, 4.65, 5.8):
+        b += [line(*P(0.35, y), *P(2.65, y), INK, 1.5), arrow(P(1.0, y)[0], P(1.0, y)[1], P(1.3, y)[0], P(1.3, y)[1], INK, 1.5)]
+    for y0, bend in ((7, 1), (0, -1)):
+        (x0, yy0), (x1, yy1) = P(0, y0), P(3, y0)
+        cy = yy0 - bend * 46
+        b += [f'<path d="M{x0:.1f} {yy0:.1f} Q{(x0 + x1) / 2:.1f} {cy:.1f} {x1:.1f} {yy1:.1f}" fill="none" stroke="{INK}" stroke-width="1.3" marker-end="url(#ar)"/>']
+    b += [arrow(*P(1.0, 4.08), *P(2.0, 4.08), GREEN, 3), text(P(1.0, 4.08)[0] - 6, P(1.0, 4.08)[1] + 6, "E", "end", 16, GREEN, True)]
+    b += [hdim(P(0, 0)[0], P(3, 0)[0], P(0, -0.9)[1], "d = 3 cm", 14, INK, dy=20),
+          text(P(1.5, 0)[0], P(1.5, -0.9)[1] + 46, "U = 120 V", size=15)]
+    return svg(580, 440, "".join(b))
+
+
+# ---------- Wiązki ----------
+
+def e01():
+    s = 400  # px na metr
+    b = []
+    for k in range(2):
+        P = S(200 + k * 520, 220, s)
+        b += [panel_title(20 + k * 520, 30, "I · ładunki A i B" if k == 0 else "II · dodany ładunek C")]
+        b += [grid(P, -0.4, 0.7, -0.3, 0.4, 0.1),
+              line(*P(-0.4, 0), P(0.7, 0)[0] + 12, P(0.7, 0)[1], INK, 1.3, arrow=True),
+              line(*P(0, -0.3), P(0, 0.4)[0], P(0, 0.4)[1] - 12, INK, 1.3, arrow=True),
+              text(P(0.7, 0)[0] + 10, P(0.7, 0)[1] + 20, "x [m]", "end", 13), text(P(0, 0.4)[0] + 8, P(0, 0.4)[1] - 4, "y [m]", "start", 13)]
+        for t in (-0.4, -0.2, 0.2, 0.4, 0.6):
+            b += [text(P(t, -0.3)[0], P(t, -0.3)[1] + 16, fmt(t), size=11, c=MUTED)]
+        for t in (-0.2, 0.2, 0.4):
+            b += [text(P(-0.4, t)[0] - 5, P(-0.4, t)[1] + 4, fmt(t), "end", 11, MUTED)]
+        b += [charge(*P(-0.3, 0), "+", 14), text(P(-0.3, 0)[0], P(-0.3, 0)[1] - 22, "A: +30 nC", size=13, c=RED, weight="bold"),
+              charge(*P(0, 0.3), "−", 14), text(P(0, 0.3)[0] + 20, P(0, 0.3)[1] + 5, "B: −40 nC", "start", 13, ACC, weight="bold"),
+              circle(*P(0, 0), 5, "#FCFBF8", INK, 1.8), text(P(0, 0)[0] + 8, P(0, 0)[1] + 18, "O", "start", 14, weight="bold"),
+              hdim(P(-0.3, 0)[0] + 16, P(0, 0)[0] - 6, P(0, -0.08)[1], "0,30 m", 12, MUTED, dy=16),
+              vdim(P(-0.08, 0)[0], P(0, 0.3)[1] + 16, P(0, 0)[1] - 6, "0,30 m", -1, 12, MUTED)]
+        if k == 0:
+            b += [text(P(0.3, -0.22)[0], P(0.3, -0.22)[1], "O: miejsce ładunku próbnego w 1.1", size=12, c=MUTED)]
+        else:
+            b += [charge(*P(0.6, 0), "+", 14), text(P(0.6, 0)[0], P(0.6, 0)[1] - 22, "C: +120 nC", size=13, c=RED, weight="bold"),
+                  hdim(P(0, 0)[0] + 6, P(0.6, 0)[0] - 16, P(0, -0.16)[1], "0,60 m", 12, MUTED, dy=16)]
+    return svg(1040, 380, "".join(b))
+
+
+def e02():
+    s = 40
+    P = S(230, 330, s)
+    b = [panel_title(20, 30, "I · metalowa czasza nad kulką")]
+    cx, cy = P(0, 5)
+    r = 3 * s
+    th = 0.35 * s
+    b += [f'<path d="M{cx - r:.1f} {cy:.1f} A{r:.1f} {r:.1f} 0 0 0 {cx + r:.1f} {cy:.1f} L{cx + r - th:.1f} {cy:.1f} '
+          f'A{r - th:.1f} {r - th:.1f} 0 0 1 {cx - r + th:.1f} {cy:.1f} Z" fill="{METAL}" stroke="{INK}" stroke-width="1.6"/>']
+    hx = cx + r - th / 2
+    b += [line(hx, cy, hx + 70, cy, INK, 1.6), rect(hx + 64, cy - 6, 12, P(0, -0.4)[1] - cy + 6, "#E9DFC9", MUTED, 1.2),
+          line(hx + 40, P(0, -0.4)[1], hx + 100, P(0, -0.4)[1], INK, 2.2), text(hx + 84, cy - 14, "izolujący uchwyt", "start", 12, MUTED)]
+    b += [line(*P(0, -0.8), *P(0, 6.2), MUTED, 1, dash="4 4"), text(P(0, 6.2)[0] + 6, P(0, 6.2)[1] + 4, "oś symetrii", "start", 12, MUTED),
+          charge(*P(0, 0), "−", 12, 15), text(P(0, 0)[0] + 18, P(0, 0)[1] + 5, "kulka", "start", 14)]
+    Q = S(700, 300, 500)  # 1 cm na rysunku = 0,10 m
+    b += [panel_title(560, 30, "II · model z dwoma ładunkami punktowymi"),
+          line(*Q(0, -0.05), Q(0, 0.48)[0], Q(0, 0.48)[1], INK, 1.3, arrow=True), text(Q(0, 0.48)[0] + 8, Q(0, 0.48)[1] + 4, "y", "start", 15, italic=True),
+          charge(*Q(0, 0), "−", 13), text(Q(0, 0)[0] + 20, Q(0, 0)[1] + 5, "−q (y = 0)", "start", 13, ACC),
+          charge(*Q(0, 0.2), "+", 13), text(Q(0, 0.2)[0] + 20, Q(0, 0.2)[1] + 5, "+8 nC (y = 0,20 m)", "start", 13, RED),
+          charge(*Q(0, 0.4), "−", 13), text(Q(0, 0.4)[0] + 20, Q(0, 0.4)[1] + 5, "−Q (y = 0,40 m)", "start", 13, ACC),
+          vdim(Q(-0.08, 0)[0], Q(0, 0.2)[1] + 14, Q(0, 0)[1] - 14, "0,20 m", -1, 12, MUTED),
+          vdim(Q(-0.2, 0)[0], Q(0, 0.4)[1] + 14, Q(0, 0)[1] - 14, "0,40 m", -1, 12, MUTED)]
+    return svg(1000, 360, "".join(b))
+
+
+def e03():
+    b = [panel_title(20, 30, "I · mikrocząstka w polu jednorodnym")]
+    u = 15
+    x0, y0 = 75, 70
+    b += [rect(x0, y0 - 8, 13 * u, 8, POS_FILL, RED, 1.4), rect(x0, y0 + 16 * u, 13 * u, 8, NEG_FILL, ACC, 1.4)]
+    for i in range(6):
+        b += [sign(x0 + 12 + i * 34, y0 - 18, "+", 13), sign(x0 + 12 + i * 34, y0 + 16 * u + 20, "−", 13)]
+    for i in range(1, 6):
+        x = x0 + i * 13 * u / 6
+        b += [line(x, y0, x, y0 + 16 * u, PALE, 1.4), arrow(x, y0 + 5 * u, x, y0 + 6.5 * u, PALE, 1.4), arrow(x, y0 + 11 * u, x, y0 + 12.5 * u, PALE, 1.4)]
+    b += [text(x0 + 13 * u + 8, y0 + 8 * u - 10, "E", "start", 15, ACC, True), arrow(x0 + 13 * u + 12, y0 + 8 * u - 4, x0 + 13 * u + 12, y0 + 8 * u + 24, ACC, 2)]
+    b += [dot(x0, y0 + 8 * u, 5), text(x0 - 4, y0 + 8 * u + 24, "A", "end", 15, weight="bold"),
+          dot(x0 + 13 * u, y0 + 6 * u, 5), text(x0 + 13 * u - 8, y0 + 6 * u - 8, "B", "end", 15, weight="bold"),
+          arrow(x0 - 46, y0 + 8 * u, x0 - 12, y0 + 8 * u, GREEN, 2.4)]
+    g = 24
+    gx, gy = 330, 340  # lewy dolny róg siatki
+    G = S(gx, gy, g)
+    b += [grid(G, 0, 15, 0, 12, 1), dot(*G(1, 2), 5), text(G(1, 2)[0] - 8, G(1, 2)[1] + 18, "B", "end", 15, weight="bold")]
+    b += [arrow(*G(1, 10), *G(13, 10), ACC, 2.8), text(G(7, 10)[0], G(7, 10)[1] - 10, "p_A", size=15, c=ACC, italic=True),
+          text(G(15, 12)[0], G(15, 12)[1] - 10, "1 kratka = 1 nN·s", "end", 13, MUTED),
+          arrow(G(15, 0)[0] + 20, G(15, 0)[1], G(15, 0)[0] + 20, G(15, 0)[1] - 40, INK, 1.4), text(G(15, 0)[0] + 26, G(15, 0)[1] - 34, "y", "start", 14, italic=True)]
+    oy = 420
+    b += [panel_title(20, oy, "II · odpychające się kulki")]
+    for k, (rr, name) in enumerate(((0.10, "A"), (0.30, "B"))):
+        y = oy + 60 + k * 70
+        R = S(60, y, 1000)
+        b += [line(*R(0, 0), R(0.34, 0)[0], R(0.34, 0)[1], INK, 1.2, arrow=True), text(R(0.34, 0)[0], R(0.34, 0)[1] + 18, "r", "end", 14, italic=True),
+              charge(*R(0, 0), "+", 11, 14), charge(*R(rr, 0), "+", 11, 14), text(R(rr, 0)[0], R(rr, 0)[1] - 18, f"{name}: r = {fmt(rr)}0 m", size=13)]
+    b += [text(60, oy + 190, "kulka po lewej nieruchoma", "start", 12, MUTED)]
+    a = Axes(500, oy + 230, 450, 190, (10, 31), (0, 0.65))
+    b += [a.draw([10 + 2 * i for i in range(11)], [0.1 * i for i in range(7)], "r [cm]", "F [mN]")]
+    for t in [0.05 + 0.1 * i for i in range(6)]:
+        _, y = a.p(10, t)
+        b += [line(a.x0, y, a.x0 + a.w, y, "#EEE9DE", 1)]
+    b += [poly([a.p(10 + i / 10, 60 / (10 + i / 10) ** 2) for i in range(201)], RED, 2.6)]
+    for rr, name in ((10, "A"), (30, "B")):
+        x, y = a.p(rr, 60 / rr ** 2)
+        b += [dot(x, y, 5, RED), text(x + (10 if rr == 10 else -4), y - (8 if rr == 10 else 26), name, "start" if rr == 10 else "middle", 15, RED, weight="bold")]
+    return svg(1000, 680, "".join(b))
+
+
+FIGURES = {
+    "e-zachowanie-ladunku": f_zachowanie, "e-coulomb": f_coulomb, "e-skladowe-sily": f_skladowe,
+    "e-linie-pola": f_linie_pola, "e-sfera": f_sfera, "e-indukcja-rozdzielenie": f_indukcja,
+    "e-klatka-faradaya": f_klatka, "e-ostrze": f_ostrze, "e-dielektryk": f_dielektryk,
+    "e-odchylenie": f_odchylenie, "e-ekwipotencjalne": f_ekwipotencjalne, "e-praca-wykres": f_praca_wykres,
+    "e-kondensator": f_kondensator,
+}
+ASSETS = {"e01": e01, "e02": e02, "e03": e03}
+
+if __name__ == "__main__":
+    for key, fn in FIGURES.items():
+        (ROOT / "src" / "figures" / f"{key}.svg").write_text(fn(), encoding="utf8")
+    for key, fn in ASSETS.items():
+        (ROOT / "src" / "assets" / f"{key}.svg").write_text(fn(), encoding="utf8")
+    print(len(FIGURES), "rysunków,", len(ASSETS), "ilustracji wiązek")

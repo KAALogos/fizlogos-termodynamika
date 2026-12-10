@@ -3749,3 +3749,550 @@ Po zderzeniu dwóch ciał izolowanych od zewnętrznych sił ich łączna energia
 Odpowiedź:
 Nie było idealnie sprężyste. Pęd mógł i w izolowanym układzie musiał pozostać stały; utrata 3 J energii kinetycznej oznacza transfer do innych form energii.
 :::
+
+## Temat 19
+
+### 1.1 Ładunek elektryczny i zasada jego zachowania
+
+:::pytanie
+Po potarciu dwóch początkowo obojętnych materiałów jeden staje się ujemny. Czy drugi może pozostać obojętny, jeśli żaden ładunek nie odpływa do otoczenia?
+Odpowiedź:
+Nie. Materiał, który utracił elektrony, uzyskuje dodatni ładunek o takiej samej wartości bezwzględnej.
+:::
+
+Ładunek elektryczny jest właściwością materii odpowiedzialną za oddziaływanie elektryczne. Proton ma ładunek +e, elektron −e, a neutron jest elektrycznie obojętny. Masa protonu wynosi 1,673·10^{−27} kg, a masa elektronu 9,11·10^{−31} kg. Jednostką ładunku jest kulomb (C). W zwykłych procesach elektryzowania ciał ładunek zmienia się o całkowitą wielokrotność ładunku elementarnego e = 1,602·10^{−19} C.
+
+Q = n·e, gdzie n jest liczbą całkowitą ze znakiem.
+
+Elektryzowanie przez pocieranie lub dotyk polega na przekazywaniu ładunku. W typowych ciałach stałych przemieszczają się elektrony, nie jądra atomowe. Ciało dodatnie ma niedobór elektronów, a ujemne ich nadmiar. W układzie izolowanym elektrycznie suma ładunków pozostaje stała.
+
+:::rysunek e-zachowanie-ladunku
+Dwa prostokąty A i B, każdy z czterema znakami plus i czterema minus: oba ciała są obojętne. Po przeniesieniu jednego elektronu z A do B ciało A ma trzy minusy, a B pięć: Q_A = +e, Q_B = −e.
+:::
+
+**Przykład rozwiązany**
+
+Izolowana próbka utraciła 5·10^{10} elektronów.
+
+1. Utrata ujemnych ładunków oznacza dodatnią zmianę ładunku.
+2. ΔQ = 5·10^{10}·1,602·10^{−19} C = 8,01 nC.
+
+:::dlaczego Obojętność elektryczna
+Ciało obojętne nie jest pozbawione ładunków. Ich suma algebraiczna wynosi zero. Przekazywanie elektronów zmienia tę sumę dla pojedynczego ciała, ale nie dla całego izolowanego układu.
+:::
+
+:::pytanie
+Dwa ciała mają początkowo ładunki +12 nC i −7 nC. Po zetknięciu pierwszy ma +2 nC. Jaki ładunek ma drugi, jeśli układ był izolowany?
+Odpowiedź:
+Suma wynosi +5 nC, więc drugie ciało ma +3 nC.
+:::
+
+### 1.2 Prawo Coulomba
+
+:::pytanie
+Dwie małe naładowane kulki oddalono od siebie trzykrotnie. Czy siła zmaleje trzykrotnie?
+Odpowiedź:
+Nie. Dla niezmienionych ładunków punktowych zmaleje dziewięciokrotnie.
+:::
+
+Ładunki jednoimienne się odpychają, różnoimienne przyciągają. Siły działające na oba ładunki leżą na prostej łączącej je, mają równe wartości i przeciwne zwroty, lecz działają na różne ciała.
+
+Dla nieruchomych ładunków punktowych w próżni wartość siły wynosi:
+
+F = k·|Q_1·Q_2|/r²
+
+k = 8,99·10^{9} N·m²/C²; r to odległość między ładunkami. Model jest dobrym przybliżeniem dla odpowiednio małych kulek, których rozmiary są znacznie mniejsze od r i których rozkład ładunku nie zmienia się istotnie. Powietrze można w wielu zadaniach przybliżyć próżnią.
+
+:::rysunek e-coulomb
+Dwa ładunki A i B w odległości r = 6 cm. Dla ładunków jednoimiennych siły F_A i F_B mają jednakowe długości i są skierowane od siebie, dla różnoimiennych – ku sobie.
+:::
+
+**Przykład rozwiązany**
+
+Ładunki +2 μC oraz −3 μC są oddalone o 0,60 m.
+
+1. Ładunki się przyciągają.
+2. F = 8,99·10^{9}·2·10^{−6}·3·10^{−6}/0,60² N ≈ 0,150 N.
+
+**Analiza błędu**
+
+Uczeń sądzi, że większy ładunek działa silniej na mniejszy niż mniejszy na większy.
+
+:::dlaczego Trzecia zasada dynamiki
+Zamiana Q_1 z Q_2 nie zmienia iloczynu w prawie Coulomba. Siły wzajemnego oddziaływania mają jednakowe wartości; różne mogą być przyspieszenia, jeżeli masy ciał są różne.
+:::
+
+:::pytanie
+Odległość między dwoma ładunkami zwiększono dwukrotnie, a wartość jednego ładunku także dwukrotnie. Jak zmieniła się siła?
+Odpowiedź:
+Iloczyn ładunków zwiększył się dwukrotnie, mianownik czterokrotnie. Siła zmalała dwukrotnie.
+:::
+
+### 1.3 Dodawanie sił
+
+:::pytanie
+Czy dwie niezerowe siły elektryczne działające na jedno ciało mogą nie zmieniać jego pędu?
+Odpowiedź:
+Tak, jeśli ich wektory sumują się do zera i nie działa żadna inna niezrównoważona siła.
+:::
+
+Każde źródło pola działa na rozpatrywany ładunek niezależnie od innych źródeł, o ile ładunki i ich położenia są ustalone. Siła wypadkowa jest sumą wektorową sił. Nie dodaje się automatycznie ich wartości. W układzie współrzędnych osobno sumuje się składowe x i y, a następnie wyznacza wartość wektora.
+
+F_w = √(F_x² + F_y²)
+
+W zapisie F_x i F_y oznaczają współrzędne ze znakami, natomiast F_w jest wartością nieujemną. Konstrukcja graficzna polega na przeniesieniu wektorów równolegle, bez zmiany ich długości, kierunku i zwrotu, oraz połączeniu początku z końcem sumy.
+
+:::rysunek e-skladowe-sily
+Układ współrzędnych w mN. Wektory F_1 = (4, 3) i F_2 = (−2, 1) zaczepione w O; F_2 przeniesiony do końca F_1. Wektor wypadkowy F_w = (2, 4) łączy O z końcem przeniesionego F_2.
+:::
+
+**Przykład rozwiązany**
+
+Dwie siły mają współrzędne (4,3) mN i (−2,1) mN.
+
+1. F_x = 4 − 2 = 2 mN; F_y = 3 + 1 = 4 mN.
+2. F_w = √20 mN ≈ 4,47 mN; zwrot w prawo i w górę.
+
+:::pytanie
+Czy zmiana wyłącznie znaku składowej x siły wypadkowej zmienia jej wartość?
+Odpowiedź:
+Nie. Zmienia zwrot składowej poziomej, ale kwadrat tej składowej pozostaje taki sam.
+:::
+
+### 1.4 Natężenie pola elektrycznego i linie pola
+
+:::pytanie
+W określonym miejscu w przestrzeni zastąpiono dodatni ładunek próbny ujemnym o tej samej wartości bezwzględnej. Czy zwrot pola się zmienił?
+Odpowiedź:
+Nie. Zmienił się zwrot siły działającej na ładunek próbny; pole pochodzące od ustalonych źródeł pozostaje takie samo.
+:::
+
+Pole elektryczne opisuje możliwość oddziaływania na ładunek znajdujący się w danym miejscu. Wektor natężenia E definiuje się przez siłę działającą na mały dodatni ładunek próbny, który nie zaburza rozkładu źródeł. Wartość E = F/q dla q > 0. Jednostką natężenia jest N/C, równoważną V/m.
+
+W polu ładunku punktowego Q wartość E = k·|Q|/r². Wektor E jest skierowany od dodatniego źródła, a ku ujemnemu. Siła na ładunek q ma wartość F = |q|·E; dla q dodatniego ma zwrot pola, dla q ujemnego przeciwny.
+
+Linie pola są krzywymi, których styczne wskazują kierunek pola, a strzałki jego zwrot. Większe zagęszczenie linii na spójnym schemacie oznacza silniejsze pole. Linie nie przecinają się w punktach o niezerowym natężeniu. Pole centralne ma kierunki promieniowe, a pole jednorodne — ten sam wektor E w każdym punkcie.
+
+:::rysunek e-linie-pola
+Trzy obrazy linii pola: promieniowe linie wychodzące z ładunku dodatniego, promieniowe linie wchodzące do ładunku ujemnego oraz równoległe linie między płytą dodatnią a ujemną. W każdym obrazie wektor E jest styczny do linii pola.
+:::
+
+**Przykład rozwiązany**
+
+W pewnym miejscu na dodatni ładunek próbny 8 nC działa siła 24 μN na południe.
+
+E = 24·10^{−6}/(8·10^{−9}) N/C = 3000 N/C, na południe.
+
+**Przykład częściowo rozwiązany**
+
+W tym polu umieszczono ładunek −2 nC.
+
+:::pytanie
+Uzupełnij F = |q|·E i określ zwrot siły.
+Odpowiedź:
+F = 2·10^{−9}·3000 N = 6 μN, na północ.
+:::
+
+:::dlaczego Linie pola a tor ruchu
+Linia pola wskazuje zwrot siły na dodatni ładunek próbny, a niekoniecznie zwrot prędkości. Cząstka mająca prędkość początkową może poruszać się po torze innym niż linia pola.
+:::
+
+:::pytanie
+W jednorodnym polu zaznaczono dwa punkty odległe od siebie o 10 cm. Czy ich natężenia mogą mieć różne wartości?
+Odpowiedź:
+Nie, jeśli oba punkty należą do obszaru jednorodnego pola.
+:::
+
+### 1.5 Superpozycja pól i symetria sferyczna
+
+:::pytanie
+Czy w punkcie, w którym nie ma żadnego ładunku, może występować pole elektryczne?
+Odpowiedź:
+Tak. Pole może być wytwarzane przez ładunki znajdujące się w innych miejscach.
+:::
+
+Wypadkowe natężenie jest sumą wektorów natężenia od poszczególnych źródeł. Każdy wektor wyznacza się dla tego samego punktu obserwacji. Natężenie nie jest ładunkiem ani siłą; do jego wyznaczenia nie trzeba umieszczać w tym punkcie rzeczywistej cząstki.
+
+Dla sferycznie symetrycznego układu ładunków o całkowitym ładunku Q i promieniu R pole na zewnątrz jest takie jak pole ładunku punktowego Q umieszczonego w środku. Przy r > R: E = k·|Q|/r², gdzie r jest odległością od środka, a nie od powierzchni. Symetria sferyczna oznacza, że rozkład ładunku nie wyróżnia żadnego kierunku względem środka.
+
+:::rysunek e-sfera
+Kula o promieniu R z ładunkiem dodatnim rozłożonym równomiernie. Na zewnątrz kuli linie pola są skierowane promieniowo od środka. W punkcie P, w odległości r od środka O, wektor E jest skierowany od kuli.
+:::
+
+**Przykład rozwiązany**
+
+Sferycznie symetryczna naładowana izolująca powłoka o nieruchomym rozkładzie ładunku ma Q = +9 nC i R = 0,10 m. Punkt P leży 0,20 m od jej powierzchni.
+
+1. r = 0,10 + 0,20 = 0,30 m.
+2. E = 8,99·10^{9}·9·10^{−9}/0,30² N/C = 899 N/C, promieniowo od środka.
+
+**Przykład częściowo rozwiązany**
+
+W tym punkcie zewnętrzne jednorodne pole jest skierowane przeciwnie do pola powłoki i ma wartość 1200 N/C.
+
+:::pytanie
+Uzupełnij współrzędną E_x = 899 − … N/C, przy osi x skierowanej od środka do P. Jaki jest zwrot pola wypadkowego?
+Odpowiedź:
+E_x = −301 N/C. Pole wypadkowe jest skierowane ku środkowi.
+:::
+
+:::dlaczego Symetria i superpozycja
+Zastąpienie rozległego rozkładu jednym ładunkiem w środku jest uzasadnione dla pola zewnętrznego układu o symetrii sferycznej. Nie wolno stosować tego uproszczenia do dowolnej grupy ładunków ani zakładać, że działa wewnątrz kuli.
+:::
+
+:::pytanie
+Czy dwie powłoki o różnych promieniach, ale jednakowym dodatnim ładunku, dają takie samo pole w jednakowej odległości od ich środków, większej od obu promieni?
+Odpowiedź:
+Tak, jeżeli oba rozkłady ładunku są sferycznie symetryczne.
+:::
+
+## Temat 20
+
+### 2.1 Przewodniki, izolatory i indukcja elektrostatyczna
+
+:::pytanie
+Czy elektrony w miedzianym przewodzie i w suchej szklanej płytce mogą przemieszczać się na równie dużą odległość pod wpływem pola?
+Odpowiedź:
+Nie. W metalu część elektronów może przemieszczać się przez materiał, natomiast w dobrym izolatorze ładunki nie przemieszczają się swobodnie na odległości makroskopowe.
+:::
+
+W metalu elektrony przewodnictwa przemieszczają się względem dodatniego szkieletu jonowego. Pole zewnętrzne zmienia ich rozmieszczenie; jest to indukcja elektrostatyczna. W przewodniku odizolowanym od otoczenia zachodzi redystrybucja, nie zmiana całkowitego ładunku. Połączenie przewodnika z ziemią lub innym przewodnikiem umożliwia przepływ ładunku poza pierwotne ciało.
+
+**Przykład rozwiązany**
+
+Dwie stykające się, początkowo obojętne metalowe kule A i B leżą na izolatorach. W wyniku działania pola zewnętrznego z A do B przeszły elektrony o łącznym ładunku −18 nC. Rozdzielono kule przed usunięciem źródła pola.
+
+1. A utraciła elektrony: Q_A = +18 nC.
+2. B zyskała elektrony: Q_B = −18 nC.
+3. Suma nadal wynosi 0 C. Po usunięciu źródła oba odizolowane ciała zachowują swoje ładunki.
+
+:::rysunek e-indukcja-rozdzielenie
+Dwie metalowe kule na izolujących nóżkach. Przy ujemnym pręcie elektrony przechodzą z kuli A do stykającej się z nią kuli B. Kule rozsunięto przy obecnym pręcie; po usunięciu pręta Q_A = +18 nC i Q_B = −18 nC.
+:::
+
+:::dlaczego Indukcja a elektryzowanie
+Samo przesunięcie ładunków w jednym odizolowanym przewodniku nie zmienia jego całkowitego ładunku. Rozdzielenie wcześniej połączonych przewodników lub odpowiednio wykonane uziemienie może pozostawić na nich niezerowy ładunek.
+:::
+
+:::pytanie
+Co się stanie z całkowitym ładunkiem każdej kuli z przykładu, jeśli po usunięciu pręta kule ponownie zetkniemy i odczekamy do równowagi (kule identyczne, brak innych pól)?
+Odpowiedź:
+Obie będą obojętne; ich suma ładunków jest zerowa, a układ symetryczny.
+:::
+
+### 2.2 Pole wewnątrz przewodnika i ekranowanie
+
+:::pytanie
+Co stałoby się z elektronami swobodnymi, gdyby wewnątrz metalowej bryły pozostawało niezerowe pole elektrostatyczne?
+Odpowiedź:
+Działałaby na nie siła, więc nadal zmieniałyby rozmieszczenie. Nie byłaby to równowaga elektrostatyczna.
+:::
+
+W równowadze elektrostatycznej E = 0 w materiale przewodnika. Nadmiar ładunku znajduje się na jego powierzchniach, a cała połączona bryła ma jednakowy potencjał. Tuż na zewnątrz powierzchni pole, jeśli jest niezerowe, jest do niej prostopadłe. Składowa styczna spowodowałaby dalszy ruch ładunków.
+
+Zamknięta przewodząca osłona oddziela pustą, pozbawioną wewnętrznych źródeł ładunku wnękę od zewnętrznego pola elektrostatycznego — zasada klatki Faradaya. Uziemienie nie jest warunkiem tego idealnego ekranowania. Ekran z otworami może ekranować niedoskonale; pola zmienne w czasie wymagają osobnego opisu.
+
+:::rysunek e-klatka-faradaya
+Zamknięta metalowa powłoka obok dodatniej płytki. Linie pola kończą się prostopadle na lewej ścianie, gdzie zgromadził się ładunek ujemny; z prawej ściany z ładunkiem dodatnim wychodzą linie na zewnątrz. We wnęce i w metalu E = 0. Obok powłoka bez źródła zewnętrznego z trzema punktami we wnęce, w których E = 0.
+:::
+
+**Przykład rozwiązany**
+
+Mały ładunek +4 nC umieszczono wewnątrz pustej zamkniętej metalowej osłony w ramach modelu niezaburzającej próby. Bez własnego pola próbki pole zewnętrznego źródła w środku jest ekranowane.
+
+Siła od tego ekranowanego pola wynosi F = |q|·0 = 0 N. Rzeczywisty ładunek we wnęce może indukować ładunki na jej ściankach, dlatego nie należy uogólniać tego wyniku na pełną siłę od ścian działającą na rzeczywistą cząstkę.
+
+:::dlaczego Ekranowanie
+Ładunki powierzchniowe w metalu wytwarzają pole kompensujące pole zewnętrzne w przewodniku. W pustej zamkniętej wnęce bez źródeł również nie ma pola elektrostatycznego.
+:::
+
+:::pytanie
+Czy metalowa powłoka musi mieć zerowy całkowity ładunek, aby w jej pustej zamkniętej wnęce nie było pola elektrostatycznego?
+Odpowiedź:
+Nie. Nadmiar ładunku może znajdować się na powierzchni zewnętrznej.
+:::
+
+### 2.3 Rozkład ładunku na powierzchni i efekt ostrza
+
+:::pytanie
+Naładowany metalowy przedmiot ma szeroką, zaokrągloną część i cienki ostry koniec. Gdzie pole tuż przy powierzchni jest zwykle silniejsze?
+Odpowiedź:
+Przy ostrym końcu, gdzie lokalna gęstość ładunku powierzchniowego jest zwykle większa.
+:::
+
+Ładunek na przewodniku nie musi rozkładać się równomiernie. W typowych naładowanych przedmiotach pola przy silnie zakrzywionych, ostrych fragmentach są większe niż przy łagodnie zaokrąglonych powierzchniach. Silne pole może jonizować powietrze i prowadzić do ulotu ładunku. Dlatego w urządzeniach elektrostatycznych często unika się ostrych krawędzi.
+
+:::rysunek e-ostrze
+Naładowany dodatnio przewodnik w kształcie kropli. Znaki plus są rzadkie na zaokrąglonej części i gęste przy ostrzu; linie pola wychodzą prostopadle do powierzchni i są najgęstsze przy ostrzu.
+:::
+
+**Przykład rozwiązany**
+
+Dwie dodatnio naładowane końcówki są połączone metalowym przewodem. Jedna jest gładka i szeroka, druga ostra. Dodatnia próbka umieszczona tuż przy ostrzu może doświadczać większej siły mimo równości potencjałów obu końcówek. Natężenie pola opisuje lokalną zmianę potencjału z położeniem, a nie sam jego poziom.
+
+:::dlaczego Potencjał i natężenie
+Jednakowy potencjał na powierzchni przewodnika nie oznacza jednakowego pola tuż poza nią. Pole zależy od przestrzennego rozkładu ładunków.
+:::
+
+**Doświadczenie — obraz linii pola (VII.12a)**
+
+W szkolnym zestawie do wizualizacji pola umieszcza się lekkie drobiny w cieczy izolacyjnej między elektrodami. Nauczyciel zasila elektrody źródłem przeznaczonym do zestawu, zgodnie z instrukcją producenta; uczniowie obserwują układ drobin dla elektrod zaokrąglonych i elektrod z ostrzem. Po odłączeniu zasilania i bezpiecznym rozładowaniu zestawu można zmienić elektrody. Drobiny ustawiają się wzdłuż pola; same nie wskazują zwrotu, który wyznacza się na podstawie znaków elektrod. Nie dotyka się elektrod podczas pracy.
+
+:::pytanie
+Dlaczego widoczna orientacja drobin nie rozstrzyga, która elektroda jest dodatnia?
+Odpowiedź:
+Drobiny pokazują przebieg i kierunek linii, lecz nie ich zwrot. Zamiana znaków elektrod odwraca zwrot pola.
+:::
+
+### 2.4 Polaryzacja dielektryków
+
+:::pytanie
+Dlaczego obojętny kawałek papieru może reagować na pole naelektryzowanego ciała, choć nie jest metalem?
+Odpowiedź:
+W izolatorze możliwe są niewielkie przesunięcia ładunków związanych lub uporządkowanie dipoli cząsteczkowych. Pole zmienia ich rozmieszczenie.
+:::
+
+Dielektryk jest izolatorem zdolnym do polaryzacji. W zewnętrznym polu centra ładunków dodatnich i ujemnych mogą się nieznacznie rozsunąć, a istniejące dipole mogą się częściowo uporządkować. Wypadkowe pole wewnątrz dielektryka często jest słabsze od pola zewnętrznego, jeżeli rozpatrujemy ustalony rozkład ładunków swobodnych. Polaryzacja nie oznacza swobodnego przepływu elektronów przez cały materiał.
+
+:::rysunek e-dielektryk
+Izolator z sześcioma cząsteczkami. Bez pola środki ładunków dodatnich i ujemnych w każdej cząsteczce się pokrywają. W polu E_zew skierowanym w prawo ładunki ujemne przesuwają się w lewo, dodatnie w prawo; na lewej powierzchni pojawia się ładunek ujemny, na prawej dodatni, a pole E_pol wewnątrz jest skierowane w lewo.
+:::
+
+**Przykład rozwiązany**
+
+Izolowana płytka zawiera początkowo chaotycznie zorientowane dipole. Po włożeniu między przeciwnie naładowane elektrody część dipoli ustawia dodatnie końce ku elektrodzie ujemnej. Płytka pozostaje obojętna. Po usunięciu pola zwykły odwracalnie polaryzujący się dielektryk wraca do stanu bez makroskopowego uporządkowania.
+
+:::pytanie
+Czy idealny dielektryk w polu elektrostatycznym musi mieć E = 0 we wnętrzu, tak jak metal w równowadze?
+Odpowiedź:
+Nie. Ładunki związane mogą osłabiać pole, lecz zasadniczo go nie znoszą całkowicie.
+:::
+
+## Temat 21
+
+### 3.1 Siła elektryczna i dynamika cząstki
+
+:::pytanie
+W tym samym polu znajdują się elektron i proton. Czy ich przyspieszenia mają ten sam zwrot i wartość?
+Odpowiedź:
+Nie. Ładunki mają przeciwne znaki, więc siły mają przeciwne zwroty, a ze względu na różne masy przyspieszenia mają różne wartości.
+:::
+
+W polu o natężeniu E na cząstkę o ładunku q działa siła elektryczna o wartości F = |q|·E. Jeżeli jest to jedyna niezrównoważona siła i masa m jest stała, wartość przyspieszenia wynosi a = |q|·E/m. W polu niejednorodnym przyspieszenie może zmieniać się podczas ruchu.
+
+Pęd cząstki jest wektorem o wartości p = mv (dla prędkości znacznie mniejszych od prędkości światła). II zasada dynamiki wiąże jego zmianę z siłą: dla stałej siły wypadkowej wektor zmiany pędu jest iloczynem wektora siły i czasu jej działania, Δt. W przypadku zmiennej siły analogiczny związek dotyczy popędu, a nie iloczynu chwilowej siły i całego czasu.
+
+**Przykład rozwiązany**
+
+Jon o ładunku +2e i masie 6,64·10^{−27} kg znajduje się w polu o natężeniu 200 N/C. Pomijamy inne siły.
+
+1. F = 2·1,602·10^{−19}·200 N = 6,408·10^{−17} N.
+2. a = 6,408·10^{−17}/(6,64·10^{−27}) m/s² ≈ 9,65·10^{9} m/s², zgodnie ze zwrotem pola.
+
+:::dlaczego Siła i prędkość
+Siła określa zmianę pędu, nie jego aktualny zwrot. Cząstka może poruszać się przeciwnie do działającej siły i wówczas zmniejszać szybkość.
+:::
+
+:::pytanie
+W jednorodnym polu, przy braku innych sił, jon o niezmienionej masie i ładunku w pewnej chwili ma dwa razy większą szybkość niż wcześniej. Czy wartość jego przyspieszenia również wzrosła dwukrotnie?
+Odpowiedź:
+Nie. Wartość a = |q|·E/m pozostaje stała.
+:::
+
+### 3.2 Ruch w jednorodnym polu elektrycznym
+
+:::pytanie
+Cząstka wpada do jednorodnego pola z prędkością prostopadłą do linii pola. Czy przez cały czas będzie poruszać się wzdłuż prostej?
+Odpowiedź:
+Nie, jeżeli działa na nią niezerowa siła elektryczna. Przyspieszenie prostopadłe do początkowej prędkości zmienia kierunek ruchu.
+:::
+
+Gdy natężenie pola jest stałe, przyspieszenie cząstki jest stałe. Ruch można analizować wzdłuż dwóch prostopadłych osi. W kierunku prostopadłym do pola nie ma składowej siły elektrycznej; składowa prędkości w tym kierunku jest stała. Wzdłuż pola prędkość zmienia się jednostajnie. Przy osi y równoległej do pola i osi x prostopadłej do pola:
+
+v_x = v_{Ax}; v_y = v_{Ay} + a_y·t
+
+Δx = v_{Ax}·t; Δy = v_{Ay}·t + a_y·t²/2
+
+Jeżeli prędkość początkowa jest równoległa do pola, tor jest prostoliniowy. Przy niezerowej składowej prędkości prostopadłej do pola tor jest parabolą (w zakresie nierelatywistycznym, bez innych sił).
+
+:::rysunek e-odchylenie
+Pole jednorodne skierowane w dół. Dwie cząstki startują z punktu O z poziomą prędkością v_A. Ładunek +q porusza się po paraboli w dół, ładunek −q po paraboli w górę. Przyspieszenia są pionowe i przeciwnie skierowane, prędkości styczne do torów.
+:::
+
+**Przykład rozwiązany**
+
+Mała naładowana cząstka porusza się wzdłuż osi x z początkową składową prędkości 0,40 m/s, a jej początkowa składowa wzdłuż osi y wynosi zero. Jednorodne pole nadaje jej przyspieszenie a_y = −2,0 m/s². Obliczamy położenie po 0,20 s względem punktu startu.
+
+1. Δx = 0,40·0,20 m = 0,080 m.
+2. Δy = −2,0·0,20²/2 m = −0,040 m.
+
+**Przykład częściowo rozwiązany**
+
+W identycznym polu cząstka o tej samej masie i przeciwnym ładunku startuje z taką samą prędkością.
+
+:::pytanie
+Uzupełnij Δy = …·0,20²/2 m. Jakie będą współrzędne położenia względem punktu startu?
+Odpowiedź:
+Δy = +2,0·0,20²/2 m = +0,040 m. Δx = 0,080 m.
+:::
+
+:::dlaczego Składowe ruchu
+Pole nie zmienia składowej pędu prostopadłej do siły. Przy zmianie znaku ładunku i zachowaniu innych danych zmienia się znak przyspieszenia wzdłuż pola.
+:::
+
+:::pytanie
+Dlaczego wydłużenie obszaru jednorodnego pola w kierunku początkowej prędkości, prostopadłej do pola, może zwiększyć odchylenie cząstki?
+Odpowiedź:
+Jeżeli cząstka nie uderzy wcześniej w elektrodę, dłużej działa na nią siła, a przemieszczenie wzdłuż pola rośnie z kwadratem czasu.
+:::
+
+### 3.3 Potencjał, napięcie i praca siły elektrycznej
+
+:::pytanie
+Dodatni i ujemny ładunek o jednakowych wartościach bezwzględnych przemieszczają się między tymi samymi punktami pola. Czy siła elektryczna wykonuje nad nimi jednakową pracę ze znakiem?
+Odpowiedź:
+Nie, jeśli punkty mają różne potencjały. Prace mają przeciwne znaki.
+:::
+
+Energia potencjalna E_p opisuje energię związaną z położeniem ładunku w polu. Potencjał V jest wielkością skalarną opisującą energię potencjalną przypadającą na jednostkę ładunku przy ustalonym poziomie odniesienia: V = E_p/q. Jednostką jest wolt (V = J/C). Napięcie między punktami A i B definiujemy jako U_{AB} = V_A − V_B. Potencjał maleje w kierunku pola.
+
+Praca wykonana przez siłę elektrostatyczną przy przemieszczeniu ładunku q z A do B:
+
+W_{AB} = −ΔE_p = q·(V_A − V_B) = q·U_{AB}
+
+Jeżeli działa wyłącznie siła elektryczna, ΔE_k = W_{AB}. Dodatnia praca zwiększa energię kinetyczną. Praca siły zewnętrznej przy bardzo powolnym przemieszczaniu bez zmiany energii kinetycznej ma przeciwny znak.
+
+W polu jednorodnym, dla punktów rozdzielonych odległością d wzdłuż linii pola, wartość różnicy potencjałów wynosi |U| = E·d. Jeżeli odcinek jest ukośny, znaczenie ma jego rzut na kierunek pola. Punkty na powierzchni ekwipotencjalnej mają jednakowy potencjał.
+
+:::rysunek e-ekwipotencjalne
+Pole jednorodne E = 500 N/C skierowane w prawo. Pionowe linie ekwipotencjalne co 2 cm mają potencjały 30, 20, 10 i 0 V. Punkt A leży na linii 30 V, punkty B i C na linii 10 V; rzut odcinka AB na kierunek pola ma długość 4 cm.
+:::
+
+**Przykład rozwiązany**
+
+Ładunek −3 nC przemieszcza się z punktu o potencjale 30 V do punktu o potencjale 10 V.
+
+1. U_{AB} = 30 − 10 V = 20 V.
+2. W_{AB} = −3·10^{−9}·20 J = −60 nJ.
+3. ΔE_p = +60 nJ. Jeśli pole jest jedynym źródłem pracy, energia kinetyczna maleje o 60 nJ; ruch jest możliwy, jeśli początkowa energia wystarcza.
+
+**Przykład częściowo rozwiązany**
+
+W polu z rysunku cząstka porusza się z B do C.
+
+:::pytanie
+Uzupełnij U_{BC} = 10 − … V i oblicz pracę pola dla dowolnego q.
+Odpowiedź:
+U_{BC} = 10 − 10 V = 0 V, więc W_{BC} = 0 J.
+:::
+
+:::dlaczego Napięcie i natężenie
+Napięcie opisuje różnicę potencjałów między dwoma punktami, a natężenie opisuje pole w punkcie. W jednorodnym polu 500 N/C na odcinku 2 cm wzdłuż pola potencjał spada o 10 V; przy przesunięciu poprzecznym nie zmienia się.
+:::
+
+:::pytanie
+Czy ujemna praca siły elektrycznej oznacza ujemną wartość energii kinetycznej?
+Odpowiedź:
+Nie. Oznacza jej zmniejszenie, jeżeli innych prac nie ma; sama energia kinetyczna pozostaje nieujemna.
+:::
+
+### 3.4 Energia w polu centralnym i praca siły zmiennej
+
+:::pytanie
+Czy pole elektrostatyczne może wykonać niezerową pracę przy powrocie cząstki do punktu, z którego wyruszyła?
+Odpowiedź:
+Nie, jeśli rozkład źródeł pola pozostaje nieruchomy. Praca na drodze zamkniętej w polu elektrostatycznym wynosi zero.
+:::
+
+Dla pola punktowego źródła Q przyjmujemy zerowy potencjał w nieskończoności. W odległości r od źródła:
+
+V = kQ/r; E_p = kQq/r
+
+Znaki Q i q pozostają w tych wzorach. Energia potencjalna może być dodatnia lub ujemna względem przyjętego poziomu odniesienia. W polu centralnym, przy nieruchomym źródle i braku pracy innych sił, E_k + E_p jest stałe. Praca pola zależy od położenia początkowego i końcowego, a nie od kształtu toru.
+
+W ruchu wzdłuż osi r pracę siły zmiennej reprezentuje pole ze znakiem pod wykresem jej współrzędnej F_r(r), liczone od położenia początkowego do końcowego. Jeżeli wykres przedstawia wartość F, a ruch zachodzi zgodnie ze zwrotem siły, pole geometryczne nad przedziałem odległości daje dodatnią pracę; przy ruchu przeciwnym — ujemną. Dla toru dowolnego należy uwzględnić składową siły wzdłuż przemieszczenia. Nie zastępujemy krzywej prostą bez zaznaczenia, że to przybliżenie.
+
+**Przykład rozwiązany**
+
+Nieruchome źródło +2 μC wytwarza pole. Punkt A jest oddalony od niego o 0,50 m, a punkt B — również o 0,50 m, ale leży na innej półprostej wychodzącej ze źródła.
+
+1. V_A = V_B = 8,99·10^{9}·2·10^{−6}/0,50 V = 35,96 kV.
+2. W_{AB} = q·(V_A − V_B) = 0 J niezależnie od znaku q i kształtu toru (przy nieruchomym źródle).
+
+:::rysunek e-praca-wykres
+Wykres siły F od drogi s: 1 mN od 0 do 2 cm, wzrost liniowy do 5 mN przy 4 cm, spadek do 3 mN przy 6 cm. Zacieniowano prostokąt pod wykresem od 0 do 2 cm (pole 1) i trapez od 2 do 4 cm (pole 2). Siła ma zwrot zgodny z ruchem.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Na rysunku siła wzdłuż drogi jest zmienna. Dla pierwszych 2 cm W = 1 mN·2 cm = 20 μJ.
+
+:::pytanie
+Ile wynosi praca na odcinku od 2 do 4 cm i ile łącznie od 0 do 4 cm?
+Odpowiedź:
+W = (1 + 5)/2·2 mN·cm = 60 μJ. Łącznie 80 μJ.
+:::
+
+:::dlaczego Wartość siły i praca
+Sama wartość siły w jednym punkcie nie określa pracy podczas przemieszczenia. Pole pod wykresem uwzględnia wszystkie wartości siły na drodze, a znak pracy zależy od jej zwrotu względem ruchu.
+:::
+
+:::pytanie
+Ładunek przemieszcza się po okręgu wokół nieruchomego ładunku punktowego. Czy siła elektryczna wykonuje pracę na ćwiartce okręgu?
+Odpowiedź:
+Nie. Promieniowa siła jest prostopadła do chwilowego przemieszczenia, a początek i koniec łuku mają ten sam potencjał.
+:::
+
+### 3.5 Kondensator płaski i energia pola
+
+:::pytanie
+Dwie metalowe okładki kondensatora mają ładunki +Q i −Q. Czy zerowy ładunek całego kondensatora oznacza brak pola między okładkami?
+Odpowiedź:
+Nie. Pola obu okładek między nimi mają zgodne zwroty, więc mogą się wzmacniać.
+:::
+
+Kondensator to układ dwóch oddzielonych izolatorem lub próżnią przewodników, między którymi istnieje napięcie. Typowo na okładkach występują ładunki o przeciwnych znakach i jednakowych wartościach bezwzględnych. W kondensatorze płaskim, z dala od brzegów dużych równoległych okładek, pole można uznać za jednorodne. Ma zwrot od okładki dodatniej do ujemnej, a jego wartość wynosi E = |U|/d, gdzie d to odstęp okładek. Przy rozładowaniu energia zgromadzona w polu może zostać przekazana innym elementom, np. lampie błyskowej.
+
+:::rysunek e-kondensator
+Kondensator płaski: płyta dodatnia po lewej, ujemna po prawej, odstęp d = 3 cm, napięcie U = 120 V. Między płytami równoległe linie pola i wektor E skierowane w prawo; przy brzegach linie lekko się zakrzywiają.
+:::
+
+**Przykład rozwiązany**
+
+Między okładkami oddalonymi o 3,0 cm utrzymywane jest napięcie 120 V.
+
+E = 120/0,030 V/m = 4000 V/m = 4,0 kV/m.
+
+**Przykład częściowo rozwiązany**
+
+Przy niezmienionym napięciu zmniejszono odstęp do 1,5 cm.
+
+:::pytanie
+Uzupełnij E = 120/… V/m i porównaj pola.
+Odpowiedź:
+E = 120/0,015 V/m = 8000 V/m. Pole jest dwa razy silniejsze.
+:::
+
+:::dlaczego Pole kondensatora
+Związek E = |U|/d dotyczy pola jednorodnego. Gdy napięcie jest stałe, zmniejszenie odstępu zwiększa natężenie; nie oznacza to, że taki sam skutek nastąpi przy dowolnych warunkach elektrycznych, np. przy odłączonym źródle napięcia.
+:::
+
+**Uzupełnienie — pojemność kondensatora (poza wymaganiami działu VII)**
+
+Pojemność C określa, jaki ładunek o wartości Q przypada na napięcie o wartości |U|: C = Q/|U|. Jednostką jest farad (F). W idealnym kondensatorze płaskim C = ε_0·ε_r·S/d, gdzie ε_0 ≈ 8,854·10^{−12} F/m jest przenikalnością elektryczną próżni, ε_r względną przenikalnością jednorodnego liniowego dielektryka wypełniającego odstęp, a S polem powierzchni jednej okładki. Pomijamy efekty brzegowe. W liniowym kondensatorze energia pola wynosi E_kond = C·U²/2 = Q²/(2C). Dielektryk zwiększa pojemność; przy stałym ładunku zmniejsza napięcie i pole, a przy stałym napięciu zwiększa ładunek na okładkach.
+
+**Przykład rozwiązany**
+
+Kondensator o pojemności 20 μF naładowano do 5,0 V.
+
+Q = 20 μF·5 V = 100 μC; E_kond = 20·10^{−6}·5²/2 J = 250 μJ.
+
+**Doświadczenie — przekazywanie energii podczas rozładowania (VII.12b)**
+
+W szkolnym zestawie niskonapięciowym nauczyciel ładuje odpowiednio dobrany kondensator ze źródła zgodnego z jego dopuszczalnym napięciem i biegunowością. Po odłączeniu źródła zamyka obwód rozładowania przez rezystor i diodę LED, dobrane do parametrów zestawu. Krótkie świecenie i jego zanik wskazują przekazywanie energii oraz rozładowanie. Nie zwiera się okładek; nie używa się kondensatorów sieciowych ani układów wysokiego napięcia. Zależnie od pojemności i rezystancji czas świecenia może być różny.
+
+:::pytanie
+Dlaczego LED może świecić przez pewien czas po odłączeniu źródła napięcia, jeśli pozostaje połączona w odpowiednio zamkniętym obwodzie z kondensatorem?
+Odpowiedź:
+Kondensator przekazuje wcześniej zgromadzoną energię do obwodu, a napięcie na nim maleje podczas rozładowania.
+:::

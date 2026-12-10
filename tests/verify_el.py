@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     assert page.locator("#section-title").inner_text() == "Elektrostatyka"
     assert page.locator("#sections button").count() == 6
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Elektrostatyka').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
-    assert total == 9, total
+    assert total == 18, total
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
@@ -64,7 +64,8 @@ with sync_playwright() as pw:
     assert checked == total, checked
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     # typowe błędy i rysunki
-    for t, side, j, i, val, frag in ((18,'cke',1,0,"1,914","odjąć"),(18,'cke2',0,0,"0,5","a√2/2"),(20,'cke',1,0,"104","0,6"),(20,'cke2',1,0,"0,126","pole pod wykresem")):
+    for t, side, j, i, val, frag in ((18,'cke',1,0,"1,914","odjąć"),(18,'cke2',0,0,"0,5","a√2/2"),(20,'cke',1,0,"104","0,6"),(20,'cke2',1,0,"0,126","pole pod wykresem"),
+                                     (18,'own',0,2,"139,844","prostopadłych sił"),(19,'own',1,0,"16","od jej kwadratu"),(20,'own',2,1,"34,641","stałą siłę")):
         page.evaluate(f"goTo({t},'{side}',{{scroll:false}});state.tabs['{t}-{side}']={j};update()")
         panel = page.locator(f'.panel[data-side="{side}"]')
         panel.locator(f'[data-value="{i}"]').fill(val)
@@ -84,7 +85,17 @@ with sync_playwright() as pw:
                     if im.is_visible():
                         assert im.evaluate("i=>i.complete&&i.naturalWidth>0"), (t, side, j)
                         imgs += 1
-    assert imgs >= 11, imgs
+    assert imgs >= 20, imgs
+    figs = 0
+    for t in topics:
+        page.evaluate(f"goTo({t},'theory',{{scroll:false}})")
+        box = page.locator("#topic-intro")
+        assert box.locator("h4").count() >= 4
+        figs += box.locator(".intro-figure svg").count()
+        assert "_" not in box.inner_text(), t
+        assert "^{" not in box.text_content(), t
+        if shots: page.screenshot(path=f"{shots}/el-{t}-theory.png", full_page=True)
+    assert figs == 13, figs
     page.evaluate("goTo(3,'own',{scroll:false})")
     assert "Elektrostatyka · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.evaluate("goTo(18,'cke',{scroll:false})")
@@ -94,5 +105,5 @@ with sync_playwright() as pw:
     mobile.goto(target + "#elektrostatyka"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/el-mobile.png", full_page=True)
     assert not errors, errors
-    print(f"OK elektrostatyka: {checked} podzadań sprawdzonych kluczem, {imgs} ilustracji")
+    print(f"OK elektrostatyka: {checked} podzadań sprawdzonych kluczem, {imgs} ilustracji, {figs} rysunków teorii")
     browser.close()
