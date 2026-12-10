@@ -106,8 +106,8 @@ def blocks(lines):
 
 
 def convert(text):
-    intros = [None] * 9
-    parts = re.split(r"^## Temat (\d)[ \t]*(.*)$", text, flags=re.M)
+    intros = [None] * 12
+    parts = re.split(r"^## Temat (\d+)[ \t]*(.*)$", text, flags=re.M)
     for n, title, body in zip(parts[1::3], parts[2::3], parts[3::3]):
         intros[int(n) - 1] = {"title": title.strip(), "html": blocks(body.splitlines())}
     return intros

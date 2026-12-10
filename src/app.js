@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
+const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -142,6 +142,16 @@ function drawHero(name="Termodynamika"){
     c.strokeStyle="#bc9dff";c.lineWidth=3;c.beginPath();c.moveTo(112,40);c.lineTo(190,40);c.stroke();
     c.beginPath();c.moveTo(190,40);c.lineTo(180,34);c.lineTo(180,46);c.closePath();c.fillStyle="#bc9dff";c.fill();
     c.font="italic 24px Georgia";c.fillStyle="#ddd0f4";c.fillText("y",42,30);c.fillText("x",611,224);return;
+  }
+  if(name==="Bryła sztywna"){
+    const cx=300,cy=112,r=78;
+    c.strokeStyle="#b49af2";c.lineWidth=1.6;c.beginPath();c.moveTo(67,198);c.lineTo(615,198);c.stroke();
+    c.strokeStyle="#85e1ba";c.lineWidth=3;c.beginPath();c.arc(cx,cy,r,0,Math.PI*2);c.stroke();
+    c.lineWidth=1.6;[0.5,0.5+Math.PI/2].forEach(a=>{c.beginPath();c.moveTo(cx+r*Math.cos(a),cy+r*Math.sin(a));c.lineTo(cx-r*Math.cos(a),cy-r*Math.sin(a));c.stroke();});
+    const vec=(x,y,dx)=>{c.strokeStyle=c.fillStyle="#bc9dff";c.lineWidth=3;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx-10,y);c.stroke();c.beginPath();c.moveTo(x+dx,y);c.lineTo(x+dx-12,y-6);c.lineTo(x+dx-12,y+6);c.closePath();c.fill();};
+    vec(cx,cy-r,200);vec(cx,cy,100);
+    [[cx,cy],[cx,cy+r],[cx,cy-r]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.fillStyle="#bc9dff";c.fill();});
+    c.font="italic 24px Georgia";c.fillStyle="#ddd0f4";c.fillText("2v",cx+176,cy-r-12);c.fillText("v",cx+80,cy-10);c.fillText("ω",cx-34,cy-24);return;
   }
   curve([[112,170],[223,82],[427,82],[552,32]],"#bc9dff");
   curve([[112,170],[223,132],[427,132],[552,63]],"#85e1ba");
