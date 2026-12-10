@@ -23,7 +23,7 @@ function applyTheme(theme){
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
+const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"},{name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII"}];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -180,6 +180,14 @@ function drawHero(name="Termodynamika"){
     const ang=Math.atan2(uy,ux);c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-12*Math.cos(ang-0.4),ey-12*Math.sin(ang-0.4));c.lineTo(ex-12*Math.cos(ang+0.4),ey-12*Math.sin(ang+0.4));c.closePath();c.fill();
     c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fill();
     c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("M",cx-f-10,cy+36);c.fillText("m",px-30,py-10);c.fillText("F",ex+8,ey+20);return;
+  }
+  if(name==="Elektrostatyka"){
+    const P=[200,118],N=[480,118];
+    c.strokeStyle=cCke;c.lineWidth=2;
+    [-90,-55,-25,0,25,55,90].forEach(h=>{c.beginPath();c.moveTo(P[0]+22,P[1]+Math.sign(h)*Math.min(14,Math.abs(h)/5));c.quadraticCurveTo(340,P[1]+h*1.25,N[0]-22,N[1]+Math.sign(h)*Math.min(14,Math.abs(h)/5));c.stroke();});
+    c.beginPath();c.moveTo(346,118+0);c.lineTo(334,111);c.lineTo(334,125);c.closePath();c.fillStyle=cCke;c.fill();
+    [[P,"+",cHeat],[N,"−",cAxis]].forEach(([q,s,col])=>{c.beginPath();c.arc(...q,20,0,Math.PI*2);c.fillStyle=col;c.fill();c.fillStyle="#FCFBF8";c.font="bold 26px Georgia";c.textAlign="center";c.fillText(s,q[0],q[1]+9);c.textAlign="start";});
+    return;
   }
   if(name==="Drgania"){
     const pts=Array.from({length:111},(_,i)=>[67+i*5,108-78*Math.sin(i*5/88)*Math.exp(-i*5/1400)]);
