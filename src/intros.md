@@ -3279,3 +3279,473 @@ Jak zmieni się odstęp między dwiema liniami w jednostkach długości fali, je
 Odpowiedź:
 Odstęp także wzrośnie o 10%, ponieważ obie długości i ich różnica zostaną pomnożone przez 1,1.
 :::
+
+## Temat 16
+
+### 1.1 Położenie równowagi i siła harmoniczna
+
+:::pytanie
+Membranę modelowego głośnika odchylono od jej położenia spoczynkowego i puszczono. Czy musi zatrzymać się natychmiast po powrocie do położenia spoczynkowego?
+Odpowiedź:
+Nie. W chwili powrotu może mieć niezerową prędkość, więc na skutek bezwładności przemieści się dalej.
+:::
+
+W ruchu drgającym ciało porusza się na przemian po obu stronach położenia równowagi. W tym położeniu siła wypadkowa wzdłuż osi drgań jest zerowa. W modelu głośnika sprężyste zawieszenie membrany odkształca się podczas ruchu, a jego siła przeciwdziała wychyleniu. Pomijamy wymuszenie, opory i nieliniowość zawieszenia.
+
+Wybieramy oś x skierowaną w prawo. Jej początek umieszczamy w położeniu równowagi. Wychylenie x jest współrzędną ze znakiem. Amplituda A to największa wartość |x|, a nie odległość między skrajnymi położeniami.
+
+Ruch jest harmoniczny, jeśli współrzędna siły wypadkowej spełnia zależność:
+
+F_{w x} = −kx
+
+k > 0 oznacza współczynnik proporcjonalności o jednostce N/m. Dla poziomego układu z idealną sprężyną jest to jej współczynnik sprężystości. Znak minus wskazuje przeciwny zwrot siły i wychylenia. Siła sprężystości sprężyny ma wartość F_s = k|Δl|, gdzie Δl jest zmianą jej długości względem długości swobodnej. Prawo obowiązuje w zakresie liniowej sprężystości.
+
+:::rysunek d-membrana
+Trzy położenia membrany zawieszonej na sprężystym zawieszeniu między dwiema ramami: x = −4 cm, siła wypadkowa skierowana w prawo; x = 0, siła wypadkowa równa zeru; x = +2 cm, siła wypadkowa skierowana w lewo i o połowę krótsza niż przy x = −4 cm.
+:::
+
+**Przykład rozwiązany**
+
+Zawieszenie membrany ma efektywny współczynnik k = 150 N/m. Wychylenie membrany wynosi +12 mm.
+
+1. x = +0,012 m.
+2. F_{w x} = −150·0,012 N = −1,8 N.
+3. Siła ma wartość 1,8 N i jest skierowana w lewo, ku równowadze.
+
+:::dlaczego Siła wypadkowa
+W położeniu równowagi mogą działać niezerowe siły, które się równoważą. Wyrażenie −kx opisuje wypadkową wzdłuż osi drgań, niekoniecznie jedną z sił działających na ciało.
+:::
+
+:::pytanie
+Prowadnica membrany jest ustawiona pionowo. Po włączeniu stałego dodatkowego oddziaływania położenie równowagi się przesuwa. Czy początek osi używanej w równaniu F_{w x} = −kx może pozostać bez zmiany?
+Odpowiedź:
+Nie, jeżeli x ma nadal oznaczać wychylenie od równowagi. Początek trzeba przenieść do nowego położenia równowagi lub jawnie odjąć jego współrzędną.
+:::
+
+### 1.2 Amplituda, okres i faza
+
+:::pytanie
+Dwa elementy drgają z jednakowym okresem, ale jeden pokonuje większy zakres położeń. Czy w każdej sekundzie wykonują różną liczbę drgań?
+Odpowiedź:
+Nie. Okres określa czas pełnego cyklu, natomiast amplituda zakres wychyleń.
+:::
+
+Pełne drganie to powrót do tego samego stanu ruchu: tego samego położenia i tej samej prędkości. Okres T wyrażamy w sekundach, częstotliwość f w hercach (Hz = 1/s), a częstość kołową ω w rad/s.
+
+f = 1/T
+
+ω = 2πf = 2π/T
+
+Dla membrany wychylonej początkowo w prawo do x = A i puszczonej bez prędkości:
+
+x(t) = A cos(ωt)
+
+Gdy stan początkowy jest inny, dodajemy fazę początkową φ, wyrażoną w radianach: x(t) = A cos(ωt + φ). Dwa drgania o tej samej częstości mają fazy zgodne, gdy różnica faz jest wielokrotnością 2π; przeciwne, gdy jest nieparzystą wielokrotnością π. Odpowiada to przesunięciom czasu odpowiednio o całkowitą liczbę okresów i o nieparzystą liczbę połówek okresu.
+
+**Przykład rozwiązany**
+
+Punkt membrany drga z częstotliwością 5 Hz. Druga identyczna membrana ma tę samą częstotliwość, lecz jej ruch jest opóźniony o 0,05 s.
+
+1. T = 1/5 s = 0,20 s.
+2. ω = 2π·5 rad/s = 10π rad/s.
+3. Opóźnienie wynosi T/4. Różnica faz drugiej względem pierwszej to −π/2 rad (modulo 2π).
+
+:::rysunek d-fazy
+Wykres wychylenia x od czasu dla dwóch drgań o amplitudzie 6 mm i okresie 0,2 s. Krzywa A ma maksimum w chwili 0, krzywa B w chwili 0,05 s; przesunięcie między maksimami wynosi T/4.
+:::
+
+:::dlaczego Powrót do tego samego stanu
+To samo położenie może wystąpić dwukrotnie w jednym okresie, ale z przeciwnymi zwrotami prędkości. Sam powrót do tej samej współrzędnej nie musi oznaczać pełnego cyklu.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Dwie membrany mają częstotliwość 4 Hz i różnicę faz π.
+
+:::pytanie
+Uzupełnij T = 1/… s i Δt = T/… . Jakie jest najmniejsze dodatnie przesunięcie czasowe odpowiadające przeciwnej fazie?
+Odpowiedź:
+T = 0,25 s, Δt = T/2 = 0,125 s.
+:::
+
+:::pytanie
+Dwa oscylatory mają początkowo zgodne fazy, lecz różne częstotliwości. Czy będą stale drgały w zgodnych fazach?
+Odpowiedź:
+Nie. Ich fazy zmieniają się w różnych tempach.
+:::
+
+### 1.3 Położenie, prędkość i przyspieszenie
+
+:::pytanie
+Dlaczego membrana może poruszać się w prawo, mimo że działająca na nią siła wypadkowa jest skierowana w lewo?
+Odpowiedź:
+Siła określa zmianę prędkości, a nie jej aktualny zwrot. Membrana poruszająca się w prawo pod wpływem siły skierowanej w lewo zwalnia.
+:::
+
+Prędkość jest tempem zmiany położenia, a przyspieszenie tempem zmiany prędkości. Dla tej samej konwencji fazowej:
+
+x(t) = A cos(ωt + φ)
+
+v_x(t) = −ωA sin(ωt + φ)
+
+a_x(t) = −ω²A cos(ωt + φ)
+
+v_max = ωA, a_max = ω²A, a_x = −ω²x
+
+v_max i a_max są dodatnimi wartościami maksymalnymi, natomiast v_x i a_x mogą mieć oba znaki. Przyspieszenie i wychylenie mają przeciwne fazy, a prędkość jest przesunięta względem wychylenia o ćwierć cyklu. Z II zasady dynamiki m·a_x = F_{w x}, więc ω² = k/m dla oscylatora o masie m pod działaniem F_{w x} = −kx.
+
+| Faza ωt przy φ = 0 | x/A | v_x/v_max | a_x/a_max |
+| --- | ---: | ---: | ---: |
+| 0 | 1 | 0 | −1 |
+| π/2 | 0 | −1 | 0 |
+| π | −1 | 0 | 1 |
+| 3π/2 | 0 | 1 | 0 |
+| 2π | 1 | 0 | −1 |
+
+:::rysunek d-wykresy-faza
+Trzy wykresy od t/T = 0 do 1,25: x/A zaczyna od 1, v_x/v_max od 0 i maleje do −1 w chwili T/4, a_x/a_max zaczyna od −1. Krzywe są przesunięte względem siebie o ćwierć okresu.
+:::
+
+**Przykład rozwiązany**
+
+Membrana drga z amplitudą 4 mm i częstością kołową 50 rad/s. W pewnej chwili x = +2 mm. Obliczamy współrzędną przyspieszenia w tej chwili i wartość maksymalną prędkości wynikającą z amplitudy.
+
+1. x = 0,002 m; A = 0,004 m.
+2. a_x = −50²·0,002 m/s² = −5 m/s².
+3. v_max = 50·0,004 m/s = 0,20 m/s.
+
+:::dlaczego Nachylenie wykresu
+Na wykresie x(t) znak nachylenia stycznej określa zwrot prędkości. Na wykresie v_x(t) znak nachylenia stycznej określa zwrot przyspieszenia. Wartość odczytana z osi pionowej i nachylenie wykresu to różne informacje.
+:::
+
+**Analiza błędu**
+
+Dla tej samej membrany ktoś obliczył a_x = +5 m/s², używając a_x = ω²x.
+
+:::pytanie
+Co jest niezgodne z mechanizmem ruchu?
+Odpowiedź:
+Pominięto znak minus. Przy dodatnim wychyleniu przyspieszenie skierowane jest ku mniejszym współrzędnym, więc a_x = −5 m/s².
+:::
+
+:::pytanie
+W innym urządzeniu x(t) = 0,008 cos(20t + π/3) m, gdzie t podano w sekundach. Wyznacz x(0) oraz v_x(0), używając √3 ≈ 1,732.
+Odpowiedź:
+x(0) = 0,004 m, v_x(0) = −0,08√3 m/s ≈ −0,139 m/s. Membrana porusza się ku równowadze.
+:::
+
+## Temat 17
+
+### 2.1 Wydłużenie sprężyny i położenie równowagi
+
+:::pytanie
+Na pionowo zawieszonym sprężystym elemencie umieszczono lampę. Czy nieruchoma lampa musi znajdować się na końcu nierozciągniętej sprężyny?
+Odpowiedź:
+Nie. Sprężyna wydłuża się tak, by jej siła równoważyła ciężar lampy.
+:::
+
+W modelu pionowego zawieszenia pomijamy masę sprężyny i opory. Przyjmujemy oś y skierowaną w górę, początek w położeniu równowagi. Wydłużenie równowagowe Δl_0 mierzymy od długości swobodnej l_0. Gdy sprężyna pozostaje rozciągnięta, jej aktualne wydłużenie to Δl = Δl_0 − y. Działają dwie siły: sprężystości ku górze i ciężkości ku dołowi.
+
+F_{s y} = k(Δl_0 − y), F_{g y} = −mg
+
+W równowadze kΔl_0 = mg, stąd F_{w y} = −ky. Jeżeli położenie opisuje współrzędna z o innym początku, a równowaga znajduje się przy z_0, wychylenie wynosi z − z_0 i F_{w z} = −k(z − z_0), dla osi skierowanej w górę. Wykresy współrzędnych sił są liniowe w modelu Hooke'a: ciężar ma wykres poziomy, a siła wypadkowa znika w równowadze.
+
+:::rysunek d-sprezyna-pionowa
+Lampa na pionowej sprężynie w równowadze. Długość swobodna sprężyny 20 cm, wydłużenie w równowadze 10 cm. Na lampę działają siła sprężystości skierowana w górę i siła grawitacji skierowana w dół, o równych długościach.
+:::
+
+**Przykład rozwiązany**
+
+Pozioma sprężyna ma długość swobodną 18 cm. Pod działaniem siły rozciągającej o wartości 6 N osiąga w stanie statycznym długość 21 cm. Wyznaczamy jej współczynnik i przewidujemy długość przy sile 10 N.
+
+1. Δl = 0,21 m − 0,18 m = 0,03 m.
+2. k = 6/0,03 N/m = 200 N/m.
+3. Nowe wydłużenie: Δl = 10/200 m = 0,05 m. Długość: 23 cm.
+
+:::dlaczego Wydłużenie i wychylenie
+Wydłużenie mierzymy od długości swobodnej. Wychylenie mierzymy od położenia równowagi danego układu. W pionowym zawieszeniu równowaga zwykle nie pokrywa się z końcem sprężyny o długości swobodnej.
+:::
+
+:::pytanie
+Pozioma sprężyna o k = 200 N/m zostaje ściśnięta o 15 mm. Jaką wartość ma siła sprężystości i czy przeciwdziała dalszemu ściskaniu?
+Odpowiedź:
+F_s = 200·0,015 N = 3 N. Tak, sprężyna dąży do odzyskania długości swobodnej.
+:::
+
+### 2.2 Okres oscylatora sprężynowego
+
+:::pytanie
+Dwa jednakowe sprężyste zawieszenia obciążono przedmiotami o różnych masach. Który układ będzie wolniej drgał, jeśli obie sprężyny pracują liniowo?
+Odpowiedź:
+Układ o większej masie; przy tym samym wychyleniu ta sama siła powoduje mniejsze przyspieszenie.
+:::
+
+Dla idealnego oscylatora o masie m i współczynniku sprężystości k z II zasady dynamiki wynika ω² = k/m. Stąd:
+
+T = 2π√(m/k)
+
+Okres nie zależy od amplitudy w modelu liniowym. Na pionowej sprężynie stałe g zmienia położenie równowagi, lecz nie współczynnik przywracający k, dlatego nie wpływa bezpośrednio na okres. Warunek równowagi mg = kΔl_0 można połączyć z równaniem okresu, jeśli masy lub k nie znamy. W rzeczywistym układzie masa sprężyny i nieliniowość mogą zmienić ten wynik.
+
+**Przykład rozwiązany**
+
+W poziomym czujniku drgań zmieniono masę ruchomej części z 0,20 kg na 0,80 kg, a sprężystość zawieszenia pozostawiono niezmienioną. Pierwotny okres wynosił 0,30 s.
+
+1. Stosunek okresów wynosi T_B/T_A = √(m_B/m_A).
+2. √(0,80/0,20) = 2.
+3. T_B = 2·0,30 s = 0,60 s.
+
+**Przykład częściowo rozwiązany**
+
+Dla tego samego czujnika po wymianie sprężystego zawieszenia na inne, o współczynniku k_B = 16k_A, masa nie ulega zmianie. Okres początkowy wynosi 0,40 s.
+
+:::pytanie
+Uzupełnij T_B/T_A = √(k_A/…) i oblicz T_B.
+Odpowiedź:
+T_B/T_A = √(k_A/k_B) = 1/4, więc T_B = 0,10 s.
+:::
+
+:::dlaczego Zależność od parametrów
+Czterokrotny wzrost masy powoduje dwukrotny wzrost okresu, nie czterokrotny. Czterokrotny wzrost k przy tej samej masie skraca okres dwukrotnie.
+:::
+
+:::pytanie
+W czujniku o okresie 0,60 s zwiększono sztywność zawieszenia dziewięciokrotnie przy niezmienionej masie. Ile wynosi nowy okres?
+Odpowiedź:
+0,60/√9 s = 0,20 s.
+:::
+
+### 2.3 Wahadło matematyczne
+
+:::pytanie
+Dwie niewielkie kulki o różnej masie wiszą na nieważkich, nierozciągliwych niciach tej samej długości. Czy przy małych wychyleniach cięższa musi szybciej wracać do równowagi?
+Odpowiedź:
+Nie. W modelu wahadła zarówno siła przywracająca, jak i bezwładność są proporcjonalne do masy.
+:::
+
+Wahadło matematyczne to punkt materialny na nieważkiej, nierozciągliwej nici o długości l, zawieszonej w nieruchomym punkcie. Składowa ciężaru styczna do toru ma wartość ze znakiem −mg sin θ, gdzie θ to kąt wychylenia w radianach. Dla |θ| znacznie mniejszego od 1 rad przybliżenie sin θ ≈ θ daje ruch prawie harmoniczny wzdłuż łuku. Wtedy:
+
+T = 2π√(l/g)
+
+Okres zależy od długości i g, a nie od masy. W praktycznym doświadczeniu wychylenia rzędu kilku stopni pozwalają dobrze stosować przybliżenie małych drgań. Długość mierzymy do środka masy kulki, nie tylko do końca nici.
+
+:::rysunek d-wahadlo
+Wahadło o długości 100 cm wychylone o kąt θ = 8° od pionu. Na kulkę działają siła grawitacji pionowo w dół i siła naciągu nici wzdłuż nici ku punktowi O; składowa styczna F_t jest prostopadła do nici i skierowana ku położeniu równowagi.
+:::
+
+**Przykład rozwiązany**
+
+W zegarze wahadłowym projektowany okres małych drgań wynosi 2,00 s. Wyznaczamy długość wahadła przy g = 9,81 m/s².
+
+1. T² = 4π²l/g.
+2. l = gT²/(4π²) = 9,81·4/(4π²) m ≈ 0,994 m.
+3. Długość wynosi około 99,4 cm.
+
+:::pytanie
+Na planecie o g równym jednej czwartej ziemskiego wahadło ma tę samą długość co na Ziemi. Jak zmieni się okres?
+Odpowiedź:
+Wzrośnie dwukrotnie, ponieważ T jest odwrotnie proporcjonalny do √g.
+:::
+
+### 2.4 Pomiar okresu i przyspieszenia ziemskiego
+
+:::pytanie
+Dlaczego pomiar czasu wielu pełnych cykli zwykle daje lepszy wynik niż pomiar czasu jednego cyklu tym samym stoperem?
+Odpowiedź:
+Błąd związany z uruchomieniem i zatrzymaniem stopera rozkłada się na wiele cykli. Jego wpływ na wynik pojedynczego okresu jest mniejszy.
+:::
+
+W pomiarze n pełnych drgań okres wynosi T = t_n/n, gdzie t_n to całkowity czas. Liczymy powroty do tego samego położenia z tym samym zwrotem ruchu. Powtarzamy pomiar i obliczamy średnią z uzyskanych okresów. Dla tej samej liczby n można najpierw uśrednić czasy całkowite. Uśrednianie ogranicza wpływ rozrzutu przypadkowego, ale nie usuwa błędów systematycznych, np. źle zmierzonej długości.
+
+W doświadczeniu z wahadłem matematycznym mierzymy l i T. Po podniesieniu równania okresu do kwadratu możemy wyznaczyć g. Można także dla różnych długości sporządzić wykres T²(l): w modelu małych drgań współczynnik kierunkowy wynosi 4π²/g, a idealna prosta przechodzi przez początek układu. W doświadczeniu ze sprężyną można wykorzystać wspólną zależność okresu i wydłużenia równowagowego od m/k. Wyznaczanie g wahadłem jest doświadczeniem wskazanym w PP 2024 (V.8e).
+
+**Przykład rozwiązany**
+
+Czujnik rejestruje automatycznie kolejne pełne cykle drgań. W trzech seriach otrzymano okresy 0,96 s, 1,02 s i 1,02 s. Średni okres wynosi (0,96 + 1,02 + 1,02)/3 s = 1,00 s. Rozstęp wyników wynosi 1,02 − 0,96 = 0,06 s; nie jest automatycznie niepewnością średniej.
+
+**Przykład rozwiązany**
+
+Z pomiarów dla różnych długości wahadła otrzymano prostą T²(l) o współczynniku kierunkowym 4,00 s²/m. Z zależności T² = (4π²/g)·l wynika g = 4π²/(4,00 s²/m) = π² m/s² ≈ 9,87 m/s².
+
+:::rysunek d-pomiar-wahadla
+Wykres T² od długości l: punkty (0,25 m; 1 s²), (0,5; 2), (0,75; 3), (1; 4) leżą na prostej przez początek układu. Trójkąt nachylenia: Δl = 0,75 m, Δ(T²) = 3,00 s².
+:::
+
+:::pytanie
+W pomiarze okresu wahadła ktoś uruchamia stoper przy przejściu przez równowagę w prawo i kończy liczenie przy pierwszym przejściu przez równowagę w lewo, traktując to jako pełne drganie. Jaki jest skutek?
+Odpowiedź:
+Zmierzony odcinek trwa pół okresu. Przy takiej pomyłce oszacowanie okresu byłoby dwukrotnie za małe.
+:::
+
+### 2.5 Drgania wymuszone i rezonans
+
+:::pytanie
+Huśtawkę można rozbujać niewielkimi pchnięciami. Czy ich rytm jest obojętny?
+Odpowiedź:
+Nie. Pchnięcia odpowiednio zsynchronizowane z ruchem skuteczniej przekazują energię.
+:::
+
+Drgania swobodne zachodzą po początkowym wychyleniu lub nadaniu prędkości, bez późniejszego okresowego wymuszenia. W rzeczywistym układzie opory zmniejszają amplitudę. Drgania wymuszone powstają pod działaniem okresowo zmiennej siły zewnętrznej. Gdy częstotliwość wymuszenia jest bliska częstotliwości własnej słabo tłumionego układu, amplituda odpowiedzi może znacznie wzrosnąć: jest to rezonans mechaniczny. Tłumienie ogranicza wzrost amplitudy, a dokładne położenie maksimum zależy od tłumienia i rodzaju wymuszenia.
+
+**Przykład rozwiązany**
+
+Dwa wahadła o jednakowej długości są słabo połączone wspólną elastyczną podporą. Rozkołysanie pierwszego może spowodować znaczny wzrost amplitudy drugiego: podpora przekazuje okresowe wymuszenie o częstotliwości bliskiej jego własnej. Wahadła o różnych długościach zwykle nie wykazują tak silnego efektu przy tym samym wymuszeniu.
+
+:::dlaczego Dopływ energii
+Wymuszenie może w kolejnych cyklach zwiększać energię drgań. W stanie ustalonym średnia energia dostarczana w cyklu równoważy energię rozpraszaną przez opory.
+:::
+
+:::pytanie
+Silnik wprawia obudowę urządzenia w niepożądane silne drgania przy jednej prędkości obrotowej. Co może pomóc poza zmniejszeniem siły wymuszającej?
+Odpowiedź:
+Zmiana częstotliwości wymuszenia, zmiana częstotliwości własnej obudowy lub zwiększenie tłumienia.
+:::
+
+## Temat 18
+
+### 3.1 Energia potencjalna sprężystości
+
+:::pytanie
+Sprężynę ściśnięto o pewną odległość, a następnie wydłużono o tę samą odległość względem długości swobodnej. Czy w modelu idealnym zgromadzone energie są różne?
+Odpowiedź:
+Nie. Energia zależy od kwadratu odkształcenia, a nie od jego znaku.
+:::
+
+Podczas powolnego odkształcania sprężyny siła zewnętrzna równoważy siłę sprężystości. Jej wartość rośnie liniowo od zera do k|Δl|. Praca potrzebna do odkształcenia jest polem trójkąta pod wykresem wartości siły od wartości odkształcenia. Przyjmując zerową energię dla długości swobodnej:
+
+E_s = k(Δl)²/2
+
+Energię mierzymy w dżulach. Zależność obowiązuje zarówno dla ściskania, jak i rozciągania w zakresie sprężystości liniowej.
+
+:::rysunek d-energia-sprezyny
+Wykres wartości siły F od odkształcenia u: prosta od (0; 0) do (10 cm; 12 N). Zacieniowany trójkąt pod prostą do u = 6 cm, gdzie F = 7,2 N, przedstawia energię sprężystości E_s.
+:::
+
+**Przykład rozwiązany**
+
+Sprężysty element zatrzasku o k = 120 N/m odkształcono o 6 cm.
+
+1. |Δl| = 0,06 m; końcowa wartość siły to 120·0,06 N = 7,2 N.
+2. E_s = 7,2·0,06/2 J = 0,216 J.
+
+**Analiza błędu**
+
+Ktoś obliczył pracę jako 7,2·0,06 J = 0,432 J.
+
+:::pytanie
+Dlaczego wynik jest dwukrotnie za duży?
+Odpowiedź:
+Użyto końcowej wartości siły dla całej drogi, mimo że siła rosła od zera. Pole pod wykresem jest trójkątem, nie prostokątem.
+:::
+
+:::pytanie
+Jak zmieni się energia sprężystości, jeśli odkształcenie wzrośnie trzykrotnie przy niezmienionym k?
+Odpowiedź:
+Wzrośnie dziewięciokrotnie.
+:::
+
+### 3.2 Przemiany energii oscylatora
+
+:::pytanie
+Czy brak prędkości w skrajnym położeniu oscylatora oznacza brak energii mechanicznej?
+Odpowiedź:
+Nie. W tym położeniu energia kinetyczna jest zerowa, lecz energia potencjalna względem równowagi jest największa.
+:::
+
+Dla poziomego oscylatora sprężynowego o masie m, bez tarcia, przy x mierzonym od długości swobodnej i równowagi, energia mechaniczna jest stała:
+
+E = E_k + E_s = mv_x²/2 + kx²/2 = kA²/2
+
+W skrajnym położeniu cała energia jest potencjalna, a w równowadze kinetyczna. W pionowym oscylatorze trzeba uwzględnić również energię potencjalną ciężkości. Dla współrzędnej y liczonej od równowagi suma obu energii potencjalnych ma postać k(Δl_0 − y)²/2 + mgy = ky²/2 + C, ponieważ kΔl_0 = mg. Po odjęciu stałej C energia drgań ma tę samą postać co w poziomym oscylatorze. Nie oznacza to, że samo wydłużenie sprężyny jest równe wychyleniu y.
+
+:::rysunek d-energia-drgan
+Wykres energii od x/A od −1 do 1: energia potencjalna jest parabolą równą 0 w środku i 1 na krańcach, energia kinetyczna odwrotnie, a energia całkowita jest stała i równa 1.
+:::
+
+**Przykład rozwiązany**
+
+Poziomy mechanizm sprężysty oscyluje z amplitudą 8 cm i energią drgań 0,32 J. Wychylenie w pewnej chwili wynosi −4 cm. Wyznaczamy energie potencjalną i kinetyczną.
+
+1. E_s/E = (x/A)² = (−4/8)² = 1/4.
+2. E_s = 0,32/4 J = 0,08 J.
+3. E_k = E − E_s = 0,24 J.
+
+**Przykład częściowo rozwiązany**
+
+W innym poziomym oscylatorze energia drgań wynosi 0,50 J, a aktualne wychylenie x = 0,6A.
+
+:::pytanie
+Uzupełnij E_k = E[1 − (…)²] i wyznacz energię kinetyczną.
+Odpowiedź:
+E_k = 0,50·[1 − 0,6²] J = 0,32 J.
+:::
+
+:::pytanie
+Jeśli w innym oscylatorze x = A/3, jaką część energii drgań stanowi energia kinetyczna?
+Odpowiedź:
+1 − (1/3)² = 8/9.
+:::
+
+### 3.3 Pęd i ruch względny
+
+:::pytanie
+Dwa wagony jadą po prostym torze w tym samym kierunku. Tylny wagon jedzie szybciej od przedniego. Czy odległość między nimi rośnie?
+Odpowiedź:
+Nie. Tylny wagon zbliża się do przedniego, ponieważ różnica ich prędkości powoduje zmniejszanie odległości.
+:::
+
+Pęd ciała jest wektorem. Przyjmujemy wspólną oś x i sumujemy współrzędne pędów ze znakami. Dla dwóch ciał p_x = m_A·v_A + m_B·v_B. Jeżeli wzdłuż osi brak wypadkowej siły zewnętrznej, p_x jest stały. Wewnętrzne oddziaływanie przez lekką sprężynę zmienia pędy poszczególnych ciał, ale nie ich sumę. Przy pomijalnej masie sprężyny siły na jej końcach mają równe wartości i przeciwne zwroty, niezależnie od mas ciał.
+
+Prędkość ciała B względem A wzdłuż osi to v_{B/A} = v_B − v_A. Jeżeli ciała nie mijają się i oddziałują poprzez umieszczoną między nimi sprężynę, zmiana odległości ich punktów styku jest związana z tą różnicą. W chwili ekstremalnego odkształcenia podczas płynnego ruchu odległość chwilowo przestaje się zmieniać. Nie wynika z tego, że oba ciała spoczywają względem podłoża.
+
+**Przykład rozwiązany**
+
+Dwie platformy na poziomej prowadnicy mają masy 2 kg i 3 kg oraz prędkości +4 m/s i −1 m/s. Wyznaczamy całkowity pęd i prędkość drugiej względem pierwszej.
+
+1. p_x = 2·4 + 3·(−1) kg·m/s = +5 kg·m/s.
+2. v_{B/A} = −1 − 4 m/s = −5 m/s.
+
+:::dlaczego Zwrot pędu
+Pędy o przeciwnych zwrotach częściowo się znoszą. Dodanie ich wartości zamiast współrzędnych dałoby w tym przykładzie 11 kg·m/s, czyli błędny wynik.
+:::
+
+:::pytanie
+Dwa ciała połączone sprężyną mają różne masy. Czy równe wartości działających na nie sił sprężystości oznaczają równe wartości przyspieszeń?
+Odpowiedź:
+Nie. Przy tej samej wartości siły przyspieszenie ciała o większej masie jest mniejsze, jeśli pozostałe siły wzdłuż osi się równoważą.
+:::
+
+### 3.4 Bilans energii układu ze sprężyną
+
+:::pytanie
+Czy w czasie idealnie sprężystego zderzenia suma energii kinetycznych ciał musi być stała w każdej chwili?
+Odpowiedź:
+Nie. W trakcie oddziaływania część energii kinetycznej może przejściowo być energią odkształcenia sprężystego.
+:::
+
+Dla dwóch ciał i lekkiej sprężyny na poziomej powierzchni bez tarcia zachowujemy sumę energii kinetycznych obu ciał i energii sprężystości. Używamy tej samej osi, tego samego układu odniesienia i tych samych dwóch stanów co w bilansie pędu.
+
+E = m_A·v_A²/2 + m_B·v_B²/2 + k(Δl)²/2
+
+W zderzeniu idealnie sprężystym suma energii kinetycznych przed kontaktem i po zakończeniu kontaktu jest jednakowa, o ile sprężyna powróciła do długości swobodnej i nie nastąpiły straty energii. W trakcie kontaktu może być mniejsza. W zderzeniu niesprężystym część energii mechanicznej może przejść w energię wewnętrzną; pęd nadal jest zachowany w izolowanym układzie.
+
+:::rysunek d-bilans-zderzenia
+Słupki energii w trzech chwilach zderzenia sprężystego: przed kontaktem E_k = 1 i E_s = 0, podczas kontaktu E_k = 0,75 i E_s = 0,25, po rozłączeniu E_k = 1 i E_s = 0. Suma w każdej chwili wynosi 1.
+:::
+
+**Przykład rozwiązany**
+
+Pojedynczy ruchomy element o masie 0,40 kg zostaje wypchnięty przez zamocowaną do podłoża sprężynę. W chwili oddzielenia sprężyna oddała mu 0,80 J energii i nie wystąpiły straty. Element początkowo spoczywał.
+
+1. mv²/2 = 0,80 J.
+2. v = √(2·0,80/0,40) m/s = 2 m/s.
+3. Pęd elementu ma wartość 0,80 kg·m/s. Sam element nie jest układem izolowanym: sprężyna przekazuje mu pęd, a mocowanie przekazuje przeciwny popęd podłożu.
+
+:::dlaczego Dobór układu
+Zasada zachowania pędu wymaga uwzględnienia oddziaływań zewnętrznych. Dla dwóch swobodnych ciał sprężyna jest elementem wewnętrznym, ale dla pojedynczego elementu i sprężyny umocowanej do ściany mocowanie może wywierać siłę zewnętrzną.
+:::
+
+:::pytanie
+Po zderzeniu dwóch ciał izolowanych od zewnętrznych sił ich łączna energia kinetyczna zmalała o 3 J, a sprężyna ma znów długość swobodną. Czy zderzenie było idealnie sprężyste i czy całkowity pęd mógł pozostać stały?
+Odpowiedź:
+Nie było idealnie sprężyste. Pęd mógł i w izolowanym układzie musiał pozostać stały; utrata 3 J energii kinetycznej oznacza transfer do innych form energii.
+:::
