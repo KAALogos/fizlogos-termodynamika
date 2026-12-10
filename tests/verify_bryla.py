@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Bryła sztywna", page.title()
     assert page.locator("#section-title").inner_text() == "Bryła sztywna"
-    assert page.locator("#sections button").count() == 3
+    assert page.locator("#sections button").count() == 4
     assert page.locator("#progress").inner_text() == "0 / 18 oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
@@ -83,7 +83,7 @@ with sync_playwright() as pw:
                         imgs += 1
     assert imgs >= 10, imgs
     page.evaluate("goTo(11,'cke4',{scroll:false})")
-    assert "Termodynamika · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
+    assert "Grawitacja · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#progress").inner_text() == "18 / 18 oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})

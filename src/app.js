@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const STORAGE = "fizlogos.termolab.v1";
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
+const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -142,6 +142,18 @@ function drawHero(name="Termodynamika"){
     c.strokeStyle="#bc9dff";c.lineWidth=3;c.beginPath();c.moveTo(112,40);c.lineTo(190,40);c.stroke();
     c.beginPath();c.moveTo(190,40);c.lineTo(180,34);c.lineTo(180,46);c.closePath();c.fillStyle="#bc9dff";c.fill();
     c.font="italic 24px Georgia";c.fillStyle="#ddd0f4";c.fillText("y",42,30);c.fillText("x",611,224);return;
+  }
+  if(name==="Grawitacja"){
+    const cx=340,cy=112,a=210,b=82,f=Math.sqrt(a*a-b*b);
+    c.strokeStyle="#85e1ba";c.lineWidth=3;c.beginPath();c.ellipse(cx,cy,a,b,0,0,Math.PI*2);c.stroke();
+    c.beginPath();c.arc(cx-f,cy,9,0,Math.PI*2);c.fillStyle="#ddd0f4";c.fill();
+    const t=2.2,px=cx+a*Math.cos(t),py=cy-b*Math.sin(t);
+    c.setLineDash([5,6]);c.strokeStyle="#b49af2";c.lineWidth=1.6;c.beginPath();c.moveTo(cx-f,cy);c.lineTo(px,py);c.stroke();c.setLineDash([]);
+    const ux=cx-f-px,uy=cy-py,L=Math.hypot(ux,uy),ex=px+60*ux/L,ey=py+60*uy/L;
+    c.strokeStyle=c.fillStyle="#bc9dff";c.lineWidth=3;c.beginPath();c.moveTo(px,py);c.lineTo(ex,ey);c.stroke();
+    const ang=Math.atan2(uy,ux);c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-12*Math.cos(ang-0.4),ey-12*Math.sin(ang-0.4));c.lineTo(ex-12*Math.cos(ang+0.4),ey-12*Math.sin(ang+0.4));c.closePath();c.fill();
+    c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fill();
+    c.font="italic 24px Georgia";c.fillStyle="#ddd0f4";c.fillText("M",cx-f-10,cy+36);c.fillText("m",px-30,py-10);c.fillText("F",ex+8,ey+20);return;
   }
   if(name==="Bryła sztywna"){
     const cx=300,cy=112,r=78;
