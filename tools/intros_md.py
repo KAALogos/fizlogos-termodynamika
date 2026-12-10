@@ -22,13 +22,18 @@ OUT = ROOT / "src" / "intros.js"
 SUB = re.compile(r"_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)")
 
 
+SUP = re.compile(r"\^\{([^}]+)\}")
+
+
 def plain(text):
+    text = SUP.sub(lambda m: "^" + (m.group(1) if len(m.group(1)) == 1 else f"({m.group(1)})"), text)
     return SUB.sub(lambda m: m.group(1) or m.group(2), text)
 
 
 def inline(text):
     text = html.escape(text, quote=False)
     text = SUB.sub(lambda m: f"<sub>{m.group(1) or m.group(2)}</sub>", text)
+    text = SUP.sub(r"<sup>\1</sup>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", text)
     return text

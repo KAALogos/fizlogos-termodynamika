@@ -2713,3 +2713,569 @@ Nie. Równowaga obrotowa zależy od sumy momentów sił. Ta sama energia kinetyc
 **Doświadczenie – III.8b**
 
 Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: wirnik o większym I ma mniejsze |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności bez kopiowania doświadczenia egzaminacyjnego.
+
+## Temat 13
+
+### 1.1 Oddziaływanie grawitacyjne i odległość
+
+:::pytanie
+Czy dwa swobodnie unoszące się w przestrzeni kamienie przyciągają się, jeśli w pobliżu nie ma żadnej planety?
+Odpowiedź:
+Tak. Każde dwa ciała mające masę oddziałują grawitacyjnie, choć dla niewielkich mas to oddziaływanie jest bardzo słabe.
+:::
+
+Grawitacja jest oddziaływaniem przyciągającym. Dwie masy punktowe przyciągają się siłami o takich samych wartościach i przeciwnych zwrotach. Każda siła działa na inne ciało. Wartość siły wynosi:
+
+F_g = GMm/r²
+
+G = 6,674·10^{−11} N·m²/kg², M i m są masami ciał, r jest odległością między nimi. Dla rozłącznych ciał o sferycznie symetrycznych rozkładach mas używamy odległości między ich środkami. Dla ciała w odległości h od powierzchni planety o promieniu R zachodzi r = R + h. Nie stosujemy tego wzoru z całkowitą masą planety do punktu wewnątrz niej.
+
+:::rysunek g-sila-centralna
+Dwa ciała o masach M i m, których środki są odległe o r = 6 m. Na każde ciało działa siła grawitacji skierowana ku drugiemu: F_m na ciało M, F_M na ciało m; obie strzałki mają jednakową długość.
+:::
+
+**Przykład rozwiązany**
+
+Dwie małe kule o masach 20 kg i 30 kg mają środki oddalone o 2 m. Wyznacz wartość siły działającej na pierwszą kulę.
+
+1. Odległość mierzymy między środkami kul.
+2. F_g = 6,674·10^{−11}·20·30/2² N.
+3. F_g = 1,0011·10^{−8} N ≈ 1,00·10^{−8} N. Na drugą kulę działa siła o tej samej wartości, skierowana przeciwnie.
+
+:::dlaczego Siły wzajemnego oddziaływania
+Większa masa nie oznacza większej siły działającej na mniejsze ciało w tej samej parze. Siły mają równe wartości zgodnie z III zasadą dynamiki, ale przyspieszenia mogą być różne, ponieważ masy ciał są różne.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Dwa punktowe ciała o masach 5 kg i 12 kg oddalono od siebie na 3 m.
+
+:::pytanie
+Uzupełnij F_g = G·5·12/(…) N i oblicz wartość siły.
+Odpowiedź:
+Mianownik wynosi 3² = 9. F_g ≈ 4,45·10^{−10} N.
+:::
+
+:::pytanie
+Dwa ciała przyciągają się w pustej przestrzeni. Czy siły te mogą się wzajemnie równoważyć na jednym z ciał?
+Odpowiedź:
+Nie. Działają na dwa różne ciała.
+:::
+
+### 1.2 Pole grawitacyjne i przyspieszenie
+
+:::pytanie
+Czy ciężki i lekki przedmiot puszczone jednocześnie w próżni w tym samym punkcie pola grawitacyjnego uzyskują różne przyspieszenia?
+Odpowiedź:
+Nie. Przy pominięciu wpływu przedmiotów na źródło pola ich przyspieszenia grawitacyjne są jednakowe.
+:::
+
+Pole grawitacyjne opisuje oddziaływanie źródła na umieszczone w nim ciało próbne. Natężenie pola jest wektorem skierowanym tak jak siła działająca na dodatnią masę próbną; jego wartość γ to siła przypadająca na jednostkę masy. W swobodnym spadku przyspieszenie grawitacyjne g(r) jest równe natężeniu pola.
+
+γ = F_g/m = GM/r² = g(r)
+
+Jednostki N/kg i m/s² są równoważne. Na powierzchni g(R) = GM/R², na wysokości h: g(R+h) = GM/(R+h)². Wartość g zmienia się z miejscem. Ziemskie 9,81 m/s² to przybliżona wartość przy powierzchni, nie stała uniwersalna; pomijamy obrót planety.
+
+:::rysunek g-pole
+Panel A: planeta i punkty w odległościach 1,5R i 3R od jej środka w czterech kierunkach; strzałki natężenia pola skierowane ku środkowi, przy 3R czterokrotnie krótsze niż przy 1,5R. Panel B: wykres γ/g od r/R dla r od R do 4R, krzywa 1/x² przez punkty (1; 1), (2; 0,25), (3; 1/9), (4; 1/16).
+:::
+
+**Przykład rozwiązany**
+
+Sferyczne ciało ma promień 500 km, a przyspieszenie przy jego powierzchni wynosi 0,40 m/s². Wyznacz masę ciała.
+
+1. R = 5·10^{5} m.
+2. Z g(R) = GM/R² wynika M = g(R)R²/G.
+3. M ≈ 1,50·10^{21} kg.
+
+:::dlaczego Przyspieszenie i siła
+Masa ciała próbnego nie występuje w wyniku na przyspieszenie, ponieważ większa siła działająca na większą masę musi rozpędzić proporcjonalnie większą bezwładność. Natężenie pola charakteryzuje źródło pola oraz miejsce, a nie ciało próbne.
+:::
+
+**Analiza błędu**
+
+Dla pola o natężeniu 0,40 N/kg ktoś przypisał ciału o masie 5 kg przyspieszenie 2 m/s². Iloczyn masy i natężenia jest siłą (2 N), nie przyspieszeniem.
+
+:::pytanie
+Dwa przyrządy w tym samym punkcie pola wskazują siły grawitacji 6 N i 15 N. Masa pierwszego wynosi 2 kg. Jaką masę ma drugi?
+Odpowiedź:
+Natężenie pola to 6/2 = 3 N/kg, zatem masa drugiego wynosi 15/3 = 5 kg.
+:::
+
+### 1.3 Ruch po orbicie kołowej
+
+:::pytanie
+Czy satelita poruszający się po okręgu ze stałą wartością prędkości ma stały wektor prędkości?
+Odpowiedź:
+Nie. Wektor prędkości zmienia kierunek, choć jego wartość pozostaje stała.
+:::
+
+Jeżeli małe ciało obiega znacznie masywniejsze ciało po orbicie kołowej wyłącznie pod wpływem grawitacji, siła grawitacji pełni rolę siły dośrodkowej. Nie jest to dodatkowa siła. Wektor prędkości jest styczny do okręgu, a wektor przyspieszenia skierowany do środka.
+
+GMm/r² = mv²/r
+
+v = √(GM/r), a_d = v²/r, v = 2πr/T
+
+T = 2π√(r³/(GM))
+
+T to okres obiegu, r to promień orbity, M to masa centralna. Pierwsza prędkość kosmiczna v_I = √(GM/R) jest prędkością hipotetycznej orbity kołowej tuż przy powierzchni nieobracającej się planety, z pominięciem atmosfery i przeszkód terenowych.
+
+:::rysunek g-orbita-kolowa
+Planeta o środku O i promieniu R; satelita S na orbicie kołowej o promieniu r. Prędkość v jest styczna do orbity, a siła grawitacji F_g i przyspieszenie dośrodkowe a_d są skierowane od S ku O. Łuk pokazuje obieg przeciwnie do ruchu wskazówek zegara.
+:::
+
+**Przykład rozwiązany**
+
+Niewielki obiekt porusza się po orbicie kołowej o promieniu 4·10^{6} m z prędkością 2 km/s. Jaką drogę przebywa w ciągu 100 s?
+
+1. Ruch po okręgu jest jednostajny, a droga jest długością łuku, nie cięciwy.
+2. s = vt = 2000·100 m = 200 000 m = 200 km.
+3. Długość pełnego okręgu jest znacznie większa, więc obiekt pokonał tylko fragment orbity.
+
+:::dlaczego Ruch bez napędu
+W próżni nie trzeba dostarczać energii do podtrzymywania idealnej orbity kołowej. Siła grawitacji jest prostopadła do chwilowego przemieszczenia, więc zmienia kierunek prędkości, a nie jej wartość.
+:::
+
+:::pytanie
+Na orbicie kołowej ciało porusza się przeciwnie do ruchu wskazówek zegara. Gdy znajduje się dokładnie nad środkiem planety na rysunku, w którą stronę skierowana jest jego prędkość?
+Odpowiedź:
+Poziomo w lewo. Przyspieszenie jest wtedy skierowane pionowo w dół.
+:::
+
+### 1.4 Okres obiegu i orbita geostacjonarna
+
+:::pytanie
+Czy satelita o okresie obiegu równym okresowi obrotu Ziemi musi pozostawać nad tym samym punktem jej powierzchni?
+Odpowiedź:
+Nie. Potrzebna jest również kołowa orbita w płaszczyźnie równika i odpowiedni zwrot obiegu.
+:::
+
+Dla ruchu po okręgu wokół tej samej masy M obowiązuje III prawo Keplera:
+
+T²/r³ = 4π²/(GM)
+
+Dla orbity eliptycznej w miejsce r wchodzi półoś wielka a. Zależność dotyczy ciał obiegających ten sam dominujący obiekt; przy porównaniu różnych mas centralnych prawa nie wolno stosować z tą samą stałą. Satelita geostacjonarny porusza się po kołowej orbicie nad równikiem, w kierunku obrotu Ziemi, z okresem równym dobie gwiazdowej (około 86 164 s). Jego położenie względem powierzchni Ziemi się nie zmienia.
+
+**Przykład rozwiązany**
+
+Wokół planety o parametrze GM = 4,00·10^{14} m³/s² ma krążyć satelita o okresie równym 80 000 s. Wyznacz wymagany promień orbity.
+
+1. T² = 4π²r³/(GM).
+2. r = ∛(GMT²/(4π²)).
+3. r ≈ 4,02·10^{7} m. Jeśli orbita ma być stacjonarna, sama zgodność okresu nie wystarcza: potrzebna jest też odpowiednia płaszczyzna i zwrot ruchu.
+
+:::rysunek g-geostacjonarna
+Widok w płaszczyźnie równika. Panel A: punkt P na powierzchni planety i satelita S leżą na jednym promieniu. Panel B po ćwierci okresu: oba przesunęły się o 90° do położeń P' i S' i nadal leżą na jednym promieniu. Strzałki obrotu planety i obiegu satelity mają ten sam zwrot. Rysunek nie zachowuje skali.
+:::
+
+:::dlaczego Okres i wysokość
+Dla ustalonej masy centralnej okres jest ściśle związany z promieniem orbity. Satelita o odpowiednim okresie na orbicie nachylonej do równika nie pozostaje jednak nad jednym punktem powierzchni.
+:::
+
+:::pytanie
+Satelita ma odpowiedni okres, ale obiega Ziemię w kierunku przeciwnym do jej obrotu. Czy antena ustawiona nieruchomo na powierzchni będzie stale skierowana w jego stronę?
+Odpowiedź:
+Nie. Satelita zmienia położenie względem obracającej się powierzchni.
+:::
+
+### 1.5 Nieważkość i przeciążenie
+
+:::pytanie
+Czy winda spadająca swobodnie może dawać odczucie nieważkości, choć pozostaje blisko powierzchni planety?
+Odpowiedź:
+Tak. Nieważkość wynika z braku nacisku podpory, a nie z zaniku grawitacji.
+:::
+
+Ważenie polega na pomiarze siły nacisku na podporę. Jeżeli ciało i podpora spadają swobodnie z tym samym lokalnym przyspieszeniem, nacisk jest zerowy. W niewielkim pojeździe orbitalnym zarówno jego konstrukcja, jak i pasażerowie znajdują się w swobodnym spadku. Różnice przyspieszeń w rozległym układzie mogą powodować efekty pływowe. Przeciążenie oznacza zwiększony nacisk w stosunku do wartości mg w spoczynku.
+
+Dla ruchu pionowego w przybliżeniu jednorodnym polu, przy osi y w górę:
+
+N − mg = ma_y
+
+N to reakcja poziomej podłogi, gdy ciało zachowuje z nią kontakt.
+
+**Przykład rozwiązany**
+
+Pasażer o masie 60 kg stoi na wadze w kabinie przyspieszającej pionowo w górę z a_y = 2 m/s². Przyjmij g = 9,81 m/s².
+
+1. N = m(g + a_y).
+2. N = 60·11,81 N = 708,6 N.
+3. N jest większe od mg = 588,6 N: pasażer doświadcza przeciążenia.
+
+:::dlaczego Wskazanie wagi
+Waga reaguje na siłę nacisku, a nie bezpośrednio na siłę grawitacji. Podczas swobodnego spadku N = 0 mimo niezerowego mg.
+:::
+
+:::pytanie
+Kabina porusza się pionowo w dół ze stałą prędkością. Czy wskazanie wagi jest mniejsze niż w spoczywającej kabinie?
+Odpowiedź:
+Nie. Przyspieszenie wynosi zero, więc N = mg.
+:::
+
+### 1.6 Energia w polu grawitacyjnym
+
+:::pytanie
+Czy energia potencjalna może być ujemna, mimo że nie istnieje ujemna masa?
+Odpowiedź:
+Tak. Znak energii potencjalnej zależy od wyboru poziomu zerowego; dla grawitacji przyjmujemy zero w nieskończoności.
+:::
+
+Dla ciała o masie m w polu dominującej sferycznej masy M, poza jej wnętrzem, przy E_p(∞) = 0:
+
+E_p = −GMm/r, E_k = mv²/2, E = E_p + E_k
+
+Podczas oddalania E_p rośnie ku zeru, a podczas zbliżania maleje. Jeśli działa tylko grawitacja, E pozostaje stała. Jeżeli działa dodatkowa siła (np. ciąg w modelu o stałej masie), jej praca netto jest zmianą energii mechanicznej W = E_koncowa − E_poczatkowa. Na orbicie kołowej podstawienie v² = GM/r daje E_k = GMm/(2r), E = −GMm/(2r). Na wyższej orbicie kołowej energia mechaniczna jest większa, choć prędkość orbitalna mniejsza. Wzór mgh jest przybliżeniem zmiany energii przy niewielkiej zmianie wysokości w prawie jednorodnym polu.
+
+:::rysunek g-energia
+Wykres energii w jednostkach GMm/R od r/R w zakresie od 1 do 5. Energia potencjalna E_p = −1/x z zaznaczonymi punktami (1; −1), (2; −0,5), (4; −0,25); energia kinetyczna orbit kołowych E_k = 1/(2x); energia całkowita E = −1/(2x). Pozioma przerywana linia oznacza zero energii.
+:::
+
+**Przykład rozwiązany**
+
+Nieruchomy względem planety próbnik jest podtrzymywany w punkcie, gdzie E_p = −9 kJ. Przemieszczono go bardzo powoli do miejsca, gdzie E_p = −5 kJ, i ponownie zatrzymano. Jaką pracę wykonała sama grawitacja?
+
+1. ΔE_p = −5 − (−9) = 4 kJ.
+2. Grawitacja jest siłą zachowawczą, W_g = −ΔE_p.
+3. W_g = −4 kJ. Dodatkowa siła musi wykonać pracę netto +4 kJ, ponieważ zmiana energii kinetycznej wynosi zero.
+
+**Analiza błędu**
+
+Wynik +4 kJ dla pracy grawitacji oznacza pomylenie jej z pracą siły podtrzymującej. Podczas oddalania siła grawitacji jest skierowana przeciwnie do radialnego przemieszczenia.
+
+:::pytanie
+Jeśli ciało spada bez oporu, a jego energia potencjalna maleje o 12 J, jak zmienia się energia kinetyczna?
+Odpowiedź:
+Rośnie o 12 J, ponieważ energia mechaniczna jest zachowana.
+:::
+
+### 1.7 Prędkość ucieczki
+
+:::pytanie
+Czy ciało wyrzucone z powierzchni planety bez dalszego napędu może oddalić się bez ograniczenia, choć siła grawitacji nigdy nie znika w skończonej odległości?
+Odpowiedź:
+Tak. Jeśli początkowa energia mechaniczna jest nieujemna, grawitacja nie musi zatrzymać jego oddalania.
+:::
+
+Prędkość ucieczki w odległości r od środka źródła jest najmniejszą wartością prędkości umożliwiającą oddalenie się do nieskończoności bez dalszego napędu, przy torze nieprzecinającym przeszkód. W granicznym przypadku E = 0 i prędkość w nieskończoności dąży do zera.
+
+mv_esc²/2 − GMm/r = 0
+
+v_esc = √(2GM/r)
+
+Druga prędkość kosmiczna v_II dotyczy powierzchni planety (r = R, bez atmosfery i obrotu). Przy E > 0 ciało może mieć niezerową prędkość graniczną daleko od źródła. Po krótkiej zmianie prędkości przez silnik energia mechaniczna podczas dalszego swobodnego lotu jest stała, ale podczas działania silnika na ogół nie jest zachowana.
+
+**Przykład rozwiązany**
+
+W punkcie startu energia potencjalna próbki o masie 2 kg wynosi −800 J, a jej energia kinetyczna przy wyrzuceniu na zewnątrz wynosi 600 J. Czy oddali się do nieskończoności?
+
+1. E = 600 − 800 = −200 J.
+2. W nieskończoności E_p dąży do zera, a E_k nie może być ujemna.
+3. Nie. Bez dodatkowej energii próbka pozostanie związana grawitacyjnie z ciałem centralnym.
+
+:::dlaczego Granica ucieczki
+Dla E = 0 ciało wciąż może poruszać się w każdym skończonym punkcie toru. Zerowa jest jedynie graniczna wartość jego energii kinetycznej przy odległości dążącej do nieskończoności.
+:::
+
+:::pytanie
+Dwa ciała mają w tym samym punkcie jednakową prędkość skierowaną od planety, ale jedno ma większą masę. Czy tylko cięższe może przekroczyć próg ucieczki?
+Odpowiedź:
+Nie. Prędkość ucieczki nie zależy od masy ciała próbnego w przyjętym modelu.
+:::
+
+## Temat 14
+
+### 2.1 Geometria elipsy i I prawo Keplera
+
+:::pytanie
+Czy środek geometryczny elipsy musi pokrywać się z miejscem, w którym znajduje się gwiazda obiegana przez planetę?
+Odpowiedź:
+Nie. Gwiazda znajduje się w jednym z ognisk elipsy; tylko dla okręgu ogniska pokrywają się ze środkiem.
+:::
+
+W modelu ruchu lekkiego ciała wokół dominującej masy I prawo Keplera opisuje orbitę związaną jako elipsę z masą centralną w jednym ognisku. Elipsę opisują: półoś wielka a, półoś mała b, odległość ogniska od środka c oraz mimośród e.
+
+c = √(a² − b²), e = c/a, 0 ≤ e < 1
+
+r_P = a − c, r_A = a + c, r_P + r_A = 2a
+
+Dla ruchu wokół Słońca skrajne punkty to peryhelium i aphelium; wokół Ziemi perygeum i apogeum. Półoś wielka jest połową długości całej osi wielkiej, a nie odległością od gwiazdy do najdalszego punktu.
+
+:::rysunek g-elipsa
+Elipsa o środku O, półosi wielkiej a = 5 i półosi małej b = 4. Gwiazda w ognisku F, drugie ognisko F' puste, c = 3. Perycentrum P i apocentrum A leżą na osi wielkiej; linie wymiarowe pokazują r_P = 2 i r_A = 8.
+:::
+
+**Przykład rozwiązany**
+
+Projekt modelu orbity ma półosie a = 10 cm i b = 8 cm. Gdzie umieścić lampkę symbolizującą gwiazdę?
+
+1. c = √(10² − 8²) cm = 6 cm.
+2. Lampkę umieszczamy na osi wielkiej 6 cm od środka, w jednym z ognisk.
+3. Mimośród e = 6/10 = 0,6.
+
+**Przykład częściowo rozwiązany**
+
+Model elipsy ma a = 12 cm i e = 0,25.
+
+:::pytanie
+Uzupełnij c = …·12 cm. Oblicz odległość między ogniskami.
+Odpowiedź:
+c = 3 cm, odległość między ogniskami to 2c = 6 cm.
+:::
+
+:::dlaczego Ognisko i środek
+Siła grawitacji jest związana z położeniem źródła pola, a nie z geometrycznym środkiem krzywej. Na elipsie odległość od ogniska zmienia się w czasie.
+:::
+
+:::pytanie
+Co stanie się z położeniem ognisk, gdy mimośród modelu elipsy zmaleje do zera przy stałym a?
+Odpowiedź:
+Oba ogniska zbiegną się w środku, a elipsa stanie się okręgiem.
+:::
+
+### 2.2 Moment pędu i II prawo Keplera
+
+:::pytanie
+Czy siła może być niezerowa i jednocześnie nie wywierać momentu względem wybranego punktu?
+Odpowiedź:
+Tak. Jeśli jej linia działania przechodzi przez ten punkt, ramię siły jest zerowe.
+:::
+
+Siła grawitacji w polu centralnym jest zawsze skierowana do centrum pola, dlatego jej moment względem centrum wynosi zero. Moment pędu punktu materialnego względem tego centrum pozostaje stały jako wektor. Dla ruchu w płaszczyźnie jego wartość wynosi:
+
+L = mrv sin φ = mrv_t
+
+φ to kąt między promieniem wodzącym skierowanym od centrum do ciała a wektorem prędkości, v_t to wartość składowej prędkości prostopadłej do promienia. Jednostka L to kg·m²/s. Przy zachowanym zwrocie obiegu prędkość polowa jest stała:
+
+ΔA/Δt = L/(2m)
+
+W równych odstępach czasu promień wodzący zakreśla równe pola (II prawo Keplera). W skrajnych punktach odległości na elipsie prędkość jest prostopadła do promienia wodzącego i L = mrv. Na całej orbicie wartość prędkości nie jest stała; w perycentrum jest największa, w apocentrum najmniejsza.
+
+:::rysunek g-moment-pedu
+Panel A: ciało w punkcie Q elipsy; promień wodzący r łączy gwiazdę z Q. Prędkość v w Q jest pozioma i rozłożona na składową prostopadłą do promienia v_⊥ i składową radialną v_r; siła F skierowana ku gwieździe. Panel B: dwa zacieniowane wycinki o jednakowym polu, zakreślone w jednakowych czasach, krótki i szeroki przy perycentrum P, długi i wąski przy apocentrum A.
+:::
+
+**Przykład rozwiązany**
+
+Ciało o masie 3 kg jest w pewnej chwili odległe od centrum pola o 20 m. Wartość prędkości wynosi 5 m/s, a kąt między prędkością i promieniem wodzącym 30°.
+
+1. Tylko składowa prostopadła do promienia wnosi wkład do momentu pędu: v_t = 5·sin 30° = 2,5 m/s.
+2. L = 3·20·2,5 = 150 kg·m²/s.
+3. Prędkość polowa wynosi 150/(2·3) = 25 m²/s.
+
+:::dlaczego Ramię siły i składowa prędkości
+Siła radialna nie zmienia momentu pędu względem centrum pola, ale może zmieniać wartość i kierunek prędkości. We wzorze L = mrv sin φ uwzględniamy kąt; zapis mrv jest szczególnym przypadkiem, a nie wzorem dla każdej pozycji na elipsie.
+:::
+
+**Analiza błędu**
+
+Pominięcie sin 30° w przykładzie dałoby 300 kg·m²/s. Ta wartość odpowiadałaby prędkości prostopadłej do promienia, której tutaj nie ma.
+
+:::pytanie
+Ciało porusza się dokładnie wzdłuż prostej przechodzącej przez centrum pola. Jaki jest jego moment pędu względem centrum?
+Odpowiedź:
+Zero, niezależnie od wartości prędkości i od tego, czy ciało zbliża się, czy oddala.
+:::
+
+### 2.3 III prawo Keplera dla różnych orbit
+
+:::pytanie
+Czy dwie elipsy o jednakowej półosi wielkiej wokół tej samej gwiazdy mogą mieć różne mimośrody, ale taki sam okres?
+Odpowiedź:
+Tak. W modelu Keplera okres zależy od półosi wielkiej i masy centralnej, a nie od mimośrodu.
+:::
+
+III prawo Keplera dla orbity związanej w polu dominującej masy M:
+
+T²/a³ = 4π²/(GM)
+
+Dla okręgu a = r. Dla orbit wokół tej samej masy iloraz T²/a³ jest jednakowy. Dla dwóch ciał o porównywalnych masach dokładniejszy model dwuciałowy wymaga sumy mas i półosi orbity względnej. Jednostka astronomiczna au to 149 597 870 700 m; rok świetlny to droga przebyta przez światło w próżni w ciągu roku juliańskiego. Dla orbit wokół Słońca w przybliżeniu T²/(1 rok)² = a³/(1 au)³. Nie jest to równanie liczb wymiarowych T² = a³.
+
+**Przykład rozwiązany**
+
+Dookoła dwóch różnych gwiazd krążą lekkie planety o półosiach wielkich a = 1,5·10^{11} m. Masa pierwszej gwiazdy jest cztery razy większa od masy drugiej. Która planeta ma dłuższy okres i ile razy?
+
+1. Przy takim samym a zachodzi T ∼ 1/√M.
+2. T_druga/T_pierwsza = √4 = 2.
+3. Okres wokół mniej masywnej gwiazdy jest dwukrotnie dłuższy. Nie można przyjąć wspólnej stałej Keplera dla tych gwiazd.
+
+:::dlaczego Stała Keplera
+Stała 4π²/(GM) zależy od masy centralnej. Różne rozmiary orbit i różne masy centralne należy rozpatrywać oddzielnie.
+:::
+
+:::pytanie
+Dwa ciała mają takie same okresy obiegu, ale obiegają gwiazdy o różnych masach. Czy ich półosie wielkie muszą być jednakowe?
+Odpowiedź:
+Nie. Większej masie centralnej przy tym samym okresie odpowiada większa półoś wielka.
+:::
+
+### 2.4 Energia i moment pędu na orbicie eliptycznej
+
+:::pytanie
+Czy ciało na elipsie może w pewnej chwili mieć tę samą energię kinetyczną co w innej chwili, ale inny wektor prędkości?
+Odpowiedź:
+Tak. Energia kinetyczna zależy od wartości prędkości, nie od jej kierunku.
+:::
+
+Grawitacja jest siłą centralną i zachowawczą. Podczas ruchu bez napędu i oporów są zachowane jednocześnie energia mechaniczna E i moment pędu L. W każdym punkcie poza masą centralną:
+
+E = mv²/2 − GMm/r, L = mrv sin φ
+
+Wraz ze wzrostem odległości r energia potencjalna rośnie, więc energia kinetyczna maleje. Gdy znana jest energia całkowita, można wyznaczać wartość prędkości w dowolnym dostępnym punkcie toru. Gdy znany jest moment pędu, można dodatkowo określić składową prostopadłą do promienia. W skrajnych punktach elipsy składowa radialna prędkości jest zerowa. Dla orbity eliptycznej E = −GMm/(2a); dla kołowej a = r. Wzoru na energię kinetyczną orbity kołowej nie należy używać w dowolnym punkcie elipsy.
+
+:::rysunek g-energia-elipsy
+Elipsa z gwiazdą w ognisku F. Punkty Q i Q' na końcach osi małej leżą w jednakowej odległości 5 od F. W obu punktach prędkość v ma tę samą wartość (w Q zwrot w lewo, w Q' w prawo), a siła grawitacji jest skierowana wzdłuż odcinka ku F. Zaznaczono perycentrum P i apocentrum A.
+:::
+
+**Przykład rozwiązany**
+
+W pewnym punkcie toru E_p = −120 J, E = −40 J, a masa ciała to 4 kg. Wyznacz wartość prędkości w tym punkcie.
+
+1. E_k = E − E_p = 80 J.
+2. v = √(2E_k/m) = √40 m/s ≈ 6,32 m/s.
+3. Ujemna energia całkowita oznacza ruch związany, ale energia kinetyczna pozostaje dodatnia.
+
+**Przykład częściowo rozwiązany**
+
+To samo ciało w innym punkcie ma E_p = −72 J.
+
+:::pytanie
+Uzupełnij E_k = −40 J − (…); wyznacz wartość prędkości.
+Odpowiedź:
+E_k = 32 J, v = √(64/4) m/s = 4 m/s.
+:::
+
+:::dlaczego Dwie zasady zachowania
+Energia określa wartość prędkości przy znanej odległości, ale nie wystarcza do wyznaczenia jej kierunku. Moment pędu pozwala powiązać kierunek i składową styczną względem promienia wodzącego.
+:::
+
+:::pytanie
+Dwa punkty tej samej elipsy są jednakowo oddalone od ogniska zawierającego masę centralną. Czy wartość prędkości w obu punktach jest jednakowa?
+Odpowiedź:
+Tak. Energia potencjalna jest taka sama, więc przy zachowanej energii mechanicznej energia kinetyczna i wartość prędkości też są takie same.
+:::
+
+## Temat 15
+
+### 3.1 Skale astronomiczne i rozszerzanie przestrzeni
+
+:::pytanie
+Czy Układ Słoneczny jest galaktyką?
+Odpowiedź:
+Nie. Układ Słoneczny to Słońce i związane z nim grawitacyjnie ciała, a galaktyka zawiera ogromną liczbę gwiazd oraz między innymi gaz i pył.
+:::
+
+Układ Słoneczny obejmuje Słońce, planety wraz z ich księżycami, planety karłowate, planetoidy, komety i inne małe ciała. Należy do Drogi Mlecznej, jednej z wielu galaktyk. Jednostka astronomiczna służy do opisu skal układów planetarnych, a rok świetlny i parsek do większych odległości. 1 pc ≈ 3,086·10^{16} m ≈ 3,26 lat świetlnych; 1 Mpc = 10^{6} pc.
+
+Wielki Wybuch to nazwa wczesnego, gorącego i gęstego etapu ewolucji obserwowalnego Wszechświata. Nie jest wybuchem materii z wyróżnionego punktu w gotowej przestrzeni. Wiek Wszechświata w standardowym modelu kosmologicznym wynosi około 13,8 mld lat. Na dużych skalach jednorodne rozszerzanie opisujemy zmieniającym się czynnikiem skali s(t). Dla galaktyk uczestniczących wyłącznie w ekspansji odległość jest proporcjonalna do s(t). Układy związane grawitacyjnie nie muszą się rozszerzać wraz z przestrzenią.
+
+:::rysunek g-skala-przestrzeni
+Dwa panele z jednakową siatką. W chwili t galaktyki A, B, C, D; w chwili t' te same galaktyki A', B', C', D' mają wszystkie współrzędne dwa razy większe. Odcinki AB i CD wydłużyły się dwukrotnie: s(t') = 2s(t).
+:::
+
+**Przykład rozwiązany**
+
+Przelicz odległość 2,5 Mpc na parseki i metry.
+
+1. 2,5 Mpc = 2,5·10^{6} pc.
+2. d = 2,5·10^{6}·3,086·10^{16} m = 7,715·10^{22} m.
+3. Ta odległość wielokrotnie przewyższa rozmiary Układu Słonecznego.
+
+:::dlaczego Brak wyróżnionego środka
+W modelu jednorodnego rozszerzania obserwator związany z dowolną galaktyką uczestniczącą w ekspansji stwierdzi, że odległości do innych takich galaktyk rosną. Zjawisko nie wyróżnia jego galaktyki jako centrum Wszechświata.
+:::
+
+:::pytanie
+Czy z faktu rozszerzania się Wszechświata wynika, że odległość Ziemi od Słońca rośnie w tym samym stosunku co odległości dalekich galaktyk?
+Odpowiedź:
+Nie. Układ Słoneczny jest układem związanym grawitacyjnie, a prawo jednorodnej ekspansji stosuje się na odpowiednio dużych skalach.
+:::
+
+### 3.2 Prawo Hubble’a i skala czasu
+
+:::pytanie
+Czy prędkość oddalania galaktyki w prawie Hubble’a jest stałą wspólną dla wszystkich galaktyk?
+Odpowiedź:
+Nie. W tej samej epoce wspólny jest współczynnik proporcjonalności prędkości do odległości.
+:::
+
+Dla dalekich galaktyk, gdy pomijamy ruchy lokalne i stosujemy prosty model w danej epoce:
+
+v = Hd
+
+v to wartość prędkości recesji, d odległość, H to parametr Hubble’a. Wartość w obecnej epoce oznaczamy H_0. Jednostka km/(s·Mpc) oznacza przyrost prędkości recesji w km/s na każdy dodatkowy Mpc odległości. W modelu jednorodnym dla dwóch galaktyk wektor prędkości względnej jest równoległy do ich względnego położenia i skierowany na zewnątrz. Zmiana czynnika skali opisuje proporcjonalną zmianę wszystkich odległości współporuszających się obiektów.
+
+:::rysunek g-hubble
+Wykres prędkości oddalania v w km/s od odległości d w Mpc. Prosta v = Hd dla H = 60 km/(s·Mpc) przechodzi przez (50; 3000), (100; 6000), (150; 9000). Osobno zaznaczony pomiar (100 Mpc; 6100 km/s) leży nieco powyżej prostej; różnica 100 km/s to przykładowa składowa ruchu lokalnego.
+:::
+
+**Przykład rozwiązany**
+
+W uproszczonym modelu z H_0 = 75 km/(s·Mpc) oszacuj charakterystyczny czas ekspansji, zakładając w przybliżeniu stałe tempo zmiany odległości przy wstecznej ekstrapolacji.
+
+1. 1 Mpc = 3,086·10^{19} km.
+2. H_0 = 75/(3,086·10^{19}) s^{−1} ≈ 2,43·10^{−18} s^{−1}.
+3. t_H = 1/H_0 ≈ 4,11·10^{17} s ≈ 13,0 mld lat, przy 1 roku = 31 557 600 s.
+
+:::dlaczego Czas Hubble’a
+Czas 1/H_0 jest charakterystyczną skalą czasu, nie dokładnym wiekiem Wszechświata. Tempo ekspansji zmieniało się w historii Wszechświata; obliczenie wieku wymaga modelu tej ewolucji.
+:::
+
+**Analiza błędu**
+
+Wpisanie 1/75 s jest błędne, ponieważ 75 ma jednostkę km/(s·Mpc), a nie s^{−1}. Najpierw należy sprowadzić obie jednostki odległości do tej samej jednostki.
+
+:::pytanie
+Jeśli w dwóch modelach obecny parametr Hubble’a jest różny, w którym modelu czas Hubble’a będzie krótszy?
+Odpowiedź:
+W modelu o większym H_0, ponieważ t_H = 1/H_0.
+:::
+
+### 3.3 Widmo i przesunięcie ku czerwieni
+
+:::pytanie
+Czy przesunięcie widma ku czerwieni oznacza, że wszystkie widoczne linie stają się czerwone?
+Odpowiedź:
+Nie. Oznacza wzrost długości fali każdej odpowiadającej linii, nawet jeśli nadal leży ona w niebieskiej lub innej części widma.
+:::
+
+Atomy emitują i pochłaniają promieniowanie o charakterystycznych częstotliwościach. Zależność dla światła w próżni to c = λf, gdzie c ≈ 3·10^{8} m/s. Przesunięcie ku czerwieni opisuje bezwymiarowa wielkość:
+
+z = (λ_obs − λ_emit)/λ_emit
+
+λ_emit to długość fali w układzie źródła, λ_obs to długość obserwowana. Definicja z obowiązuje także dla dużych przesunięć. Przy małym radialnym przesunięciu dopplerowskim v ≪ c zachodzi z ≈ v/c (dla oddalania v > 0). Dla ruchu radialnego w szczególnej teorii względności, przy oddalaniu:
+
+λ_obs/λ_emit = √((1 + β)/(1 − β)), β = v/c
+
+Dla zbliżania β ma znak ujemny w tej konwencji. Kosmologiczne przesunięcie ku czerwieni jest skutkiem zmiany skali przestrzeni między emisją a obserwacją: 1 + z = s_obs/s_emit. Przy niewielkich odległościach i małym z można łączyć v ≈ cz z prawem Hubble’a. Przy dużych z nie należy utożsamiać kosmologicznej recesji ze szczególnorelatywistycznym ruchem źródła w nierozszerzającej się przestrzeni.
+
+:::rysunek g-widmo
+Dwa paski widma na wspólnej osi λ od 380 do 700 nm. Górny, λ_emit: linie przy 400, 480 i 560 nm. Dolny, λ_obs: linie przy 440, 528 i 616 nm. Przerywane odcinki łączą odpowiadające sobie linie; każda jest przesunięta ku czerwieni o 10%.
+:::
+
+**Przykład rozwiązany**
+
+W modelu kosmologicznym skala przestrzeni od chwili emisji wzrosła 1,2 raza. Wyznacz obserwowaną długość fali promieniowania wyemitowanego przy λ_emit = 450 nm.
+
+1. Długość fali rośnie wraz z czynnikiem skali: λ_obs/λ_emit = 1,2.
+2. λ_obs = 1,2·450 nm = 540 nm.
+3. z = 0,2. Nie przypisujemy temu przesunięciu dokładnej prędkości Dopplera bez określenia modelu.
+
+**Przykład częściowo rozwiązany**
+
+Źródło oddala się radialnie w nierozszerzającej się przestrzeni z β = 0,6. Emituje promieniowanie o długości 300 nm.
+
+:::pytanie
+Uzupełnij stosunek długości fal √((1+0,6)/(1−…)) i oblicz długość obserwowaną.
+Odpowiedź:
+Stosunek wynosi √(1,6/0,4) = 2, a długość obserwowana 600 nm. Przybliżenie dla v ≪ c nie jest tutaj właściwe.
+:::
+
+:::dlaczego Wzór i model
+Zależność z ≈ v/c jest przybliżeniem dla małych prędkości, a wzór relatywistyczny dotyczy radialnego ruchu źródła i obserwatora w płaskiej czasoprzestrzeni. Kosmologiczne przesunięcie widma wynika z ewolucji czynnika skali; wybór modelu decyduje o interpretacji wyniku.
+:::
+
+:::pytanie
+Jak zmieni się odstęp między dwiema liniami w jednostkach długości fali, jeśli każda długość fali wzrośnie o 10%?
+Odpowiedź:
+Odstęp także wzrośnie o 10%, ponieważ obie długości i ich różnica zostaną pomnożone przez 1,1.
+:::

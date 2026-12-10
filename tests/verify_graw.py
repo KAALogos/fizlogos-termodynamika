@@ -18,7 +18,9 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Grawitacja", page.title()
     assert page.locator("#section-title").inner_text() == "Grawitacja"
     assert page.locator("#sections button").count() == 4
-    assert page.locator("#progress").inner_text() == "0 / 30 oddanych", page.locator("#progress").inner_text()
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    assert total == 39, total
+    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/graw-start.png", full_page=True)
@@ -54,20 +56,21 @@ with sync_playwright() as pw:
                     assert f"{k}/{k} poprawnych" in msg, (t, side, j, msg)
                 else:
                     assert "Uzasadnienie zapisane" in msg, msg
+                assert "^{" not in page.locator("main").text_content(), (t, side, j)
                 checked += 1
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/graw-{t}-{side}.png", full_page=True)
-    assert checked == 30, checked
-    assert page.locator("#progress").inner_text() == "30 / 30 oddanych"
+    assert checked == total, checked
+    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     # common errors and figures
-    page.evaluate("goTo(12,'cke2',{scroll:false});state.tabs['12-cke2']=2;update()")
-    panel = page.locator('.panel[data-side="cke2"]')
+    page.evaluate("goTo(12,'cke',{scroll:false});state.tabs['12-cke']=2;update()")
+    panel = page.locator('.panel[data-side="cke"]')
     panel.locator('[data-value="0"]').fill("0,67")
     panel.locator('[data-action="check"]').click()
     assert "promienia orbity" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
-    page.evaluate("goTo(13,'cke',{scroll:false});state.tabs['13-cke']=2;update()")
-    panel = page.locator('.panel[data-side="cke"]')
+    page.evaluate("goTo(13,'cke2',{scroll:false});state.tabs['13-cke2']=2;update()")
+    panel = page.locator('.panel[data-side="cke2"]')
     panel.locator('[data-value="0"]').fill("82,2")
     panel.locator('[data-action="check"]').click()
     assert "półoś" in panel.locator("[data-message]").inner_text()
@@ -81,11 +84,36 @@ with sync_playwright() as pw:
                     if im.is_visible():
                         assert im.evaluate("i=>i.complete&&i.naturalWidth>0"), (t, side, j)
                         imgs += 1
-    assert imgs >= 15, imgs
-    page.evaluate("goTo(14,'cke3',{scroll:false})")
+    assert imgs >= 18, imgs
+    page.evaluate("goTo(12,'own',{scroll:false});state.tabs['12-own']=2;update()")
+    panel = page.locator('.panel[data-side="own"]')
+    panel.locator('[data-value="1"]').fill("2,828")
+    panel.locator('[data-action="check"]').click()
+    assert "prędkość kołowa" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
+    page.evaluate("goTo(13,'own',{scroll:false});state.tabs['13-own']=1;update()")
+    panel = page.locator('.panel[data-side="own"]')
+    panel.locator('[data-value="0"]').fill("16")
+    panel.locator('[data-action="check"]').click()
+    assert "Odwrócono stosunek" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
+    page.evaluate("goTo(14,'own',{scroll:false});state.tabs['14-own']=2;update()")
+    panel = page.locator('.panel[data-side="own"]')
+    panel.locator('[data-value="1"]').fill("3000")
+    panel.locator('[data-action="check"]').click()
+    assert "przybliżenie" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
+    figs = 0
+    for t in topics:
+        page.evaluate(f"goTo({t},'theory',{{scroll:false}})")
+        box = page.locator("#topic-intro")
+        assert box.locator("h4").count() >= 3
+        figs += box.locator(".intro-figure svg").count()
+        assert "_" not in box.inner_text(), t
+        assert "^{" not in box.text_content(), t
+        if shots: page.screenshot(path=f"{shots}/graw-{t}-theory.png", full_page=True)
+    assert figs == 11, figs
+    page.evaluate("goTo(14,'own',{scroll:false})")
     assert "Termodynamika · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == "30 / 30 oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})
     mobile.goto(target + "#grawitacja"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/graw-mobile.png", full_page=True)

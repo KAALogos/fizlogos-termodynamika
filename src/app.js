@@ -76,7 +76,7 @@ const nextStep = () => {
 };
 const esc = value => String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const SUBSCRIPT = /_\{([^}]+)\}|_([A-Za-z0-9ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]+)/g;
-const rich = value => esc(value).replace(SUBSCRIPT,(_,a,b)=>`<sub>${a||b}</sub>`).replace(/\^([A-Za-z0-9]+)/g,"<sup>$1</sup>");
+const rich = value => esc(value).replace(SUBSCRIPT,(_,a,b)=>`<sub>${a||b}</sub>`).replace(/\^\{([^}]+)\}|\^([A-Za-z0-9]+)/g,(_,a,b)=>`<sup>${a||b}</sup>`);
 const plain = value => String(value??"").replace(SUBSCRIPT,(_,a,b)=>a||b);
 const selected = side => {
   const i = state.tabs[`${state.topic}-${side}`];
