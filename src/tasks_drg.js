@@ -1,0 +1,117 @@
+// Dział V: Drgania (zadania CKE z Mapy zadań; aktualne 2025–2026 oraz archiwum 2023–2024 – decyzja Adama 10.12.2026)
+// Kolejność tematów: wykresy ruchu harmonicznego → siła sprężystości, okres i energia drgań
+const S2306 = "MFAP-R0-100-2306 · termin dodatkowy 2023", S2405 = "MFAP-R0-100-2405 · termin główny 2024", S2406 = "MFAP-R0-100-2406 · termin dodatkowy 2024";
+const REQ_OLD = "Wymagania egzaminacyjne 2023–2024";
+bundles.push(
+  {
+    section:"Drgania",title:"Ruch harmoniczny i jego wykresy",code:"D1",icon:"x(t)",tag:"Prędkość, przyspieszenie i siła w ruchu harmonicznym",transfer:"",
+    cke:{
+      step:"maj 2024",name:"Ciężarek drgający na pionowej sprężynie",source:"Maj 2024 · zadanie 3",sheet:S2405,req:REQ_OLD,img:"d2405-3",
+      alt:"Wykres współrzędnej prędkości v_y ciężarka od czasu t dla t od 0 do 0,65 s. Sinusoida o amplitudzie 0,6 m/s: v_y = 0 dla t = 0; 0,2; 0,4 i 0,6 s, maksimum 0,6 m/s dla t = 0,1 s i 0,5 s, minimum −0,6 m/s dla t = 0,3 s.",
+      intro:"Ciężarek o masie m = 100,0 g jest zawieszony na sprężynie i wykonuje drgania harmoniczne w kierunku pionowym, w jednorodnym ziemskim polu grawitacyjnym. Ciężarek drga wzdłuż osi y skierowanej pionowo w górę. Wykres przedstawia zależność współrzędnej prędkości v_y ciężarka od czasu t; dodatnia v_y oznacza zwrot prędkości w górę. Przyjmij model: na ciężarek działają tylko siła sprężystości F_s i siła grawitacji F_g, siła sprężystości jest proporcjonalna do wydłużenia sprężyny ponad jej długość swobodną, układ związany z ziemią jest inercjalny, pomijamy opory ruchu i masę sprężyny, g = 9,81 m/s².",
+      tasks:[
+        quiz("3.1","Siły, energia i przyspieszenie z wykresu prędkości","Oceń prawdziwość stwierdzeń.",[
+          "W chwili t = 0,2 s siły działające na ciężarek się równoważą.",
+          "Energia kinetyczna ciężarka w chwili t = 0,1 s jest równa energii kinetycznej ciężarka w chwili t = 0,3 s.",
+          "Wartość przyspieszenia ciężarka w chwili t = 0,4 s jest większa od wartości przyspieszenia ciężarka w chwili t = 0,5 s."
+        ],["F","P","P"],2,[
+          "W chwili t = 0,2 s prędkość jest równa zeru, więc ciężarek jest w skrajnym położeniu. Tam wychylenie jest największe, a siła wypadkowa i przyspieszenie mają największą wartość.",
+          "W obu chwilach wartość prędkości wynosi 0,6 m/s (zmienia się tylko zwrot), więc energie kinetyczne są równe.",
+          "W chwili 0,4 s ciężarek jest w skrajnym położeniu (v = 0, największe przyspieszenie), a w chwili 0,5 s przechodzi przez położenie równowagi (największa prędkość, przyspieszenie równe zeru)."
+        ],"Zero prędkości oznacza skrajne położenie, a największa wartość prędkości – położenie równowagi.","I.7, V.2, V.4, V.6"),
+        {...sketchTask(pick(quiz("3.2","Siły w punkcie P","Siły działające na ciężarek równoważą się w punkcie y = 0, a skrajne położenia to y = A i y = −A. W pewnej chwili ciężarek znalazł się w punkcie P między 0 a −A (zobacz rysunek). Narysuj i podpisz siłę sprężystości F_s i siłę grawitacji F_g działające na ciężarek w punkcie P, zachowując relację między ich wartościami. Wybierz znak relacji: F_s … F_g.",["Wybierz znak"],[">"],2,[
+          "Poniżej położenia równowagi sprężyna jest rozciągnięta bardziej niż w równowadze, więc F_s > F_g. Obie siły zaczepiamy w P: F_s pionowo w górę (dłuższa), F_g pionowo w dół (krótsza). Siła wypadkowa jest skierowana w górę, ku położeniu równowagi."
+        ],"W położeniu równowagi F_s = F_g. Zastanów się, jak zmienia się wydłużenie sprężyny poniżej tego punktu.","I.6, I.7, II.13, V.2"),[">","=","<"])),extra:"d2405-3p",extraAlt:"Pionowa oś y z zaznaczonymi poziomami A, 0 i −A. Punkt P leży na osi między 0 a −A, bliżej −A. Obok strzałka g skierowana w dół."},
+        openTask("3.3","Siła sprężystości w najniższym położeniu","Oblicz wartość siły sprężystości działającej na ciężarek w chwili, gdy znajduje się on w najniższym położeniu. Zapisz obliczenia.",[
+          num("F_s max",1.92,"N",{"0.981":"To ciężar ciężarka, czyli siła sprężystości w położeniu równowagi. W najniższym położeniu sprężyna jest bardziej rozciągnięta.","0.94":"To siła wypadkowa m·a_max. Siła sprężystości jest od niej większa o ciężar ciężarka.","1923":"Masę podstawiono w gramach. 100 g to 0,1 kg."},0.03)],4,
+          "Z wykresu: v_max = 0,6 m/s, T = 0,4 s. W najniższym położeniu przyspieszenie jest skierowane w górę i ma wartość a_max = (2π/T)·v_max ≈ 9,42 m/s². Z II zasady dynamiki: m·a_max = F_s − mg, więc F_s = m((2π/T)·v_max + g) = 0,1 kg·(9,42 + 9,81) m/s² ≈ 1,92 N.",
+          ["Odczytałem z wykresu okres T i prędkość maksymalną v_max.","Zapisałem a_max = (2π/T)·v_max (lub v_max = ωA i a_max = ω²A).","Zapisałem II zasadę dynamiki w najniższym położeniu: m·a_max = F_s − mg."],
+          "W najniższym położeniu siła wypadkowa jest skierowana w górę i ma największą wartość.","I.7, II.13, V.1, V.2, V.5")
+      ]
+    },
+    cke2:{
+      step:"czerwiec 2024",name:"Wykres przyspieszenia ciała drgającego",source:"Czerwiec 2024 · zadanie 3",sheet:S2406,req:REQ_OLD,img:"d2406-3",
+      alt:"Wykres współrzędnej przyspieszenia a_x ciała od czasu t dla t od 0 do 6,4 s. Kosinusoida o amplitudzie 0,25 m/s²: maksimum 0,25 m/s² dla t = 0 i 3,2 s, minimum −0,25 m/s² dla t = 1,6 s i 4,8 s, zera dla t = 0,8; 2,4; 4,0 i 5,6 s.",
+      intro:"Ciało C o masie m = 0,10 kg porusza się wzdłuż osi x ruchem drgającym harmonicznym. Wykres przedstawia zależność współrzędnej przyspieszenia a_x ciała od czasu t. Ruch opisujemy w układzie inercjalnym.",
+      tasks:[
+        quiz("3.1","Ruch w przedziale od 2,4 s do 3,2 s","Oceń prawdziwość stwierdzeń dotyczących przedziału czasu od t = 2,4 s do t = 3,2 s.",[
+          "Wartość prędkości ciała C rośnie.",
+          "Odległość ciała C od położenia równowagi maleje.",
+          "Wartość siły wypadkowej działającej na ciało C rośnie."
+        ],["F","F","P"],2,[
+          "W chwili 2,4 s przyspieszenie jest zerowe, więc ciało przechodzi przez położenie równowagi z największą prędkością. Do 3,2 s oddala się od niego i zwalnia.",
+          "Wartość przyspieszenia rośnie od 0 do 0,25 m/s², a w ruchu harmonicznym a jest proporcjonalne do wychylenia, więc odległość od położenia równowagi rośnie.",
+          "Siła wypadkowa F = ma rośnie razem z wartością przyspieszenia."
+        ],"W ruchu harmonicznym przyspieszenie jest proporcjonalne do wychylenia i ma przeciwny zwrot.","I.7, V.2, V.4"),
+        openTask("3.2","Siła maksymalna i częstotliwość","Dokończ zdania: maksymalna wartość siły wypadkowej działającej na ciało C wynosi … N; częstotliwość drgań ciała C wynosi … Hz.",[
+          num("F_max",0.025,"N",{"0.25":"To przyspieszenie maksymalne w m/s². Pomnóż je przez masę 0,10 kg.","0.0025":"Sprawdź mnożenie: 0,10 kg · 0,25 m/s²."},0.0005),
+          num("f",0.3125,"Hz",{"3.2":"To okres drgań w sekundach. Częstotliwość jest jego odwrotnością.","0.625":"To odwrotność połowy okresu. Pełny okres to odstęp między dwoma kolejnymi maksimami: 3,2 s.","1.96":"To częstość kołowa ω = 2π/T. Częstotliwość to f = 1/T."},0.003)],2,
+          "F_max = m·a_max = 0,10 kg · 0,25 m/s² = 0,025 N. Kolejne maksima przyspieszenia są w chwilach 0 i 3,2 s, więc T = 3,2 s i f = 1/T = 0,3125 Hz.",
+          [],"Okres odczytaj jako odstęp między dwoma kolejnymi maksimami wykresu.","I.7, V.2, V.4"),
+        openTask("3.3","Prędkość w chwili 0,8 s","Oblicz wartość prędkości ciała C w chwili t = 0,8 s. Zapisz obliczenia.",[
+          num("v",0.127,"m/s",{"0.2":"Pomnożono a_max przez czas 0,8 s. Przyspieszenie nie jest stałe.","0.8":"Pomnożono a_max przez okres. W ruchu harmonicznym v_max = a_max/ω.","0.0124":"Użyto ω = 2π·T zamiast ω = 2π/T."},0.004)],3,
+          "W chwili 0,8 s przyspieszenie jest równe zeru, więc ciało przechodzi przez położenie równowagi i jego prędkość ma największą wartość. Z v_max = ωA i a_max = ω²A wynika v_max = a_max/ω = a_max·T/(2π) = 0,25·3,2/(2π) m/s ≈ 0,13 m/s.",
+          ["Zauważyłem, że a = 0 w chwili 0,8 s, więc prędkość jest maksymalna.","Połączyłem a_max = ω·v_max i ω = 2π/T."],
+          "Co oznacza zerowe przyspieszenie w ruchu harmonicznym?","I.7, V.3, V.4")
+      ]
+    }
+  },
+  {
+    section:"Drgania",title:"Siła sprężystości, okres i energia drgań",code:"D2",icon:"T = 2π√(m/k)",tag:"Ciężarek na sprężynie i zasady zachowania",transfer:"",
+    cke:{
+      step:"czerwiec 2025",name:"Drgania klocka na sprężynie",source:"Czerwiec 2025 · zadanie 5",sheet:S2506,img:"d2506-5",
+      alt:"Oś x w centymetrach skierowana w górę z oznaczeniami 0, x_0 = 5 i 10. Trzy położenia klocka na sprężynie: najwyższe (x = 10 cm, sprężyna o długości swobodnej), położenie równowagi (x_0 = 5 cm) i najniższe (x = 0). Obok strzałki g w dół.",
+      intro:"Klocek, na który działa siła ciężkości o wartości F_c = 1,0 N, jest zawieszony na sprężynie i wykonuje drgania harmoniczne wzdłuż osi x zwróconej pionowo w górę. Najniższe położenie klocka: x = 0 cm, położenie równowagi sił: x_0 = 5 cm, najwyższe położenie: x = 10 cm. W najwyższym położeniu sprężyna ma długość swobodną. Na klocek działają tylko siła sprężystości F_s i siła ciężkości F_c; siła sprężystości jest proporcjonalna do wydłużenia sprężyny ponad jej długość swobodną; pomijamy opory ruchu i masę sprężyny; g = 9,81 m/s². Dodatnia współrzędna siły oznacza zwrot w górę.",
+      tasks:[
+        sketchTask(openTask("5.1","Wykresy współrzędnych sił","Narysuj wykresy zależności F_{s x}, F_{c x} oraz siły wypadkowej F_{w x} od x dla 0 ≤ x ≤ 10 cm. Wpisz wartości odczytane z wykresów.",[
+          num("F_{s x} dla x = 0",2,"N",{"1":"To wartość w położeniu równowagi. W x = 0 wydłużenie sprężyny jest dwa razy większe.","-2":"Sprężyna rozciągnięta ciągnie klocek w górę – współrzędna jest dodatnia."},0.02),
+          num("F_{c x}",-1,"N",{"1":"Siła ciężkości ma zwrot w dół, przeciwny do osi x."},0.02),
+          num("F_{w x} dla x = 0",1,"N",{"3":"Dodano wartości sił zamiast współrzędnych: F_{w x} = F_{s x} + F_{c x} = 2 N − 1 N.","-1":"W najniższym położeniu siła wypadkowa jest skierowana w górę, ku położeniu równowagi."},0.02),
+          num("F_{w x} dla x = 10 cm",-1,"N",{"1":"W najwyższym położeniu sprężyna nie działa, zostaje sama siła ciężkości skierowana w dół.","0":"W x = 10 cm siła sprężystości jest zerowa, ale siła ciężkości nadal działa."},0.02)],3,
+          "W x_0 = 5 cm siły się równoważą, więc k·5 cm = 1 N i k = 20 N/m. Wydłużenie sprężyny wynosi (10 cm − x), więc F_{s x} = k(0,10 m − x): prosta od 2 N (x = 0) do 0 (x = 10 cm). F_{c x} = −1 N dla każdego x. F_{w x} = F_{s x} + F_{c x}: prosta od 1 N (x = 0) przez 0 (x = 5 cm) do −1 N (x = 10 cm).",
+          ["Wyznaczyłem k z warunku równowagi w x_0.","Uwzględniłem, że wydłużenie sprężyny liczy się od x = 10 cm.","Narysowałem trzy odcinki prostych z właściwymi znakami współrzędnych."],
+          "Ustal najpierw, gdzie sprężyna ma długość swobodną, a gdzie siły się równoważą.","I.6, I.7, II.13, V.1, V.2")),
+        openTask("5.2","Okres drgań klocka","Oblicz okres drgań klocka. Zapisz obliczenia.",[
+          num("T",0.449,"s",{"0.635":"Użyto wydłużenia 10 cm. W warunku równowagi mg = kΔx_0 wydłużenie wynosi 5 cm.","4.49":"We wzorze T = 2π√(Δx_0/g) użyto Δx_0 w centymetrach zamiast w metrach.","0.0714":"Pominięto czynnik 2π."},0.01)],3,
+          "Siła wypadkowa ma postać F_w = −kΔx_1, gdzie Δx_1 to wychylenie z położenia równowagi, więc T = 2π√(m/k). Z warunku równowagi mg = kΔx_0 (Δx_0 = 5 cm): m/k = Δx_0/g. T = 2π√(0,05 m / 9,81 m/s²) ≈ 0,45 s.",
+          ["Zapisałem T = 2π√(m/k).","Zapisałem warunek równowagi mg = kΔx_0 z Δx_0 = 5 cm.","Połączyłem oba związki: T = 2π√(Δx_0/g)."],
+          "Masy klocka nie podano wprost. Wyraź m/k przez wydłużenie w położeniu równowagi.","I.7, V.1, V.2, V.5")
+      ]
+    },
+    cke2:{
+      step:"czerwiec 2023",name:"Wyznaczanie przyspieszenia ziemskiego",source:"Czerwiec 2023 · zadanie 4",sheet:S2306,req:REQ_OLD,
+      intro:"Uczniowie wyznaczali przyspieszenie ziemskie za pomocą linijki, stopera, sprężyny, ciężarka i statywu. Sprężynę zamocowano pionowo i zawieszono na niej ciężarek. Gdy ciężarek zwisał nieruchomo, wydłużenie sprężyny ponad jej długość swobodną wynosiło x = 7,8 cm. Po wprawieniu ciężarka w drgania pionowe uczniowie zmierzyli czas t_n = 11,2 s pewnej liczby n pełnych drgań i na tej podstawie wyznaczyli okres T = 0,56 s. Pomijamy masę sprężyny.",
+      tasks:[
+        openTask("4.1","Liczba pełnych drgań","Ustal liczbę n pełnych drgań ciężarka. Odpowiedź uzasadnij.",[
+          num("n",20,"",{"0.05":"Podzielono okres przez czas. Liczba drgań to n = t_n/T.","6.272":"Pomnożono czas przez okres zamiast podzielić."},0.01)],2,
+          "Okres wyznaczono jako T = t_n/n, więc n = t_n/T = 11,2 s / 0,56 s = 20.",
+          ["Zapisałem T = t_n/n."],
+          "Jak z czasu wielu drgań oblicza się okres jednego?","I.7, I.14"),
+        openTask("4.2","Przyspieszenie ziemskie z pomiaru","Oblicz wartość przyspieszenia ziemskiego na podstawie danych x oraz T uzyskanych w doświadczeniu.",[
+          num("g",9.82,"m/s²",{"982":"Wydłużenie podstawiono w centymetrach. Zamień 7,8 cm na 0,078 m.","0.249":"Pominięto czynnik 4π²: g = 4π²x/T².","5.5":"Okres nie został podniesiony do kwadratu: g = 4π²x/T².","0.102":"Odwrócono iloraz: g = 4π²x/T², a nie T²/(4π²x)."},0.08)],3,
+          "Z okresu drgań: (2π/T)² = k/m. Z równowagi ciężarka zwisającego nieruchomo: mg = kx, czyli g/x = k/m. Stąd (2π/T)² = g/x i g = 4π²x/T² = 4·9,87·0,078 m / (0,56 s)² ≈ 9,8 m/s².",
+          ["Zapisałem związek okresu z k i m: T = 2π√(m/k).","Zapisałem warunek równowagi mg = kx.","Wyeliminowałem k/m i obliczyłem g."],
+          "Masy i współczynnika sprężystości nie znasz – potrzebujesz tylko ich ilorazu.","I.7, V.5")
+      ]
+    },
+    cke3:{
+      step:"czerwiec 2026",name:"Zderzenie klocków ze sprężyną",source:"Czerwiec 2026 · zadanie 3",sheet:S2606,img:"d2606-3",
+      alt:"Trzy rysunki. Rysunek 1: klocek A z prędkością v_1 zbliża się do nieruchomego klocka B z przymocowaną sprężyną. Rysunek 2: sprężyna maksymalnie ściśnięta, oba klocki mają prędkość v_2. Rysunek 3: klocki rozdzielone, klocek B porusza się z prędkością v_3.",
+      intro:"Klocek A porusza się ze stałą prędkością v_1 w stronę nieruchomego klocka B, do którego przymocowano sprężynę o współczynniku sprężystości k. Podczas zderzenia sprężyna najpierw się ściska, a następnie rozpręża: klocek A hamuje, a klocek B przyspiesza. Gdy sprężyna jest maksymalnie ściśnięta, jej odkształcenie wynosi Δx_max, a prędkości obu klocków mają równe wartości v_2. Masy klocków są równe: m_A = m_B = m. Pomijamy tarcie, opory powietrza i masę sprężyny; siła sprężystości jest proporcjonalna do odkształcenia sprężyny; zderzenie jest idealnie sprężyste.",
+      tasks:[
+        quiz("3.1","Maksymalne ściśnięcie sprężyny","Oceń prawdziwość stwierdzeń.",[
+          "Gdy sprężyna jest maksymalnie ściśnięta, to wartość siły, z jaką sprężyna działa na klocek A, jest równa wartości siły, z jaką sprężyna działa na klocek B.",
+          "Gdy sprężyna jest maksymalnie ściśnięta, to prędkość względna klocków A i B wynosi zero."
+        ],["P","P"],1,[
+          "Sprężyna ma pomijalną masę, więc siła wypadkowa na nią jest zerowa: obie jej końce działają na klocki siłami o równych wartościach.",
+          "Sprężyna przestaje się skracać, gdy klocki mają równe prędkości – wtedy ich prędkość względna jest zerowa."
+        ],"Zastanów się, kiedy odległość między klockami przestaje maleć.","I.7, II.1, II.3, II.13"),
+        openTask("3.2","Maksymalne ściśnięcie","Wyznacz Δx_max w zależności tylko od k, m oraz v_1. Zapisz równania i przekształcenia. Dla sprawdzenia wpisz Δx_max w centymetrach dla m = 0,50 kg, k = 100 N/m i v_1 = 2,0 m/s.",[
+          num("Δx_max (kontrola)",10,"cm",{"14.1":"Pominięto energię kinetyczną klocków przy maksymalnym ściśnięciu – cała energia nie zamienia się w energię sprężystości.","12.2":"Energia kinetyczna przy maksymalnym ściśnięciu to (1/2)(2m)v_2² – uwzględnij oba klocki."},0.1,[{factor:100,unit:"m"}])],4,
+          "Zasada zachowania pędu: m·v_1 = 2m·v_2, więc v_2 = v_1/2. Zasada zachowania energii: (1/2)m·v_1² = (1/2)(2m)v_2² + (1/2)kΔx_max², czyli (1/2)m·v_1² = (1/4)m·v_1² + (1/2)kΔx_max². Stąd kΔx_max² = (1/2)m·v_1² i Δx_max = v_1√(m/(2k)). Kontrola: 2,0·√(0,50/200) m = 0,10 m = 10 cm.",
+          ["Zapisałem zasadę zachowania pędu i wyznaczyłem v_2 = v_1/2.","Zapisałem zasadę zachowania energii z energią kinetyczną obu klocków i energią sprężystości.","Wyznaczyłem Δx_max = v_1√(m/(2k))."],
+          "Przy maksymalnym ściśnięciu klocki poruszają się razem, ale nadal mają energię kinetyczną.","I.7, II.15, II.16, II.20, V.1, V.6")
+      ]
+    }
+  }
+);

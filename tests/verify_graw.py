@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     page.locator("#part-tabs button").first.wait_for()
     assert page.title() == "fizLOGOS · Grawitacja", page.title()
     assert page.locator("#section-title").inner_text() == "Grawitacja"
-    assert page.locator("#sections button").count() == 4
+    assert page.locator("#sections button").count() == 5
     total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Grawitacja').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
     assert total == 39, total
     assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
@@ -111,7 +111,7 @@ with sync_playwright() as pw:
         if shots: page.screenshot(path=f"{shots}/graw-{t}-theory.png", full_page=True)
     assert figs == 11, figs
     page.evaluate("goTo(14,'own',{scroll:false})")
-    assert "Termodynamika · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
+    assert "Drgania · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
     assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})

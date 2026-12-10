@@ -23,7 +23,7 @@ function applyTheme(theme){
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
+const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"}];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -180,6 +180,13 @@ function drawHero(name="Termodynamika"){
     const ang=Math.atan2(uy,ux);c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-12*Math.cos(ang-0.4),ey-12*Math.sin(ang-0.4));c.lineTo(ex-12*Math.cos(ang+0.4),ey-12*Math.sin(ang+0.4));c.closePath();c.fill();
     c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fill();
     c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("M",cx-f-10,cy+36);c.fillText("m",px-30,py-10);c.fillText("F",ex+8,ey+20);return;
+  }
+  if(name==="Drgania"){
+    const pts=Array.from({length:111},(_,i)=>[67+i*5,108-78*Math.sin(i*5/88)*Math.exp(-i*5/1400)]);
+    c.strokeStyle=cGrid;c.setLineDash([5,6]);c.lineWidth=1.4;c.beginPath();c.moveTo(67,108);c.lineTo(615,108);c.stroke();c.setLineDash([]);
+    c.strokeStyle=cCke;c.lineWidth=3;c.beginPath();c.moveTo(...pts[0]);pts.slice(1).forEach(p=>c.lineTo(...p));c.stroke();
+    const peak=pts.find(([x])=>x>=67+88*Math.PI/2);c.beginPath();c.arc(...peak,5.5,0,Math.PI*2);c.fillStyle=cHeat;c.fill();
+    c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("x",42,30);c.fillText("t",611,224);c.fillText("A",peak[0]-8,peak[1]-14);return;
   }
   if(name==="Bryła sztywna"){
     const cx=300,cy=112,r=78;
@@ -481,9 +488,9 @@ function renderPanel(side){
        <p>${rich(solution)}</p>${task.checks?.length?`<p><strong>Samoocena toku rozumowania</strong></p>${task.checks.map((line,i)=>`<label><input type="checkbox" data-method="${i}" ${ans.method[i]?"checked":""}>${rich(line)}</label>`).join("")}`:""}
        <p class="task-standard">${rich(task.note||(!task.correct?"Sprawdzanie automatyczne dotyczy wpisanych wyników. Ocenę metody porównaj z kryteriami.":""))}</p></details>`}
       ${coach?`<div class="skill-note"><strong>Ćwiczysz tę umiejętność</strong><p>${rich(coach.skill)}</p>
-        <small>Podstawa programowa 2024 · ${rich(task.pp)}</small>
+        <small>${b.req||"Podstawa programowa 2024"} · ${rich(task.pp)}</small>
         ${coach.link?`<button type="button" class="related" data-related="${coach.link.index}">${rich(coach.link.label)} <span aria-hidden="true">→</span></button>`:""}
-      </div>`:`<p class="task-standard">Podstawa 2024 · ${rich(task.pp)}</p>`}
+      </div>`:`<p class="task-standard">${b.req||"Podstawa 2024"} · ${rich(task.pp)}</p>`}
     </div>
   </article>`;
 }
