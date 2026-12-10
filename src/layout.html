@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-theme="monografia">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>fizLOGOS · Termodynamika</title>
 <style>__STYLE__</style>
 </head>
@@ -12,9 +12,25 @@
 <header class="top">
   <div class="wrap top-inner">
     <a class="brand" href="#" aria-label="fizLOGOS — początek strony"><span class="mark" aria-hidden="true">φ</span><strong>fiz<span>LOGOS</span></strong></a>
-    <div class="top-right"><span class="exam-tag">Fizyka rozszerzona</span><span class="progress-label" id="progress"></span></div>
+    <div class="top-right">
+      <div class="theme-switch" role="group" aria-label="Motyw wizualny">
+        <button type="button" data-theme-pick="monografia" aria-pressed="true">Monografia</button>
+        <button type="button" data-theme-pick="laboratorium" aria-pressed="false">Laboratorium</button>
+        <button type="button" data-theme-pick="antracyt" aria-pressed="false">Antracyt</button>
+      </div>
+      <span class="exam-tag">Fizyka rozszerzona</span>
+      <span class="progress-wrap">
+        <span class="progress-label" id="progress"></span>
+        <span class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></span>
+      </span>
+    </div>
   </div>
 </header>
+<div class="exam-banner" role="status">
+  <div class="wrap exam-banner-inner">
+    <span><strong>Tryb egzaminu</strong> — ukryto teorię, podpowiedzi, kroki pośrednie i rozwiązania.</span>
+  </div>
+</div>
 <main>
   <section class="hero">
     <div class="wrap hero-inner">
@@ -39,6 +55,7 @@
         </div>
       </div>
       <nav id="part-tabs" class="part-tabs" aria-label="Części tematu"></nav>
+      <div id="sim-lab" class="sim-lab" hidden></div>
       <section id="topic-intro" class="topic-intro" hidden></section>
       <div id="science-lesson" hidden></div>
       <div id="panels" class="compare"></div>
@@ -54,6 +71,7 @@
 __TASKS__
 __COACHING__
 __INTROS__
+__SIMS__
 __APP__</script>
 </body>
 </html>

@@ -5,15 +5,22 @@ import random
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "figures"
-INK, ACC, GREEN, GRID, FILL = "#22203a", "#5232aa", "#17654d", "#d9dce6", "#e7e1f7"
+INK, ACC, GREEN, GRID, FILL = "#171614", "#1B4D6E", "#235C46", "#DDD6C9", "#EFEAE0"
+HEAT, METAL, PAPER = "#B83B24", "#C9C0B1", "#FCFBF8"
 FONT = 'font-family="Georgia,serif"'
 
 
 def svg(w, h, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" '
             f'font-size="15" {FONT} fill="{INK}">'
-            '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-            '<path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>' + body + "</svg>")
+            '<defs>'
+            '<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            '<path d="M0 0.8L9.5 5L0 9.2L2.2 5z" fill="context-stroke"/></marker>'
+            '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+            '<line x1="0" y1="0" x2="0" y2="7" stroke="#A89F90" stroke-width="1"/></pattern>'
+            '<radialGradient id="sphere-grad" cx="35%" cy="32%" r="68%">'
+            '<stop offset="0%" stop-color="#FCFBF8"/><stop offset="55%" stop-color="#EAE3D5"/><stop offset="100%" stop-color="#CFC6B4"/></radialGradient>'
+            '</defs>' + body + "</svg>")
 
 
 def line(x1, y1, x2, y2, c=INK, w=1.6, arrow=False, dash=""):
@@ -74,13 +81,13 @@ def scatter(rnd, x0, y0, w, h, cols, rows, jitter=0.3):
 
 def cylinder(x, y, w, h, piston_y, prev_y=None, n=12, seed=1, label=None):
     out = [f'<path d="M{x} {y}V{y + h}H{x + w}V{y}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-           rect(x + 2, piston_y, w - 4, 12, "#b9b4c9", INK, 1.4)]
+           rect(x + 2, piston_y, w - 4, 12, "url(#hatch)", INK, 1.4)]
     if prev_y is not None:
         out.append(line(x + 2, prev_y + 6, x + w - 2, prev_y + 6, ACC, 1.6, dash="6 4"))
     rnd = random.Random(seed)
     top = max(piston_y, prev_y or 0) + 22
     for cx, cy in scatter(rnd, x + 8, top, w - 16, y + h - top - 8, 4, 3):
-        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="{ACC}"/>')
+        out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.2" fill="{HEAT}"/>')
     if label:
         out.append(text(x + w / 2, y + h + 22, label, size=14))
     return "".join(out)
@@ -104,9 +111,9 @@ def f_cylinders():
 def f_piston_area():
     x, y, w = 150, 30, 150
     b = [f'<path d="M{x} {y}V230H{x + w}V{y}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         rect(x + 2, 140, w - 4, 12, "#ece9f3", INK, 1.2, dash="5 4"),
+         rect(x + 2, 140, w - 4, 12, "#EAE4D8", INK, 1.2, dash="5 4"),
          f'<rect x="{x + 2}" y="76" width="{w - 4}" height="64" fill="{FILL}" stroke="none"/>',
-         rect(x + 2, 64, w - 4, 12, "#b9b4c9", INK, 1.4),
+         rect(x + 2, 64, w - 4, 12, "url(#hatch)", INK, 1.4),
          line(x + w + 22, 76, x + w + 22, 140, ACC, 1.4), line(x + w + 15, 76, x + w + 29, 76, ACC, 1.4),
          line(x + w + 15, 140, x + w + 29, 140, ACC, 1.4), text(x + w + 34, 113, "h", "start", 16, ACC, True),
          text(x + w / 2, 114, "ΔV = S·h", size=15),
@@ -137,7 +144,7 @@ def f_pv_curve():
 
 
 def f_energy_box(w_label, q_label, inside):
-    b = [rect(190, 60, 140, 90, "#f4f1fb", INK, 2, 10), text(260, 98, "GAZ", size=17, weight="bold"),
+    b = [rect(190, 60, 140, 90, "#F6F2E9", INK, 2, 10), text(260, 98, "GAZ", size=17, weight="bold"),
          text(260, 124, inside, size=15),
          line(60, 105, 186, 105, GREEN, 3, arrow=True), text(118, 94, w_label, size=15, c=GREEN),
          line(334, 105, 460, 105, ACC, 3, arrow=True), text(400, 94, q_label, size=15, c=ACC)]
@@ -174,7 +181,7 @@ def f_molecules():
     b = []
     for i, (T, scale, seed) in enumerate((("T_1 = 280 K", 14, 4), ("T_2 = 340 K", 26, 5))):
         x0 = 40 + i * 260
-        b.append(rect(x0, 30, 200, 150, "#faf9fd", INK, 2.4, 4))
+        b.append(rect(x0, 30, 200, 150, "#F6F2E9", INK, 2.4, 4))
         rnd = random.Random(seed)
         for cx, cy in scatter(rnd, x0 + 15, 45, 170, 120, 4, 3, 0.2):
             ang = rnd.random() * 2 * math.pi
@@ -199,7 +206,7 @@ def f_isochores():
 def f_cp_split():
     x, w = 70, 140
     b = [f'<path d="M{x} 30V210H{x + w}V30" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         rect(x + 2, 70, w - 4, 12, "#b9b4c9", INK, 1.4), rect(x + 45, 48, 50, 22, "#8f88a8", INK, 1.2),
+         rect(x + 2, 70, w - 4, 12, "url(#hatch)", INK, 1.4), rect(x + 45, 48, 50, 22, "#9E9587", INK, 1.2),
          text(x + w / 2, 150, "ΔU", size=17, italic=True),
          line(x + w / 2, 250, x + w / 2, 214, ACC, 2.6, arrow=True), text(x + w / 2 + 10, 246, "Q", "start", 16, ACC, True),
          line(x + w + 10, 90, x + w + 10, 50, GREEN, 2.6, arrow=True), text(x + w + 18, 62, "W_g", "start", 16, GREEN, True),
@@ -212,8 +219,8 @@ def f_cp_split():
 
 def f_two_bodies():
     b = [rect(30, 30, 460, 150, "none", INK, 1.6, 12, "8 5"),
-         rect(70, 65, 140, 80, "#fde9e1", INK, 1.8, 8), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
-         rect(310, 65, 140, 80, "#e1eefb", INK, 1.8, 8), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
+         rect(70, 65, 140, 80, "#F8E3DC", INK, 1.8, 8), text(140, 100, "A", size=17, weight="bold"), text(140, 124, "65°C", size=15),
+         rect(310, 65, 140, 80, "#DCE8F0", INK, 1.8, 8), text(380, 100, "B", size=17, weight="bold"), text(380, 124, "18°C", size=15),
          line(216, 105, 304, 105, ACC, 3, arrow=True), text(260, 94, "Q", size=16, c=ACC, italic=True),
          text(140, 168, "Q_1 &lt; 0", size=15), text(380, 168, "Q_2 &gt; 0", size=15)]
     return svg(520, 205, "".join(b))
@@ -224,7 +231,7 @@ def f_phases():
     rnd = random.Random(7)
     for i, title in enumerate(("ciało stałe", "ciało stałe i ciecz", "ciecz")):
         x0 = 20 + i * 190
-        b.append(rect(x0, 30, 140, 120, "#faf9fd", INK, 1.8, 6))
+        b.append(rect(x0, 30, 140, 120, "#F6F2E9", INK, 1.8, 6))
         for r in range(5):
             for c in range(6):
                 cx, cy = x0 + 22 + c * 19.5, 50 + r * 20
@@ -241,12 +248,12 @@ def f_phases():
 
 
 def f_heater():
-    b = [rect(20, 85, 120, 56, "#fdf0d8", INK, 1.8, 8), text(80, 118, "GRZAŁKA", size=14, weight="bold"),
+    b = [rect(20, 85, 120, 56, "#F6EAD4", INK, 1.8, 8), text(80, 118, "GRZAŁKA", size=14, weight="bold"),
          line(140, 113, 220, 113, INK, 3), text(180, 103, "E", size=16, italic=True),
          f'<path d="M220 113C255 113 255 60 290 60" fill="none" stroke="{GREEN}" stroke-width="3" marker-end="url(#ar)"/>',
-         f'<path d="M220 113C255 113 255 166 290 166" fill="none" stroke="{ACC}" stroke-width="3" marker-end="url(#ar)"/>',
-         rect(295, 34, 160, 52, "#e5f4ec", INK, 1.8, 8), text(375, 58, "PRÓBKA", size=14, weight="bold"), text(375, 78, "Q_pob", size=14, c=GREEN, italic=True),
-         rect(295, 140, 250, 52, "#efeaf9", INK, 1.8, 8), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"), text(420, 184, "E_strat", size=14, c=ACC, italic=True)]
+         f'<path d="M220 113C255 113 255 166 290 166" fill="none" stroke="{HEAT}" stroke-width="3" marker-end="url(#ar)"/>',
+         rect(295, 34, 160, 52, "#DCECE4", INK, 1.8, 8), text(375, 58, "PRÓBKA", size=14, weight="bold"), text(375, 78, "Q_pob", size=14, c=GREEN, italic=True),
+         rect(295, 140, 250, 52, "#F6F2E9", INK, 1.8, 8), text(420, 164, "NACZYNIE I OTOCZENIE", size=13, weight="bold"), text(420, 184, "E_strat", size=14, c=HEAT, italic=True)]
     return svg(560, 210, "".join(b))
 
 
@@ -260,7 +267,7 @@ def f_pv_point():
 
 
 def f_first_law():
-    b = [rect(160, 50, 160, 90, "#f4f1fb", INK, 2, 10, "8 5"), text(240, 90, "GAZ", size=17, weight="bold"), text(240, 116, "ΔU", size=16, italic=True),
+    b = [rect(160, 50, 160, 90, "#F6F2E9", INK, 2, 10, "8 5"), text(240, 90, "GAZ", size=17, weight="bold"), text(240, 116, "ΔU", size=16, italic=True),
          line(40, 95, 156, 95, ACC, 3, arrow=True), text(95, 84, "Q", size=16, c=ACC, italic=True),
          line(240, 200, 240, 144, GREEN, 3, arrow=True), text(250, 186, "W", "start", 16, GREEN, True),
          text(240, 230, "ΔU = Q + W,  W = −W_g", size=15)]
@@ -279,14 +286,14 @@ def band(x1, y1, x2, y2, w, c, head=None):
     return f'<polygon points="{" ".join("%.1f,%.1f" % q for q in pts)}" fill="{c}" fill-opacity=".85"/>'
 
 
-def box(x, y, w, h, title, sub="", fill="#f4f1fb", size=13):
+def box(x, y, w, h, title, sub="", fill="#F6F2E9", size=13):
     out = [rect(x, y, w, h, fill, INK, 1.8, 8), text(x + w / 2, y + h / 2 + (-4 if sub else 5), title, size=size, weight="bold")]
     if sub:
         out.append(text(x + w / 2, y + h / 2 + 16, sub, size=size, italic=True))
     return "".join(out)
 
 
-HOT, COLD = "#fde9e1", "#e1eefb"
+HOT, COLD = "#F8E3DC", "#DCE8F0"
 
 
 def f_adiabatic():
@@ -297,7 +304,7 @@ def f_adiabatic():
          text(48, 140, "Q = 0", "end", 14, ACC), text(432, 160, "Q = 0", "start", 14, ACC),
          text(240, 262, "ΔU = W &gt; 0", size=15)]
     for x in (60, 170, 310, 420):
-        b.append(line(x, 40, x, 210, "#8f88a8", 6))
+        b.append(line(x, 40, x, 210, "#9E9587", 6))
     return svg(500, 275, "".join(b))
 
 
@@ -324,8 +331,8 @@ def f_adiabat_isotherm():
 
 def f_engine():
     b = [box(150, 20, 180, 52, "GRZEJNIK", "T_gor", HOT), box(150, 150, 180, 56, "CZYNNIK ROBOCZY"), box(150, 284, 180, 52, "CHŁODNICA", "T_zim", COLD),
-         band(240, 74, 240, 148, 30, "#d9603b"), text(266, 116, "Q_pob", "start", 15, "#b4472a", True),
-         band(240, 208, 240, 282, 18, "#3f7fc0"), text(260, 250, "Q_odd", "start", 15, "#2f6aa6", True),
+         band(240, 74, 240, 148, 30, HEAT), text(266, 116, "Q_pob", "start", 15, HEAT, True),
+         band(240, 208, 240, 282, 18, ACC), text(260, 250, "Q_odd", "start", 15, ACC, True),
          band(332, 178, 420, 178, 12, GREEN), text(426, 172, "W_{g,cykl}", "start", 15, GREEN, True),
          text(240, 362, "W_{g,cykl} = Q_pob − Q_odd", size=15)]
     # mała pętla p(V)
@@ -343,11 +350,11 @@ def f_efficiency():
         y = 40 + i * 80
         W = 420 * w / 100
         b += [text(20, y + 24, label, "start", 14),
-              rect(110, y, W, 36, "#cfe9dc", INK, 1.4), text(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold"),
-              rect(110 + W, y, 420 - W, 36, "#dbe6f6", INK, 1.4), text(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c="#2f6aa6", weight="bold")]
+              rect(110, y, W, 36, "#DCECE4", INK, 1.4), text(110 + W / 2, y + 24, f"{w}%", size=14, c=GREEN, weight="bold"),
+              rect(110 + W, y, 420 - W, 36, "#E1ECF3", INK, 1.4), text(110 + W + (420 - W) / 2, y + 24, f"{100 - w}%", size=14, c=ACC, weight="bold")]
     b += [line(110, 20, 530, 20, INK, 1.2), line(110, 14, 110, 26, INK, 1.2), line(530, 14, 530, 26, INK, 1.2), text(320, 14, "Q_pob = 100%", size=13),
-          rect(120, 214, 18, 14, "#cfe9dc", INK, 1), text(146, 226, "praca użyteczna", "start", 13),
-          rect(320, 214, 18, 14, "#dbe6f6", INK, 1), text(346, 226, "ciepło oddane", "start", 13)]
+          rect(120, 214, 18, 14, "#DCECE4", INK, 1), text(146, 226, "praca użyteczna", "start", 13),
+          rect(320, 214, 18, 14, "#E1ECF3", INK, 1), text(346, 226, "ciepło oddane", "start", 13)]
     return svg(560, 245, "".join(b))
 
 
@@ -357,9 +364,9 @@ def f_heats():
         x = 100 + i * 125
         b += [line(x, 114, x, 126, INK, 1.4), text(x, 148 if kind != "out" else 98, name, size=15, weight="bold")]
         if kind == "in":
-            b += [line(x, 40, x, 110, "#c2502e", 3, arrow=True), text(x + 8, 60, "Q &gt; 0", "start", 13, "#c2502e")]
+            b += [line(x, 40, x, 110, HEAT, 3, arrow=True), text(x + 8, 60, "Q &gt; 0", "start", 13, HEAT)]
         elif kind == "out":
-            b += [line(x, 130, x, 200, "#2f6aa6", 3, arrow=True), text(x + 10, 192, "Q &lt; 0", "start", 13, "#2f6aa6")]
+            b += [line(x, 130, x, 200, ACC, 3, arrow=True), text(x + 10, 192, "Q &lt; 0", "start", 13, ACC)]
         else:
             b.append(text(x, 92, "Q = 0", size=13))
     b += [text(300, 232, "Q_pob = Q(I) + Q(III)", size=14), text(300, 256, "Q_odd = |Q(II)|", size=14),
@@ -374,8 +381,8 @@ def f_reversed():
         b += [text(20, y0 + 16, title, "start", 14, weight="bold"),
               box(20, y0 + 60, 140, 54, cold, csub, COLD), box(200, y0 + 60, 140, 54, "CZYNNIK"),
               box(380, y0 + 60, 140, 54, hot, "", HOT, 11.5),
-              line(162, y0 + 87, 197, y0 + 87, "#3f7fc0", 3, arrow=True), line(342, y0 + 87, 377, y0 + 87, "#d9603b", 3, arrow=True),
-              text(180, y0 + 78, "Q", "middle", 13, "#2f6aa6", True), text(360, y0 + 78, "Q", "middle", 13, "#b4472a", True),
+              line(162, y0 + 87, 197, y0 + 87, ACC, 3, arrow=True), line(342, y0 + 87, 377, y0 + 87, HEAT, 3, arrow=True),
+              text(180, y0 + 78, "Q", "middle", 13, ACC, True), text(360, y0 + 78, "Q", "middle", 13, HEAT, True),
               line(270, y0 + 12, 270, y0 + 56, GREEN, 3, arrow=True), text(278, y0 + 32, "W", "start", 15, GREEN, True)]
         gx = 90 if goal_cold else 450
         b += [line(gx, y0 + 118, gx, y0 + 134, ACC, 1.4), text(gx, y0 + 152, "efekt użyteczny", size=13, c=ACC, weight="bold")]
@@ -386,10 +393,10 @@ def f_cop():
     for i, (q, label) in enumerate(((300, "pompa 1"), (180, "pompa 2"))):
         y = 30 + i * 70
         b += [text(20, y + 24, label, "start", 14),
-              rect(100, y, 100, 36, "#cfe9dc", INK, 1.4), text(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold"),
-              rect(200, y, q, 36, "#dbe6f6", INK, 1.4), text(200 + q / 2, y + 24, "Q_pob", size=14, c="#2f6aa6", italic=True, weight="bold"),
-              line(100, y + 46, 200 + q, y + 46, "#c2502e", 1.4), line(100, y + 41, 100, y + 51, "#c2502e", 1.4), line(200 + q, y + 41, 200 + q, y + 51, "#c2502e", 1.4),
-              text(150 + q / 2 + 50, y + 63, "Q_odd", size=13, c="#c2502e", italic=True)]
+              rect(100, y, 100, 36, "#DCECE4", INK, 1.4), text(150, y + 24, "W", size=14, c=GREEN, italic=True, weight="bold"),
+              rect(200, y, q, 36, "#E1ECF3", INK, 1.4), text(200 + q / 2, y + 24, "Q_pob", size=14, c=ACC, italic=True, weight="bold"),
+              line(100, y + 46, 200 + q, y + 46, HEAT, 1.4), line(100, y + 41, 100, y + 51, HEAT, 1.4), line(200 + q, y + 41, 200 + q, y + 51, HEAT, 1.4),
+              text(150 + q / 2 + 50, y + 63, "Q_odd", size=13, c=HEAT, italic=True)]
     b += [text(320, 186, "praca dostarczona W  +  ciepło pobrane Q_pob  =  ciepło oddane Q_odd", size=13)]
     return svg(640, 200, "".join(b))
 
@@ -410,21 +417,21 @@ def f_cop_limit():
 
 def f_second_law():
     b = []
-    rows = ((("FILIŻANKA", "gorąca", HOT), None, ("POWIETRZE", "chłodne", COLD), "#c2502e", "samorzutnie", False),
-            (("CIAŁO", "chłodniejsze", COLD), None, ("CIAŁO", "cieplejsze", HOT), "#3f7fc0", "jako jedyny skutek: niemożliwe", True),
-            (("CIAŁO", "chłodniejsze", COLD), ("URZĄDZENIE", "", "#f4f1fb"), ("CIAŁO", "cieplejsze", HOT), "#3f7fc0", "z dopływem pracy: możliwe", False))
+    rows = ((("FILIŻANKA", "gorąca", HOT), None, ("POWIETRZE", "chłodne", COLD), HEAT, "samorzutnie", False),
+            (("CIAŁO", "chłodniejsze", COLD), None, ("CIAŁO", "cieplejsze", HOT), ACC, "jako jedyny skutek: niemożliwe", True),
+            (("CIAŁO", "chłodniejsze", COLD), ("URZĄDZENIE", "", "#F6F2E9"), ("CIAŁO", "cieplejsze", HOT), ACC, "z dopływem pracy: możliwe", False))
     for i, (a, mid, c, col, caption, crossed) in enumerate(rows):
         y = 30 + i * 95
         b += [text(20, y + 32, caption, "start", 13), box(250, y, 120, 54, *a, size=12)]
         if mid:
             b += [box(410, y, 120, 54, *mid, size=12), box(570, y, 120, 54, *c, size=12),
-                  line(372, y + 27, 408, y + 27, col, 3, arrow=True), line(532, y + 27, 568, y + 27, "#c2502e", 3, arrow=True),
+                  line(372, y + 27, 408, y + 27, col, 3, arrow=True), line(532, y + 27, 568, y + 27, HEAT, 3, arrow=True),
                   line(470, y - 22, 470, y - 2, GREEN, 3, arrow=True), text(478, y - 8, "W", "start", 14, GREEN, True)]
         else:
             b += [box(490, y, 120, 54, *c, size=12), line(372, y + 27, 488, y + 27, col, 3, arrow=True),
                   text(430, y + 18, "Q", size=14, c=col, italic=True)]
             if crossed:
-                b += [line(414, y + 12, 446, y + 42, "#b0242a", 3), line(446, y + 12, 414, y + 42, "#b0242a", 3)]
+                b += [line(414, y + 12, 446, y + 42, HEAT, 3), line(446, y + 12, 414, y + 42, HEAT, 3)]
     return svg(710, 305, "".join(b))
 
 
@@ -433,11 +440,11 @@ def f_reversibility():
          line(115, 92, 115, 70, ACC, 2, arrow=True), line(115, 120, 115, 142, ACC, 2, arrow=True),
          text(115, 262, "idealizacja procesu odwracalnego", size=13, c=ACC),
          cylinder(330, 40, 110, 170, 100, seed=9, label="z tarciem"),
-         text(385, 262, "proces nieodwracalny", size=13, c="#b0242a")]
+         text(385, 262, "proces nieodwracalny", size=13, c=HEAT)]
     for y in (96, 104, 112):
-        b += [line(318, y, 330, y + 4, "#b0242a", 1.6), line(440, y + 4, 452, y, "#b0242a", 1.6)]
-    b += [line(322, 128, 302, 140, "#b0242a", 2, arrow=True), line(448, 128, 468, 140, "#b0242a", 2, arrow=True),
-          text(296, 160, "energia", "end", 12, "#b0242a"), text(474, 160, "do ścianek", "start", 12, "#b0242a")]
+        b += [line(318, y, 330, y + 4, HEAT, 1.6), line(440, y + 4, 452, y, HEAT, 1.6)]
+    b += [line(322, 128, 302, 140, HEAT, 2, arrow=True), line(448, 128, 468, 140, HEAT, 2, arrow=True),
+          text(296, 160, "energia", "end", 12, HEAT), text(474, 160, "do ścianek", "start", 12, HEAT)]
     return svg(570, 280, "".join(b))
 
 FIGURES = {

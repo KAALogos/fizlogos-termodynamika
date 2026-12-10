@@ -9,7 +9,7 @@ from mech_figures import RED, arc, arrow, dot, panel_title, poly, polygon  # noq
 from bryla_figures import circle, hdim  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-STAR = "#e3a21a"
+STAR = "#C98A1C"
 
 
 def vec(a, p0, p1, c=ACC, w=2.4, dash=""):
@@ -30,7 +30,7 @@ def ell(a, cx, cy, ra, rb, c=INK, w=1.8, dash="", fill="none"):
             + (f' stroke-dasharray="{dash}"' if dash else "") + "/>")
 
 
-def body(a, cx, cy, r, fill=FILL, c=INK):
+def body(a, cx, cy, r, fill="url(#sphere-grad)", c=INK):
     return ell(a, cx, cy, r, r, c, 1.6, fill=fill)
 
 
@@ -169,7 +169,7 @@ def f_moment_pedu():
     b += [panel_title(380, 24, "B"), ell(a2, 0, 0, 5, 4, INK, 1.8), star(a2, *F)]
     for M0, M1 in ((-0.1, 0.1), (math.pi - 0.1, math.pi + 0.1)):
         pts = [a2.p(*F)] + [a2.p(*kepler_point(solve_E(M0 + (M1 - M0) * k / 30))) for k in range(31)]
-        b += [polygon(pts, "#cfc3ee", ACC, 1.2)]
+        b += [polygon(pts, "#DCE8F0", ACC, 1.2)]
     b += [lab(a2, -5, 0, "P", "end", 13, weight="bold", dx=-8, dy=5), lab(a2, 5, 0, "A", "start", 13, weight="bold", dx=8, dy=5),
           lab(a2, 0, -4.6, "jednakowe pola w jednakowych czasach", size=11, dy=6)]
     return svg(730, 345, "".join(b))
@@ -219,7 +219,7 @@ def f_hubble():
 
 
 def spectrum_bar(x0, y0, w, h, lo, hi, lines_nm, step):
-    out = [rect(x0, y0, w, h, "#f3f1f8", INK, 1.2)]
+    out = [rect(x0, y0, w, h, "#F4F0E7", INK, 1.2)]
     p = lambda lam: x0 + (lam - lo) / (hi - lo) * w
     for lam in range(lo, hi + 1, step):
         out += [line(p(lam), y0 + h, p(lam), y0 + h + 5, INK, 1)]
@@ -237,7 +237,7 @@ def f_widmo():
         b += [line(p(l1), 96, p(l2), 170, ACC, 1.4, dash="5 4"), text(p(l1), 40, f"{l1}", size=11), text(p(l2), 236, f"{l2}", size=11)]
     b += [text(x0 + w, 262, "λ [nm]", "end", 13)]
     for lam in range(380, 701, 40):
-        b += [text(p(lam), 116, str(lam), size=10, c="#6d6a80")]
+        b += [text(p(lam), 116, str(lam), size=10, c="#6E685E")]
     return svg(620, 275, "".join(b))
 
 
@@ -283,10 +283,10 @@ def g03():
         b += [dot(*a.p(*q), 6), lab(a, *q, n, "end" if n == "K" else "middle", 14, weight="bold", dx=-8 if n == "K" else 0, dy=-8 if n == "K" else 22)]
     x0, w = 470, 300
     bar, p = spectrum_bar(x0, 90, w, 46, 490, 510, (505,), 5)
-    b += [panel_title(450, 24, "B · źródło N"), bar, line(p(500), 92, p(500), 134, "#9a97ad", 3, dash="4 3"),
-          text(p(500), 80, "500", size=12, c="#6d6a80"), text(p(505), 80, "505", size=12), text(x0 + w, 168, "λ [nm]", "end", 12)]
+    b += [panel_title(450, 24, "B · źródło N"), bar, line(p(500), 92, p(500), 134, "#9E9587", 3, dash="4 3"),
+          text(p(500), 80, "500", size=12, c="#6E685E"), text(p(505), 80, "505", size=12), text(x0 + w, 168, "λ [nm]", "end", 12)]
     for lam in (490, 495, 500, 505, 510):
-        b += [text(p(lam), 152, str(lam), size=10, c="#6d6a80")]
+        b += [text(p(lam), 152, str(lam), size=10, c="#6E685E")]
     b += [text(x0, 200, "szara: λ_emit, czarna: λ_obs", "start", 12)]
     return svg(800, 290, "".join(b))
 

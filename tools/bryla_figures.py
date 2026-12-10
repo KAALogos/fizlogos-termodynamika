@@ -155,7 +155,7 @@ def b01():
     k, x0, y0 = 110, 70, 150
     p = lambda x: (x0 + x * k, y0)
     A, B, S, K, K2 = p(0), p(4), p(2), p(1), p(3)
-    b = [rect(x0 - 26, 40, 20, 200, "#e9e6f0", INK, 1.2), rect(A[0], y0 - 7, 4 * k, 14, FILL, INK, 1.4, 4), circle(*A, 7, "#ffffff"),
+    b = [rect(x0 - 26, 40, 20, 200, "url(#hatch)", INK, 1.2), rect(A[0], y0 - 7, 4 * k, 14, FILL, INK, 1.4, 4), circle(*A, 7, "#ffffff"),
          text(A[0] - 2, y0 + 34, "A", "end", 14, weight="bold"), text(B[0] + 8, y0 + 26, "B", "start", 14, weight="bold"),
          dot(*S, 4), text(S[0] + 6, y0 - 12, "S", "start", 14), dot(*K, 4), text(K[0] + 6, y0 - 12, "K", "start", 14),
          arrow(S[0], y0, S[0], y0 + 70, INK, 2.4), text(S[0] + 6, y0 + 70, "Q = 200 N", "start", 13),
@@ -177,7 +177,7 @@ def b02():
          line(xA, cy, xA, yK - 18, INK, 2), dot(xA, cy, 4), text(xA + 6, cy - 6, "A", "start", 13, weight="bold"),
          arc(cx, cy, R + 16, 100, 220, ACC, 1.8, True), text(cx - R - 22, cy - 30, "M_s", "end", 13, ACC, True),
          arrow(xA, cy, xA, cy + 50, RED, 2.2), text(xA + 6, cy + 46, "T", "start", 13, RED, True),
-         rect(xA - 24, yK - 18, 48, 36, "#e9e6f0", INK, 1.4), arrow(xA, yK - 18, xA, yK - 56, RED, 2.4), text(xA - 6, yK - 44, "T", "end", 13, RED, True),
+         rect(xA - 24, yK - 18, 48, 36, "#EAE4D8", INK, 1.4), arrow(xA, yK - 18, xA, yK - 56, RED, 2.4), text(xA - 6, yK - 44, "T", "end", 13, RED, True),
          arrow(xA, yK + 18, xA, yK + 62, INK, 2.4), text(xA + 6, yK + 58, "mg", "start", 13, INK, True),
          arrow(xA + 90, yK + 40, xA + 90, yK - 50, GREEN, 1.8), text(xA + 96, yK - 44, "q", "start", 14, GREEN, True), text(xA + 34, yK + 5, "4 kg", "start", 12)]
     return svg(330, 320, "".join(b))

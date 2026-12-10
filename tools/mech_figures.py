@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from intro_figures import ACC, FILL, GREEN, GRID, INK, Axes, line, rect, svg, text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-RED = "#a3342b"
-WATER = "#dcebf7"
+RED = "#B83B24"
+WATER = "#E1EDF4"
 
 
 def arrow(x0, y0, x1, y1, c=ACC, w=2.4, dash=""):
@@ -81,7 +81,7 @@ def f_acc_graphs():
     b = [top.draw(range(0, 7), range(-2, 4), "t [s]", "a_x [m/s²]"), bot.draw(range(0, 7), range(0, 9, 2), "t [s]", "v_x [m/s]")]
     b.append(seg(top, (0, 0), (6.4, 0), INK, 1.2))
     b.append(polygon([top.p(0, 0), top.p(0, 2), top.p(2, 2), top.p(2, 0)], FILL))
-    b.append(polygon([top.p(2, 0), top.p(2, -1), top.p(6, -1), top.p(6, 0)], "#e3f0ea"))
+    b.append(polygon([top.p(2, 0), top.p(2, -1), top.p(6, -1), top.p(6, 0)], "#DCECE4"))
     b += [seg(top, (0, 2), (2, 2), ACC, 2.6), seg(top, (2, -1), (6, -1), GREEN, 2.6),
           f'<circle cx="{top.p(2, 2)[0]:.1f}" cy="{top.p(2, 2)[1]:.1f}" r="4" fill="white" stroke="{ACC}" stroke-width="1.6"/>',
           dot(*top.p(2, -1), 4, GREEN)]
@@ -111,7 +111,7 @@ def f_projectile():
 
 def f_forces_top():
     a = Axes(140, 270, 280, 240, (-1.5, 4), (-1, 4.5))
-    b = [rect(*a.p(-1, 0.5), a.p(1, 0)[0] - a.p(-1, 0)[0], a.p(0, -0.5)[1] - a.p(0, 0.5)[1], "#ece9f3", INK, 1.6, 6)]
+    b = [rect(*a.p(-1, 0.5), a.p(1, 0)[0] - a.p(-1, 0)[0], a.p(0, -0.5)[1] - a.p(0, 0.5)[1], "#EFEAE0", INK, 1.6, 6)]
     b += [seg(a, (3, 0), (3, 4), INK, 1.2, "5 4"), seg(a, (0, 4), (3, 4), INK, 1.2, "5 4")]
     b += [vec(a, (0, 0), (3, 0), ACC), vec(a, (0, 0), (0, 4), GREEN), vec(a, (0, 0), (3, 4), RED, 2.4, "8 5"), dot(*a.p(0, 0), 4)]
     b += [text(*a.p(3.1, -0.35), "F_1 = 6 N", "start", 14, ACC, True), text(*a.p(0.15, 4.15), "F_2 = 8 N", "start", 14, GREEN, True),
@@ -124,7 +124,7 @@ def f_incline():
     s = 80
     ox, oy = 50, 290
     P = lambda x, y: (ox + x * s, oy - y * s)  # noqa: E731
-    b = [polygon([P(0, 0), P(4, 3), P(4, 0)], "#efedf5", INK, 1.6)]
+    b = [polygon([P(0, 0), P(4, 3), P(4, 0)], "#EFEAE0", INK, 1.6)]
     b.append(arc(*P(0, 0), 46, 0, 36.87))
     b.append(text(P(0, 0)[0] + 58, P(0, 0)[1] - 10, "α", "start", 16, italic=True))
     S = P(2, 1.5)
@@ -152,7 +152,7 @@ def f_force_time():
     a = Axes(70, 250, 380, 210, (0, 5.4), (-4, 8))
     b = [a.draw(range(0, 6), range(-4, 9, 2), "t [s]", "F_Wx [N]"), seg(a, (0, 0), (5.4, 0), INK, 1.2)]
     b.append(polygon([a.p(0, 0), a.p(0, 6), a.p(2, 6), a.p(2, 0)], FILL))
-    b.append(polygon([a.p(2, 0), a.p(2, -2), a.p(5, -2), a.p(5, 0)], "#f6e3e1"))
+    b.append(polygon([a.p(2, 0), a.p(2, -2), a.p(5, -2), a.p(5, 0)], "#F8E3DC"))
     b += [seg(a, (0, 6), (2, 6), ACC, 2.6), seg(a, (2, -2), (5, -2), RED, 2.6)]
     b += [text(*a.p(1, 3), "popęd > 0", size=13, c=ACC), text(*a.p(3.5, -1.15), "popęd < 0", size=13, c=RED)]
     return svg(500, 285, "".join(b))
@@ -256,7 +256,7 @@ def f_momentum_sum():
     return svg(500, 340, "".join(b))
 
 
-def cart(x, y, w, label, fill="#ece9f3"):
+def cart(x, y, w, label, fill="#EAE4D8"):
     return (rect(x - w / 2, y - 34, w, 30, fill, INK, 1.6, 5)
             + f'<circle cx="{x - w / 4:.1f}" cy="{y:.1f}" r="6" fill="white" stroke="{INK}" stroke-width="1.6"/>'
             + f'<circle cx="{x + w / 4:.1f}" cy="{y:.1f}" r="6" fill="white" stroke="{INK}" stroke-width="1.6"/>'
@@ -284,7 +284,7 @@ def f_u_tube():
     path = (f"M{lx0} {top}V{y0}H{rx1}V{top}M{rx0} {top}V{inner}H{lx1}V{top}")
     b = [f'<path d="M{lx0} {surf}V{y0}H{rx1}V{surf}H{rx0}V{inner}H{lx1}V{surf}Z" fill="{WATER}"/>',
          f'<path d="{path}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         line(lx0, surf, lx1, surf, "#2f6c9b", 1.6), line(rx0, surf, rx1, surf, "#2f6c9b", 1.6)]
+         line(lx0, surf, lx1, surf, "#1B4D6E", 1.6), line(rx0, surf, rx1, surf, "#1B4D6E", 1.6)]
     yA = y0 - 0.2 * s
     A, B = ((lx0 + lx1) / 2, yA), ((rx0 + rx1) / 2, yA)
     b += [line(lx0 - 20, yA, rx1 + 20, yA, ACC, 1.2, dash="6 4"), dot(*A, 4.5, ACC), dot(*B, 4.5, ACC),
@@ -298,7 +298,7 @@ def f_u_tube():
 def f_press():
     b = [f'<path d="M60 70V230H400V70M100 70V190H330V70" fill="none" stroke="{INK}" stroke-width="2.2"/>',
          f'<path d="M62 120V228H398V120H332V192H98V120Z" fill="{WATER}"/>',
-         rect(62, 108, 36, 12, "#b9b4c9", INK, 1.4), rect(332, 108, 66, 12, "#b9b4c9", INK, 1.4),
+         rect(62, 108, 36, 12, "url(#hatch)", INK, 1.4), rect(332, 108, 66, 12, "url(#hatch)", INK, 1.4),
          rect(62, 160, 36, 10, "none", INK, 1, dash="4 3"), rect(332, 98, 66, 10, "none", INK, 1, dash="4 3")]
     b += [arrow(80, 50, 80, 104, ACC), text(90, 56, "F_1", "start", 15, ACC, True), arrow(365, 96, 365, 30, GREEN),
           text(375, 40, "F_2", "start", 15, GREEN, True)]
@@ -313,8 +313,8 @@ def f_submerged():
     Y = lambda y: 290 - y * s * 0.9  # noqa: E731
     b = [f'<rect x="{X(0)}" y="{Y(0.5):.1f}" width="{0.5 * s}" height="{Y(0) - Y(0.5):.1f}" fill="{WATER}"/>',
          f'<path d="M{X(0)} {Y(0.6):.1f}V{Y(0):.1f}H{X(0.5)}V{Y(0.6):.1f}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-         line(X(0), Y(0.5), X(0.5), Y(0.5), "#2f6c9b", 1.6),
-         rect(X(0.2), f"{Y(0.25):.1f}", 0.1 * s, f"{Y(0.15) - Y(0.25):.1f}", "#c9c3dc", INK, 1.6)]
+         line(X(0), Y(0.5), X(0.5), Y(0.5), "#1B4D6E", 1.6),
+         rect(X(0.2), f"{Y(0.25):.1f}", 0.1 * s, f"{Y(0.15) - Y(0.25):.1f}", "#C9C0B1", INK, 1.6)]
     xm, top_, bot_ = X(0.25), Y(0.25), Y(0.15)
     xp = X(0.225)
     b += [arrow(xp, top_ - 34, xp, top_ - 2, INK, 1.8), arrow(xp, bot_ + 52, xp, bot_ + 2, INK, 1.8)]
@@ -335,7 +335,7 @@ def barometer(cx, base, scale, h_label, top_label, atm_label, hide_scale=False):
          f'<path d="M{cx - 90} {surf - 20}V{surf + 50}H{cx + 90}V{surf - 20}" fill="none" stroke="{INK}" stroke-width="2.2"/>',
          f'<rect x="{cx - tube_w / 2}" y="{surf - h:.1f}" width="{tube_w}" height="{h + 30:.1f}" fill="{WATER}"/>',
          f'<path d="M{cx - tube_w / 2} {surf + 30}V{top:.1f}H{cx + tube_w / 2}V{surf + 30}" fill="none" stroke="{INK}" stroke-width="1.8"/>',
-         line(cx - 130, surf, cx + 130, surf, INK, 1, dash="5 4"), line(cx - tube_w / 2, surf - h, cx + tube_w / 2, surf - h, "#2f6c9b", 1.6),
+         line(cx - 130, surf, cx + 130, surf, INK, 1, dash="5 4"), line(cx - tube_w / 2, surf - h, cx + tube_w / 2, surf - h, "#1B4D6E", 1.6),
          dot(cx, surf, 3.5, ACC), dot(cx + 55, surf, 3.5, ACC), bar(cx - 40, surf, cx - 40, surf - h, h_label, INK, -1),
          text(cx + 14, (top + surf - h) / 2 + 5, top_label, "start", 12, ACC), text(cx + 40, surf - 28, atm_label, "start", 12, ACC),
          text(cx + 134, surf + 4, "y = 0", "start", 12)]
@@ -370,13 +370,13 @@ def m02():
     s = 62
     ox, oy = 410, 225
     P = lambda x, y: (ox + x * s, oy - y * s)  # noqa: E731
-    b += [panel_title(380, 22, "B"), polygon([P(0, 0), P(4, 3), P(4, 0)], "#efedf5", INK, 1.6), arc(*P(0, 0), 40, 0, 36.87),
+    b += [panel_title(380, 22, "B"), polygon([P(0, 0), P(4, 3), P(4, 0)], "#EFEAE0", INK, 1.6), arc(*P(0, 0), 40, 0, 36.87),
           text(P(0, 0)[0] + 50, P(0, 0)[1] - 8, "α", "start", 15, italic=True)]
     c = P(2, 1.5)
     ang = math.atan2(3, 4)
     w, h = 54, 22
     b.append(f'<g transform="translate({c[0]:.1f} {c[1]:.1f}) rotate({-math.degrees(ang):.2f})">'
-             + rect(-w / 2, -h - 8, w, h, "#ece9f3", INK, 1.6, 4)
+             + rect(-w / 2, -h - 8, w, h, "#EAE4D8", INK, 1.6, 4)
              + f'<circle cx="{-w / 4}" cy="-5" r="5" fill="#777" stroke="{INK}"/><circle cx="{w / 4}" cy="-5" r="5" fill="#777" stroke="{INK}"/>'
              + "</g>")
     base = (ox + 30, 80)
@@ -390,7 +390,7 @@ def m03():
     b = [panel_title(20, 22, "A")]
     O = (110, 140)
     r = 70
-    b += [f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="#efedf5" stroke="{INK}" stroke-width="1.8"/>', dot(*O, 3.5), dot(O[0] + r, O[1], 5, ACC),
+    b += [f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="#EFEAE0" stroke="{INK}" stroke-width="1.8"/>', dot(*O, 3.5), dot(O[0] + r, O[1], 5, ACC),
           line(*O, O[0] + r, O[1], INK, 1.1, dash="4 3"), text(O[0] + r / 2, O[1] + 16, "R = 0,5 m", size=11),
           text(O[0] + r + 8, O[1] - 6, "P", "start", 14, weight="bold"), arc(*O, r + 16, 20, 80, ACC, 2, True), text(O[0] - 6, O[1] + 16, "O", "end", 13)]
     b += [panel_title(230, 22, "B")]
@@ -445,8 +445,8 @@ def m05():
               rect(x0 + 35, 150 - (100 - depth), 30, 100, "#d8cfb8", INK, 1.4), text(x0 + 50, 250, lab, size=12)]
     b += [text(215, 86, "V_zan = 1,5 dm³", size=11, c=ACC), text(105, 50, "pływak: 0,01 m² × 0,2 m", size=11)]
     b += [panel_title(280, 22, "B"), f'<path d="M290 70V210H520V70M320 70V180H440V70" fill="none" stroke="{INK}" stroke-width="2.2"/>',
-          f'<path d="M292 112V208H518V112H442V182H318V112Z" fill="{WATER}"/>', rect(292, 100, 26, 12, "#b9b4c9", INK, 1.4),
-          rect(442, 100, 76, 12, "#b9b4c9", INK, 1.4), arrow(305, 44, 305, 96, ACC), text(314, 52, "F_1 = 15 N", "start", 12, ACC),
+          f'<path d="M292 112V208H518V112H442V182H318V112Z" fill="{WATER}"/>', rect(292, 100, 26, 12, "url(#hatch)", INK, 1.4),
+          rect(442, 100, 76, 12, "url(#hatch)", INK, 1.4), arrow(305, 44, 305, 96, ACC), text(314, 52, "F_1 = 15 N", "start", 12, ACC),
           text(305, 232, "S_1 = 5 cm²", size=11), text(480, 232, "S_2 = 30 cm²", size=11)]
     b += [panel_title(560, 22, "C"), barometer(680, 200, 130, "h", "p_pary = 50 Pa", "p_at = 98 150 Pa")]
     return svg(900, 270, "".join(b))

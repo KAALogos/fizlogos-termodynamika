@@ -19,6 +19,7 @@ def build(output):
         "__TASKS__": "\n".join((SOURCE / name).read_text("utf8") for name in ("tasks.js", "tasks_mech.js", "tasks_bryla.js", "tasks_graw.js")),
         "__COACHING__": (SOURCE / "coaching.js").read_text("utf8"),
         "__INTROS__": (SOURCE / "intros.js").read_text("utf8"),
+        "__SIMS__": (SOURCE / "sims.js").read_text("utf8"),
         "__APP__": (SOURCE / "app.js").read_text("utf8"),
         "__IMAGES__": json.dumps(assets),
     }
