@@ -3,3 +3,5 @@ __pycache__/
 .venv/
 .playwright/
 test-results/
+work/shots*/
+work/svg_*/

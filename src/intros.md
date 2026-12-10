@@ -2212,3 +2212,504 @@ W barometrze rurkę odchylono od pionu, bez zmiany warunków i bez odsłonięcia
 Odpowiedź:
 Nie. W równaniu występuje pionowa różnica poziomów cieczy.
 :::
+
+## Temat 10
+
+### 1.1 Bryła sztywna i środek masy
+
+:::pytanie
+Czy środek masy metalowej obręczy musi leżeć w metalu?
+Odpowiedź:
+Nie. Przy symetrycznym rozkładzie masy leży w środku obręczy, gdzie może nie być materiału.
+:::
+
+Bryła sztywna to model ciała, w którym odległości między dowolnymi punktami nie zmieniają się. Ciało może się przesuwać, obracać lub wykonywać oba rodzaje ruchu naraz. Środek masy S jest punktem wyznaczonym przez rozkład masy. W jednorodnym polu grawitacyjnym wypadkową siłę ciężkości można przyłożyć w S.
+
+Dla punktów o masach m_i i współrzędnych x_i, y_i:
+
+x_S = Σ(m_{i}x_i)/Σm_i
+
+y_S = Σ(m_{i}y_i)/Σm_i
+
+Σ oznacza sumowanie po wszystkich częściach. W przypadku jednorodnych elementów o regularnych kształtach można użyć ich środków geometrycznych.
+
+:::rysunek b-srodek-masy
+Osie x i y w metrach, początek O=(0,0), x w prawo, y w górę. Trzy punkty połączone nieważkim sztywnym szkieletem: A=(0,0), m_A=2 kg; B=(3,0), m_B=1 kg; C=(0,3), m_C=3 kg. Zaznaczyć S=(0,5; 1,5), przerywane rzuty S na obie osie. Wektory ciężaru pionowo w dół od A, B, C w proporcjach 2:1:3. Osobno zaznaczyć wypadkowy ciężar w S, nie jako dodatkową siłę.
+:::
+
+**Przykład rozwiązany**
+
+Trzy małe elementy o masach i położeniach jak na rysunku są połączone lekkim szkieletem.
+
+1. Masa układu to 2 + 1 + 3 = 6 kg.
+2. x_S = (2·0 + 1·3 + 3·0)/6 m = 0,5 m.
+3. y_S = (2·0 + 1·0 + 3·3)/6 m = 1,5 m.
+
+:::dlaczego Średnia ważona
+Każda współrzędna jest ważona masą. Gdyby wszystkie części miały jednakowe masy, wystarczyłaby średnia arytmetyczna ich współrzędnych. Tutaj większa masa przy C przesuwa S w jego stronę.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Do punktu B dołączono dodatkowe 2 kg. W liczniku wzoru na x_S pojawia się teraz składnik 3·3.
+
+:::pytanie
+Uzupełnij mianownik i wyznacz x_S.
+Odpowiedź:
+Masa całkowita to 8 kg, x_S = 9/8 m = 1,125 m.
+:::
+
+:::pytanie
+Czy środek masy jednorodnej kuli przesunie się względem kuli po jej obróceniu wokół środka?
+Odpowiedź:
+Nie. Rozkład masy względem środka pozostaje symetryczny.
+:::
+
+### 1.2 Moment siły i ramię
+
+:::pytanie
+Czy siła przyłożona do końca klucza płasko wzdłuż jego rękojeści może obrócić śrubę wokół jej osi?
+Odpowiedź:
+Nie, jeśli prosta działania siły przechodzi przez oś śruby. Siła ma wtedy zerowe ramię.
+:::
+
+Moment siły opisuje zdolność siły do zmiany ruchu obrotowego. W ruchu płaskim względem punktu O jego wartość zależy od siły F i ramienia d, czyli odległości O od prostej działania siły, mierzonej prostopadle.
+
+|M| = Fd = Fr·sin α
+
+r oznacza odległość punktu przyłożenia od O, α – kąt między wektorem od O do punktu przyłożenia i siłą. Jednostka momentu to N·m; nie zapisujemy jej jako J, mimo jednakowego wymiaru. Przyjmujemy dodatni moment przeciwny do ruchu wskazówek zegara w płaszczyźnie rysunku, ujemny – zgodny.
+
+:::rysunek b-klucz
+Osie x,y w m; O=(0,0), klucz od O do A=(0,4;0). W A siła F=25 N skierowana pod kątem 30° do dodatniej osi x ku górze; skala wektorów 1 cm=10 N. Przedłużyć prostą działania F w obie strony. Z O poprowadzić prostopadłą do tej prostej, stopa H=(0,1;−0,1732), odcinek OH=0,2 m. Zaznaczyć kąt 30° i dodatni łuk obrotu wokół O.
+:::
+
+**Przykład rozwiązany**
+
+Siła działa na klucz jak na rysunku.
+
+1. Ramię d = 0,4·sin 30° m = 0,2 m.
+2. M = +25·0,2 N·m = +5 N·m, ponieważ siła dąży do obrotu przeciwnie do wskazówek zegara.
+
+:::dlaczego Ramię siły
+Odległość od osi do punktu przyłożenia jest ramieniem tylko wtedy, gdy siła działa prostopadle do tego odcinka. Składowa siły równoległa do rękojeści nie daje momentu względem O.
+:::
+
+**Analiza błędu**
+
+Wynik 10 N·m otrzymany z iloczynu 25·0,4 zakłada prostopadłość siły i rękojeści, której w tym przykładzie nie ma.
+
+:::pytanie
+Jeśli kierunek siły zmieni się na prostopadły do rękojeści i skierowany w górę, jaki będzie moment?
+Odpowiedź:
++25·0,4 = +10 N·m.
+:::
+
+:::pytanie
+Siła 12 N działa pionowo w dół na punkt położony 0,5 m na lewo od osi. Określ znak i wartość momentu.
+Odpowiedź:
++6 N·m. Siła działająca w dół po lewej stronie wywołuje obrót przeciwny do ruchu wskazówek zegara.
+:::
+
+### 1.3 Warunki równowagi i punkt odniesienia
+
+:::pytanie
+Dwie jednakowe siły o przeciwnych zwrotach działają na przeciwne końce kierownicy. Czy zerowa wypadkowa siła gwarantuje brak obrotu?
+Odpowiedź:
+Nie. Siły mogą tworzyć parę o niezerowym łącznym momencie.
+:::
+
+Bryła pozostająca w spoczynku spełnia dwa niezależne warunki:
+
+ΣF_x = 0, ΣF_y = 0
+
+ΣM_O = 0
+
+Pierwszy warunek wyklucza przyspieszenie środka masy, drugi – przyspieszenie kątowe w rozpatrywanym ruchu płaskim. Same warunki nie oznaczają spoczynku bez informacji o prędkościach początkowych. W równowadze momenty można liczyć względem dowolnego punktu O; wygodny bywa punkt leżący na prostej działania nieznanej siły.
+
+:::rysunek b-para
+Widok z góry; osie x,y w m. Pręt od A=(−0,3;0) do B=(0,3;0), O=(0,0). F_A=10 N w dół rysunku od A, F_B=10 N w górę od B; jednakowa długość strzałek. Zaznaczyć ramiona 0,3 m, oba łuki momentów przeciwnie do zegara. W drugim panelu ta sama para sił i punkt O'=(−0,3;0), ramiona 0 i 0,6 m.
+:::
+
+**Przykład rozwiązany**
+
+Na pręt działają siły z rysunku. Wypadkowa siła jest zerowa. Względem O oba momenty są dodatnie: M = 10·0,3 + 10·0,3 = 6 N·m. Względem O' pierwsza siła nie daje momentu, druga daje +10·0,6 = +6 N·m. Pręt nie jest w równowadze obrotowej.
+
+:::dlaczego Wybór punktu odniesienia
+Przesunięcie punktu odniesienia zmienia momenty pojedynczych sił. Jeśli wypadkowa siła jest zerowa, ich suma nie zależy od wyboru tego punktu. Nie wolno zmieniać punktu odniesienia w połowie jednego równania momentów.
+:::
+
+**Przykład częściowo rozwiązany**
+
+W układzie pary sił z rysunku silnik wywiera dodatkowy moment M_s. Aby nie było przyspieszenia kątowego, 6 N·m + M_s = 0.
+
+:::pytanie
+Wyznacz M_s i określ jego zwrot.
+Odpowiedź:
+−6 N·m, zgodnie z ruchem wskazówek zegara.
+:::
+
+:::pytanie
+Bryła spoczywa. Suma momentów jest zerowa, ale wypadkowa siła ma wartość 4 N. Czy pozostanie w spoczynku?
+Odpowiedź:
+Nie. Jej środek masy zacznie przyspieszać; warunek równowagi sił nie jest spełniony.
+:::
+
+## Temat 11
+
+### 2.1 Kinematyka obrotu wokół stałej osi
+
+:::pytanie
+Dwa punkty sztywnej tarczy leżą w różnych odległościach od osi. Czy podczas obrotu zakreślają różne kąty w tym samym czasie?
+Odpowiedź:
+Nie. Kąt obrotu jest wspólny dla całej bryły, ale długości łuków są różne.
+:::
+
+Kąt obrotu φ wyrażamy w radianach: pełen obrót to 2π rad. Punkt oddalony od osi o r przebywa po okręgu łuk s = r·|Δφ|. Współrzędna prędkości kątowej ω ma znak zgodny z konwencją momentu. Średnia ω = Δφ/Δt, a w ruchu jednostajnym jest także chwilową prędkością kątową. Wartość prędkości stycznej punktu to v = |ω|r, a przyspieszenia dośrodkowego a_d = ω²r.
+
+Przyspieszenie kątowe ε opisuje zmianę ω; średnio ε = Δω/Δt. Przy stałym ε: ω = ω_p + ε·Δt, Δφ = ω_p·Δt + ε·(Δt)²/2. Składowa styczna przyspieszenia ma wartość a_t = |ε|r; nie jest to całe przyspieszenie punktu. Jednostki: ω w rad/s, ε w rad/s².
+
+:::rysunek b-tarcza
+Osie x,y w m. O=(0,0), tarcza R=0,5 m; A=(0,2;0), B=(0,5;0). Łuk dodatniego obrotu przeciwnie do zegara. Przy obu punktach prędkości pionowo w górę, długości strzałek w proporcji 2:5. Przyspieszenia dośrodkowe w lewo do O; dla dodatniego ε przyspieszenia styczne w górę (w osobnym panelu). Trzeci panel: wykres ω(t), oś t [s] od 0 do 3, oś ω [rad/s] od 0 do 8; prosta od (0,2) do (3,8).
+:::
+
+**Przykład rozwiązany**
+
+Silnik zwiększa ω tarczy z 2 do 8 rad/s w ciągu 3 s, ze stałym ε.
+
+1. ε = (8 − 2)/3 rad/s² = 2 rad/s².
+2. Δφ = 2·3 + 2·3²/2 = 15 rad, co odpowiada polu pod wykresem ω(t).
+3. Na końcu dla punktu A: a_t = 2·0,2 = 0,4 m/s², a_d = 8²·0,2 = 12,8 m/s².
+
+:::dlaczego Zmiana kierunku prędkości
+Nawet przy ε = 0 punkt poza osią ma przyspieszenie dośrodkowe. Przyspieszenie kątowe opisuje zmianę prędkości kątowej, a nie zmianę kierunku wektora prędkości liniowej punktu.
+:::
+
+:::pytanie
+Gdy tarcza obraca się dodatnio i hamuje ze stałym ε = −3 rad/s² przez 2 s od ω_p = 9 rad/s, jaka jest końcowa ω?
+Odpowiedź:
+ω = 9 − 3·2 = 3 rad/s. Obrót zachowuje dodatni zwrot.
+:::
+
+:::pytanie
+Która wielkość jest wspólna dla wszystkich punktów sztywnego wentylatora: przyspieszenie kątowe czy przyspieszenie dośrodkowe?
+Odpowiedź:
+Przyspieszenie kątowe. Przyspieszenie dośrodkowe zależy od odległości od osi.
+:::
+
+### 2.2 Moment bezwładności
+
+:::pytanie
+Czy dwie bryły o tej samej masie mogą różnie reagować na taki sam moment siły?
+Odpowiedź:
+Tak. Reakcja zależy od rozkładu masy względem osi.
+:::
+
+Moment bezwładności I opisuje bezwładność obrotową względem określonej osi. Dla punktów materialnych I = Σm_{i}r_i², gdzie r_i to prostopadła odległość od osi. Jednostką jest kg·m². Dla brył rozciągłych stosuje się odpowiednie wzory geometryczne lub dane zadania. Momenty części można sumować wyłącznie względem tej samej osi. Wartość I nie zależy od aktualnej prędkości kątowej.
+
+| Bryła jednorodna | Oś | Moment bezwładności |
+| --- | --- | --- |
+| Cienka obręcz | przez środek, prostopadła do płaszczyzny | mR² |
+| Pełny walec | oś symetrii | mR²/2 |
+| Cienki pręt | przez środek, prostopadła do pręta | ml²/12 |
+| Pełna kula | przez środek | 2mR²/5 |
+
+**Przykład rozwiązany**
+
+Punktowy czujnik o masie 0,5 kg zamocowano na lekkim ramieniu 0,4 m od osi. I = 0,5·0,4² = 0,08 kg·m². Gdy odległość wzrasta trzykrotnie, I wzrasta dziewięciokrotnie, nie trzykrotnie: I = 0,72 kg·m².
+
+**Przykład rozwiązany**
+
+Moment bezwładności wirnika z zamocowaną osłoną względem wspólnej osi wynosi 0,48 kg·m², a po zdjęciu osłony 0,31 kg·m². Wkład osłony jest różnicą momentów mierzonych względem tej samej osi: 0,48 − 0,31 = 0,17 kg·m².
+
+:::dlaczego Rozkład masy
+Masa odległa od osi ma większy udział w momencie bezwładności, ponieważ jej wkład jest proporcjonalny do kwadratu odległości. Nie wystarczy znać masy całkowitej bryły.
+:::
+
+:::pytanie
+Czujnik przesunięto z 0,4 m na 0,2 m. Uzupełnij I = 0,5·… kg·m².
+Odpowiedź:
+I = 0,5·0,2² = 0,02 kg·m².
+:::
+
+:::pytanie
+Czy podany moment bezwładności pręta względem osi przez środek wolno bez przeliczenia użyć dla osi przez jego koniec?
+Odpowiedź:
+Nie. To inna oś, a więc inne odległości elementów masy od osi.
+:::
+
+### 2.3 Druga zasada dynamiki ruchu obrotowego
+
+:::pytanie
+Czy dodatnia prędkość kątowa oznacza, że wypadkowy moment sił jest dodatni?
+Odpowiedź:
+Nie. Obracająca się bryła może przyspieszać, hamować albo zachowywać stałą prędkość kątową.
+:::
+
+Dla bryły o stałym I, obracającej się wokół nieruchomej osi, zachodzi:
+
+ΣM = Iε
+
+Momenty liczymy względem tej osi, ze znakami. Równanie dotyczy składowych wzdłuż osi obrotu. Przy zerowym momencie ω jest stała. Jeżeli ε i ω mają przeciwne znaki, wartość prędkości kątowej maleje, dopóki nie zmieni się zwrot ruchu.
+
+**Przykład rozwiązany**
+
+Koło zamachowe o I = 0,6 kg·m² obraca się z ω = +12 rad/s. Hamulec wywiera stały moment −1,8 N·m, a inne momenty są pomijalne.
+
+1. ε = −1,8/0,6 = −3 rad/s².
+2. Czas zatrzymania: z 0 = 12 − 3·Δt otrzymujemy Δt = 4 s.
+
+:::dlaczego Moment wypadkowy
+Wypadkowy moment opisuje zmianę ruchu obrotowego, nie sam obrót. Tak samo jak w ruchu postępowym siła wypadkowa opisuje przyspieszenie, a nie prędkość.
+:::
+
+:::pytanie
+Przy tym samym momencie hamującym i dwukrotnie większym I, ale tej samej początkowej ω, uzupełnij ε = −1,8/… i wyznacz czas hamowania.
+Odpowiedź:
+ε = −1,8/1,2 = −1,5 rad/s²; Δt = 8 s.
+:::
+
+:::pytanie
+Wirnik obraca się ze stałą prędkością, a silnik wywiera niezerowy moment. Co wynika z tego o pozostałych momentach?
+Odpowiedź:
+Ich suma równoważy moment silnika.
+:::
+
+### 2.4 Nierozciągliwa nić i kołowroty
+
+:::pytanie
+Czy dwa sznurki nawinięte na współosiowe bębny o różnych promieniach muszą przesuwać się z taką samą szybkością?
+Odpowiedź:
+Nie. Wspólna jest prędkość kątowa bębnów, a szybkość sznurka zależy od promienia nawinięcia.
+:::
+
+Nieważka nierozciągliwa nić bez poślizgu względem bębna przesuwa się o tyle, ile wynosi odwinięty łuk. Dla każdego promienia R:
+
+s = R·|Δφ|, v = R·|ω|, a = R·|ε|
+
+Ostatnia zależność dotyczy wartości przyspieszenia wzdłuż nieruchomego prostego odcinka nici. Dla nici nawiniętych przeciwnie trzeba osobno ustalić zwrot ruchu każdej z nich. Siła naciągu działa wzdłuż nici, stycznie do bębna, a jej moment ma wartość TR. W przypadku masywnego obracającego się bloczka napięcia po obu stronach mogą się różnić, gdy obrót przyspiesza. To, że nić jest nieważka, nie oznacza równości napięć na jej odcinkach rozdzielonych masywnym bloczkiem.
+
+Przy analizie układu rysuje się oddzielne schematy sił dla każdego ciała. Zasada dynamiki ruchu postępowego dotyczy ciał poruszających się liniowo, a zasada dynamiki obrotowej – bębna. Więzy kinematyczne łączą oba opisy. Siły reakcji idealnej osi nie dają momentu względem tej osi (pomijamy tarcie łożysk).
+
+:::rysunek b-nawiniecie
+Widok czołowy bębna O=(0,0), R=0,15 m, osie x,y w m. Nić opuszcza bęben w punkcie A=(0,15;0), dalej pionowo do B=(0,15;−0,5), bez ciężarka. Łuk dodatniego obrotu przeciwnie do zegara, dodatnia oś q nici w górę. Pokazać osobno położenie znacznika na nici przed i po przesunięciu q=0,3 m, bez zmiany kierunku nici. Zaznaczyć styk i promień OA prostopadły do nici.
+:::
+
+**Przykład rozwiązany**
+
+Silnik laboratoryjny obraca bęben z rysunku o 2 rad w kierunku dodatnim. Znacznik na pionowym odcinku nici przesuwa się w górę o s = 0,15·2 = 0,3 m. Przy ustalonej ω = 4 rad/s szybkość nici wynosi 0,6 m/s.
+
+:::dlaczego Więzy ruchu
+Brak poślizgu wymusza jednakowe przesunięcie nici i odpowiadającego jej łuku. Nie wymusza natomiast równych szybkości nici na różnych promieniach.
+:::
+
+:::pytanie
+Na bębnie o promieniu 0,25 m nawinięto nić. Bęben obrócono o 1,2 rad. Ile nici zostało nawinięte?
+Odpowiedź:
+0,25·1,2 = 0,3 m.
+:::
+
+:::pytanie
+Czy przy nawijaniu nici na nieruchomy osiowo bęben bez poślizgu jej prosty odcinek może pozostać nieruchomy, gdy bęben obraca się i nić jest napięta?
+Odpowiedź:
+Nie. Prędkość nici musi odpowiadać prędkości powierzchni bębna w punkcie styku.
+:::
+
+### 2.5 Energia obrotowa i moment pędu
+
+:::pytanie
+Czy wirujące koło o nieruchomym środku masy ma energię kinetyczną?
+Odpowiedź:
+Tak. Jego elementy poruszają się względem osi.
+:::
+
+Energia kinetyczna obrotu bryły wokół stałej osi wynosi E_obr = Iω²/2. Moment pędu punktu materialnego względem O jest wektorem prostopadłym do płaszczyzny wektorów położenia i pędu; jego wartość L = rp·sin α, gdzie p = mv, a α jest kątem między r i p. Dla ruchu płaskiego składowa momentu pędu bryły względem osi obrotu L = Iω. Znak L jest zgodny ze znakiem ω, jednostka to kg·m²/s. Przy stałym momencie zewnętrznym ΔL = ΣM_zewn·Δt. Jeśli łączny zewnętrzny moment względem nieruchomej osi jest zerowy, L jest zachowany. W układzie, którego rozkład masy się zmienia, nie musi to oznaczać stałej ω.
+
+**Przykład rozwiązany**
+
+Koło o I = 0,5 kg·m² ma ω = −4 rad/s. E_obr = 0,5·16/2 = 4 J, L = −2 kg·m²/s. Stały zewnętrzny moment +1 N·m działający przez 1 s daje ΔL = +1 kg·m²/s i L_k = −1 kg·m²/s. Znak energii nie zależy od zwrotu obrotu, znak momentu pędu – tak.
+
+:::dlaczego Zachowanie momentu pędu
+Łyżwiarz przyciągający ręce do tułowia zmniejsza moment bezwładności. Jeśli zewnętrzny moment względem pionowej osi jest pomijalny, wzrasta szybkość obrotu, aby iloczyn Iω pozostał stały. Energia obrotowa może wzrosnąć wskutek pracy wewnętrznej.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Na obrotowym stołku osoba zmienia moment bezwładności układu z 3 na 2 kg·m². Początkowa ω = 2 rad/s, zewnętrzny moment zaniedbywalny.
+
+:::pytanie
+Uzupełnij 3·2 = 2·… . Wyznacz końcową ω.
+Odpowiedź:
+ω = 3 rad/s.
+:::
+
+:::pytanie
+Punkt materialny porusza się po prostej przechodzącej przez O. Czy jego moment pędu względem O jest niezerowy, skoro ma pęd?
+Odpowiedź:
+Nie. Wektory położenia i pędu są równoległe lub przeciwnie zwrócone; ich iloczyn wektorowy jest zerowy.
+:::
+
+**Doświadczenie – III.8a**
+
+Na stabilnym obrotowym stołku z asekuracją porównać liczbę obrotów w tym samym przedziale czasu przed przyciągnięciem i po przyciągnięciu rąk do tułowia. Hipoteza: zmniejszenie I zwiększa |ω|. Nie odpychać się od podłoża w trakcie obserwacji; uwzględnić tarcie łożyska. Alternatywa: obrotowa platforma z symetrycznie przesuwanymi ciężarkami i osłoną.
+
+## Temat 12
+
+### 3.1 Kinematyka toczenia bez poślizgu
+
+:::pytanie
+Czy obrót koła na podnośniku i toczenie koła po drodze to ten sam ruch względem podłoża?
+Odpowiedź:
+Nie. W drugim przypadku oprócz obrotu przemieszcza się także środek masy.
+:::
+
+W toczeniu po nieruchomym podłożu bez poślizgu punkt styku koła z podłożem ma chwilowo zerową prędkość względem podłoża. Dla okrągłej bryły o promieniu R, której środek geometryczny pokrywa się ze środkiem masy S, na prostej drodze:
+
+s_S = R·|Δφ|, v_S = R·|ω|, |a_S| = R·|ε|
+
+Pierwsza zależność dotyczy ruchu bez zmiany zwrotu; ostatnia – wartości przyspieszenia wzdłuż prostej. Przy zwrocie osi x w prawo i dodatnim obrocie przeciwnie do zegara mamy v_x = −Rω i a_x = −Rε. Prędkość dowolnego punktu P bryły względem podłoża jest sumą wektorową prędkości środka masy i prędkości punktu względem środka masy. Druga ma wartość |ω|r i kierunek styczny do okręgu o promieniu r = |SP|.
+
+Przemieszczenie jest wektorem łączącym położenie początkowe z końcowym. Nie jest długością toru punktu. Przy toczeniu tor punktu na obwodzie nie jest okręgiem względem podłoża.
+
+:::rysunek b-punkt-wewnetrzny
+Pozioma droga y=0, osie x,y w m. Koło R=0,4 m, S=(0;0,4), P=(0;0,6), punkt styku C=(0;0). Zaznaczyć łuk obrotu zgodny z zegarem. W S strzałka v_S=2 m/s w prawo. W P dwie równoległe strzałki w prawo: v_S=2 m/s oraz v względem S=1 m/s; w oddzielnym panelu wypadkowa 3 m/s, skala 1 cm=1 m/s. W C przeciwne strzałki tej samej długości, bez wypadkowej.
+:::
+
+**Przykład rozwiązany**
+
+Czujnik rejestruje szybkość środka toczącego się koła o R = 0,4 m równą 2 m/s oraz szybkość znacznika leżącego pionowo nad S równą 3 m/s. Oba wektory są skierowane w prawo. Wyznacz odległość znacznika od S. Różnica szybkości 3 − 2 = 1 m/s jest szybkością znacznika względem środka. Wartość ω wynosi 2/0,4 = 5 rad/s, więc szukana odległość r = 1/5 = 0,2 m. Czujnik znajduje się wewnątrz koła.
+
+:::dlaczego Warunek braku poślizgu
+W punkcie styku prędkość wynikająca z obrotu znosi prędkość środka. Nie oznacza to, że punkt styku nie ma przyspieszenia ani że pozostaje stale tym samym punktem bryły.
+:::
+
+**Analiza błędu**
+
+Przypisanie wszystkim punktom bryły prędkości o wartości v_S pomija ruch względny wokół S. Z kolei przypisanie wszystkim punktom wartości |ω|R pomija różne odległości od osi i ruch postępowy.
+
+:::pytanie
+W innym pomiarze szybkość znacznika nad S wynosi 2,5 m/s, a szybkość S i R są takie same. Uzupełnij r = (2,5 − 2)/… m.
+Odpowiedź:
+r = 0,5/5 = 0,1 m.
+:::
+
+:::pytanie
+Czy dwa punkty toczącego się koła o jednakowej odległości od S muszą mieć jednakowe szybkości względem podłoża?
+Odpowiedź:
+Nie. Ich prędkości względem S mają jednakowe wartości, ale mogą mieć różne kierunki i zwroty, więc ich sumy z prędkością S mogą mieć różne wartości.
+:::
+
+### 3.2 Siły i tarcie przy toczeniu
+
+:::pytanie
+Czy tarcie statyczne zawsze działa przeciwnie do prędkości środka masy koła?
+Odpowiedź:
+Nie. Przeciwdziała względnemu poślizgowi powierzchni styku, a nie samemu ruchowi środka masy.
+:::
+
+Tarcie statyczne dostosowuje wartość i zwrot do warunku braku poślizgu. Jego wartość spełnia 0 ≤ T ≤ μ_s N, gdzie μ_s jest współczynnikiem tarcia statycznego, N – wartością reakcji normalnej. Równość T = μ_s N dotyczy granicy poślizgu, nie każdego toczenia. Tarcie może być zerowe lub mieć niezerową wartość. Aby wyznaczyć jego zwrot, można rozważyć, w którą stronę powierzchnie próbowałyby się przesuwać względem siebie po usunięciu tarcia, albo przyjąć znak niewiadomej i sprawdzić wynik z równań dynamiki.
+
+W ruchu płaskim bryły symetrycznej stosujemy jednocześnie ΣF_x = ma_x oraz ΣM_S = I_S ε względem osi przechodzącej przez S. Współrzędne a_x i ε łączy warunek toczenia. Na równi należy rozłożyć ciężar na składowe mg·sin β wzdłuż równi i mg·cos β prostopadłą do niej; na prostej równi bez innych sił normalnych N = mg·cos β. Siła tarcia może wytwarzać moment, choć nie wykonuje pracy w modelu idealnie sztywnego koła toczącego się bez poślizgu po nieruchomym podłożu: chwilowa prędkość punktu przyłożenia jest zerowa. Rzeczywiste opory toczenia i odkształcenia to inne zjawiska.
+
+:::rysunek b-naped
+Oś x poziomo w prawo, y w górę, podłoże y=0. Koło napędowe R=0,25 m, S=(0;0,25), C=(0;0). W S zaznaczyć łuk momentu napędowego zgodny z zegarem; bez strzałki siły napędowej. W C wektor tarcia w prawo i N do góry. W S ciężar w dół. W osobnym panelu bez tarcia, pokazać tendencję powierzchni koła w C do ruchu w lewo względem podłoża.
+:::
+
+**Przykład rozwiązany**
+
+Silnik idealnego pojazdu napędza koło momentem zgodnym z ruchem wskazówek zegara. Koło bez tarcia obracałoby się w miejscu, a jego dolna powierzchnia przesuwałaby się w lewo względem drogi. Podłoże wywiera więc na koło tarcie w prawo. Siła ta rozpędza pojazd; jej moment względem S przeciwdziała momentowi napędowemu.
+
+Dla N = 120 N i μ_s = 0,25 graniczne tarcie wynosi 0,25·120 = 30 N. Gdy wymagane tarcie wynosi 18 N, poślizg nie występuje. Gdy potrzebne byłoby 40 N, warunek braku poślizgu nie może być spełniony.
+
+:::dlaczego Praca siły a moment
+Moment siły może zmieniać energię obrotową względem S, a jednocześnie ta sama siła może zmieniać energię postępową. Przy idealnym toczeniu wkłady pracy tarcia do obu składowych bilansu znoszą się. Nie oznacza to, że moment tarcia jest zerowy.
+:::
+
+:::pytanie
+Jeśli współczynnik tarcia statycznego w przykładzie spadnie do 0,1, uzupełnij T_max = …·120 N. Czy wymagane 18 N jest możliwe?
+Odpowiedź:
+T_max = 12 N. Nie, 18 N przekracza granicę tarcia statycznego.
+:::
+
+:::pytanie
+Koło napędowe utraciło kontakt z drogą. Czy niezerowy moment silnika może zmienić jego ω, mimo że tarcie od drogi już nie działa?
+Odpowiedź:
+Tak. Moment silnika nadal działa na koło; brak tarcia nie wyklucza przyspieszenia kątowego.
+:::
+
+### 3.3 Energia ruchu bryły
+
+:::pytanie
+Dwa ciała mają jednakową masę i szybkość środka masy, ale jedno się obraca, a drugie nie. Czy mają jednakową energię kinetyczną?
+Odpowiedź:
+Nie. Obrót stanowi dodatkowy składnik energii kinetycznej.
+:::
+
+Energia kinetyczna bryły w ruchu płaskim jest sumą energii postępowej środka masy i energii obrotowej względem osi przez S:
+
+E_k = mv_S²/2 + I_{S}ω²/2
+
+Dla toczenia bez poślizgu wartości v_S i |ω| wiąże promień R. Energia potencjalna w jednorodnym polu grawitacyjnym zależy od wysokości środka masy: E_p = mgh, względem wybranego poziomu zerowego. Jeśli siły zewnętrzne inne niż ciężar nie wykonują pracy i brak strat mechanicznych, E_k + E_p jest stała. Jeżeli występuje napęd, trzeba uwzględnić przekazaną energię. Sama obecność tarcia statycznego nie jest dowodem strat energii.
+
+**Przykład rozwiązany**
+
+Wirujący element maszyny o masie 4 kg i I_S = 0,2 kg·m² jest przewożony na platformie. Środek masy ma szybkość 3 m/s, a element obraca się względem platformy z szybkością kątową 10 rad/s. Element nie toczy się po podłożu.
+
+1. E_post = 4·3²/2 = 18 J.
+2. E_obr = 0,2·10²/2 = 10 J.
+3. E_k = 18 + 10 = 28 J.
+
+:::dlaczego Niezależność składników energii
+W ogólnym ruchu bryły szybkość postępowa nie wyznacza szybkości kątowej. Dopiero dodatkowy warunek, taki jak toczenie bez poślizgu, wiąże je ze sobą.
+:::
+
+**Przykład częściowo rozwiązany**
+
+Ten sam element przemieszcza się z niezmienioną szybkością środka masy, ale jego szybkość kątowa maleje do 5 rad/s. Energia postępowa wciąż wynosi 18 J.
+
+:::pytanie
+Uzupełnij E_obr = 0,2·…/2 i wyznacz nową energię kinetyczną.
+Odpowiedź:
+E_obr = 0,2·5²/2 = 2,5 J, E_k = 20,5 J.
+:::
+
+:::pytanie
+Pojazd z obracającymi się kołami jedzie po poziomej drodze. Czy z samego braku poślizgu wynika, że jego energia kinetyczna nie może rosnąć?
+Odpowiedź:
+Nie. Napęd może dostarczać energię mechaniczną, nawet gdy podłoże nie wykonuje pracy przez tarcie statyczne.
+:::
+
+### 3.4 Moment pędu toczącej się bryły
+
+:::pytanie
+Czy zmiana punktu odniesienia może zmienić moment pędu tego samego ciała?
+Odpowiedź:
+Tak. Moment pędu zależy od położenia względem wybranego punktu lub osi.
+:::
+
+Dla bryły w ruchu płaskim składowa momentu pędu względem osi przez S wynosi L_S = I_{S}ω. Względem nieruchomego punktu O należy dodatkowo uwzględnić moment pędu ruchu postępowego środka masy. Zasadę zachowania momentu pędu stosujemy względem określonej osi, gdy wypadkowy moment sił zewnętrznych względem tej osi jest zerowy. Dla osi przez środek masy analogiczny bilans obowiązuje w ruchu płaskim, także gdy S przyspiesza. Moment ciężaru względem S w jednorodnym polu jest zerowy. Moment innej siły należy ustalić na podstawie jej ramienia, nie na podstawie samego kierunku ruchu.
+
+**Przykład rozwiązany**
+
+Wózek przewozi swobodnie wirujące koło zamachowe o I_S = 0,4 kg·m² i ω = +6 rad/s. Łożysko idealne; pozioma siła rozpędzająca wózek działa na koło poprzez jego oś, nie dając momentu wokół osi koła. L_S = 0,4·6 = 2,4 kg·m²/s i pozostaje stałe, mimo przyspieszania wózka.
+
+:::dlaczego Pęd i moment pędu
+Wypadkowa siła może zmieniać pęd środka masy bez zmiany momentu pędu obrotu względem S. Warunki zachowania pędu i momentu pędu są różne.
+:::
+
+:::pytanie
+Co zmieniłoby się w przykładzie, gdyby łożysko zaczęło wywierać niezerowy moment hamujący na koło?
+Odpowiedź:
+Moment pędu obrotu względem S przestałby być zachowany; jego zmiana zależałaby od momentu hamującego i czasu działania.
+:::
+
+**Powtórka przekrojowa**
+
+:::pytanie
+Czy można ocenić równowagę obrotową przedmiotu jedynie na podstawie wartości jego całkowitej energii kinetycznej?
+Odpowiedź:
+Nie. Równowaga obrotowa zależy od sumy momentów sił. Ta sama energia kinetyczna może występować przy różnych momentach i różnych przyspieszeniach.
+:::
+
+**Doświadczenie – III.8b**
+
+Na poziomym stanowisku z nieruchomymi osiami porównać dwa wirniki o znanych różnych momentach bezwładności, napędzane tym samym stałym momentem. Zmierzyć zmianę ω w takim samym czasie (np. z nagrania znacznika). Hipoteza: wirnik o większym I ma mniejsze |ε|. Kontrolować moment napędowy, tarcie łożysk i początkową ω; użyć niewielkich prędkości i osłon. To badanie ruchu brył o różnych momentach bezwładności bez kopiowania doświadczenia egzaminacyjnego.

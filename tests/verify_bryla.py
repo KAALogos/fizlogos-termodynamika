@@ -18,7 +18,9 @@ with sync_playwright() as pw:
     assert page.title() == "fizLOGOS · Bryła sztywna", page.title()
     assert page.locator("#section-title").inner_text() == "Bryła sztywna"
     assert page.locator("#sections button").count() == 4
-    assert page.locator("#progress").inner_text() == "0 / 18 oddanych", page.locator("#progress").inner_text()
+    total = page.evaluate("ORDER.filter(t=>sectionOf(t)==='Bryła sztywna').reduce((n,t)=>n+sidesOf(bundles[t]).reduce((m,s)=>m+bundles[t][s].tasks.length,0),0)")
+    assert total == 27, total
+    assert page.locator("#progress").inner_text() == f"0 / {total} oddanych", page.locator("#progress").inner_text()
     toc = page.locator("#toc .toc-topics > li")
     assert toc.count() == 3
     if shots: page.screenshot(path=f"{shots}/bryla-start.png", full_page=True)
@@ -58,16 +60,16 @@ with sync_playwright() as pw:
             if shots:
                 page.evaluate(f"state.tabs['{t}-{side}']=0;update()")
                 page.screenshot(path=f"{shots}/bryla-{t}-{side}.png", full_page=True)
-    assert checked == 18, checked
-    assert page.locator("#progress").inner_text() == "18 / 18 oddanych"
+    assert checked == total, checked
+    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     # common errors and figures
-    page.evaluate("goTo(9,'cke',{scroll:false});state.tabs['9-cke']=1;update()")
+    page.evaluate("goTo(11,'cke',{scroll:false});state.tabs['11-cke']=1;update()")
     panel = page.locator('.panel[data-side="cke"]')
     panel.locator('[data-value="0"]').fill("3,14")
     panel.locator('[data-action="check"]').click()
     assert "πR" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
-    page.evaluate("goTo(11,'cke',{scroll:false});state.tabs['11-cke']=1;update()")
-    panel = page.locator('.panel[data-side="cke"]')
+    page.evaluate("goTo(11,'cke3',{scroll:false});state.tabs['11-cke3']=1;update()")
+    panel = page.locator('.panel[data-side="cke3"]')
     panel.locator('[data-value="0"]').fill("-0,333")
     panel.locator('[data-action="check"]').click()
     assert "znak" in panel.locator("[data-message]").inner_text()
@@ -82,13 +84,27 @@ with sync_playwright() as pw:
                         assert im.evaluate("i=>i.complete&&i.naturalWidth>0"), (t, side, j)
                         imgs += 1
     assert imgs >= 10, imgs
-    page.evaluate("goTo(11,'cke4',{scroll:false})")
+    page.evaluate("goTo(10,'cke2',{scroll:false});state.tabs['10-cke2']=1;update()")
+    panel = page.locator('.panel[data-side="cke2"]')
+    panel.locator('[data-value="0"]').fill("0,069")
+    panel.locator('[data-action="check"]').click()
+    assert "MR²/2" in panel.locator("[data-message]").inner_text(), panel.locator("[data-message]").inner_text()
+    figs = 0
+    for t in topics:
+        page.evaluate(f"goTo({t},'theory',{{scroll:false}})")
+        box = page.locator("#topic-intro")
+        assert box.locator("h4").count() >= 3
+        figs += box.locator(".intro-figure svg").count()
+        assert "_" not in box.inner_text(), t
+        if shots: page.screenshot(path=f"{shots}/bryla-{t}-theory.png", full_page=True)
+    assert figs == 7, figs
+    page.evaluate("goTo(11,'own',{scroll:false})")
     assert "Grawitacja · Temat 1" in page.locator("#next-step").inner_text(), page.locator("#next-step").inner_text()
     page.reload(); page.locator("#part-tabs button").first.wait_for()
-    assert page.locator("#progress").inner_text() == "18 / 18 oddanych"
+    assert page.locator("#progress").inner_text() == f"{total} / {total} oddanych"
     mobile = browser.new_page(viewport={"width": 390, "height": 839})
     mobile.goto(target + "#bryla"); mobile.locator("#part-tabs button").first.wait_for()
     if shots: mobile.screenshot(path=f"{shots}/bryla-mobile.png", full_page=True)
     assert not errors, errors
-    print(f"OK bryła: {checked} podzadań sprawdzonych kluczem, {imgs} rysunków")
+    print(f"OK bryła: {checked} podzadań sprawdzonych kluczem, {imgs} rysunków, teoria {figs} schematów")
     browser.close()
