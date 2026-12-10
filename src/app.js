@@ -23,7 +23,7 @@ function applyTheme(theme){
   });
 })();
 const sidesOf = b => Object.keys(b).filter(key=>/^(cke\d*|own)$/.test(key)).sort((x,y)=>(x==="own")-(y==="own")||x.localeCompare(y,undefined,{numeric:true}));
-const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"},{name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII"}];
+const SECTIONS = [{name:"Mechanika",slug:"mechanika",dzial:"II"},{name:"Bryła sztywna",slug:"bryla",dzial:"III"},{name:"Grawitacja",slug:"grawitacja",dzial:"IV"},{name:"Drgania",slug:"drgania",dzial:"V"},{name:"Termodynamika",slug:"termodynamika",dzial:"VI"},{name:"Elektrostatyka",slug:"elektrostatyka",dzial:"VII"},{name:"Prąd elektryczny",slug:"prad",dzial:"VIII"}];
 const sectionOf = t => bundles[t].section||"Termodynamika";
 const sectionInfo = name => SECTIONS.find(s=>s.name===name);
 const ORDER = SECTIONS.flatMap(s=>bundles.map((_,i)=>i).filter(i=>sectionOf(i)===s.name));
@@ -180,6 +180,14 @@ function drawHero(name="Termodynamika"){
     const ang=Math.atan2(uy,ux);c.beginPath();c.moveTo(ex,ey);c.lineTo(ex-12*Math.cos(ang-0.4),ey-12*Math.sin(ang-0.4));c.lineTo(ex-12*Math.cos(ang+0.4),ey-12*Math.sin(ang+0.4));c.closePath();c.fill();
     c.beginPath();c.arc(px,py,6,0,Math.PI*2);c.fill();
     c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("M",cx-f-10,cy+36);c.fillText("m",px-30,py-10);c.fillText("F",ex+8,ey+20);return;
+  }
+  if(name==="Prąd elektryczny"){
+    c.strokeStyle=cAxis;c.lineWidth=3;c.lineJoin="round";
+    c.beginPath();c.moveTo(310,190);c.lineTo(130,190);c.lineTo(130,40);c.lineTo(255,40);c.moveTo(375,40);c.lineTo(550,40);c.lineTo(550,190);c.lineTo(350,190);c.stroke();
+    c.fillStyle="#FCFBF8";c.fillRect(255,24,120,32);c.strokeStyle=cCke;c.strokeRect(255,24,120,32);
+    c.strokeStyle=cAxis;c.lineWidth=3;c.beginPath();c.moveTo(310,166);c.lineTo(310,214);c.stroke();c.lineWidth=7;c.beginPath();c.moveTo(350,176);c.lineTo(350,204);c.stroke();
+    c.fillStyle=cHeat;[[200,40,1],[550,115,2],[450,190,3]].forEach(([x,y,d])=>{c.beginPath();if(d===1){c.moveTo(x+9,y);c.lineTo(x-7,y-8);c.lineTo(x-7,y+8);}else if(d===2){c.moveTo(x,y+9);c.lineTo(x-8,y-7);c.lineTo(x+8,y-7);}else{c.moveTo(x-9,y);c.lineTo(x+7,y-8);c.lineTo(x+7,y+8);}c.closePath();c.fill();});
+    c.font="italic 24px Georgia";c.fillStyle=cAxis;c.fillText("R",306,100);c.fillText("ℰ",278,186);c.fillText("I",574,122);return;
   }
   if(name==="Elektrostatyka"){
     const P=[200,118],N=[480,118];
